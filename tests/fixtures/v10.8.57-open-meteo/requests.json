@@ -1,0 +1,454 @@
+[
+  {
+    "name": "hist20251001-ecmwf_ifs025",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2025-10-01&end_date=2025-10-03",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.878575+00:00",
+    "sha256": "bac25a7a941c772fd42537058b35bf513e4a3f021120b6824b331828e85a3edd",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2025-10-01",
+      "end_date": "2025-10-03"
+    }
+  },
+  {
+    "name": "hist20260926-ecmwf_ifs025",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2026-09-25&end_date=2026-09-27",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.877488+00:00",
+    "sha256": "7a3b4963d5451fa82ed43549d2bbe54a300ff5bb7d69496c8650e5f6a4285780",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2026-09-25",
+      "end_date": "2026-09-27"
+    }
+  },
+  {
+    "name": "previous20261001-work-ecmwf_ifs025",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.878374+00:00",
+    "sha256": "56a7480d5bbd0fd2de88ce0d78de13d242e9b71b4d89fdb65ba1295f1c31cac8",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "previous20261001-marmarakoy-ecmwf_ifs025",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.954028+00:00",
+    "sha256": "4bac136bf8a5b3341b4a7a78b7d132fc526662ff4f3d36cb3da8a120740cd8e4",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "hist20251001-gfs_seamless",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=gfs_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2025-10-01&end_date=2025-10-03",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.952128+00:00",
+    "sha256": "95aae05ebc38c3b01a37275b79bb4d1c2f058ec95c4ca6fcb445070b35d63cdf",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2025-10-01",
+      "end_date": "2025-10-03"
+    }
+  },
+  {
+    "name": "hist20260926-gfs_seamless",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=gfs_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2026-09-25&end_date=2026-09-27",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.966180+00:00",
+    "sha256": "0bd6fd4dca576af37384fc7c26c7b65dd7d3822894cee8db26ccacd3e966d712",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2026-09-25",
+      "end_date": "2026-09-27"
+    }
+  },
+  {
+    "name": "previous20261001-work-gfs_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=gfs_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:30.981774+00:00",
+    "sha256": "11616586fa9d2dd904ac3e2d3eec48d010741b4a3879fecbce0b64c17752a0ab",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "previous20261001-marmarakoy-gfs_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:31.005263+00:00",
+    "sha256": "87fa3209a70050dfebd0ff90be5fc328d47b19c2d1dfea64e15b2334cdea95e3",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "hist20251001-icon_seamless",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=icon_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2025-10-01&end_date=2025-10-03",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:31.075325+00:00",
+    "sha256": "75dcd222feb3441aec00f6b93936ac82cc83bbc1bd91dc61c8962f31c7149b94",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2025-10-01",
+      "end_date": "2025-10-03"
+    }
+  },
+  {
+    "name": "hist20260926-icon_seamless",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=icon_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&start_date=2026-09-25&end_date=2026-09-27",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:31.123536+00:00",
+    "sha256": "e74fa200738ffdc038fd9b5af2ecbda9427e886eb2202d8208a5a909574a8176",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "start_date": "2026-09-25",
+      "end_date": "2026-09-27"
+    }
+  },
+  {
+    "name": "previous20261001-work-icon_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=icon_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:31.131198+00:00",
+    "sha256": "32c5b10ab4c633eec95335ee3b45e98df8802402730245391ee0bfcafb92e5a5",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "previous20261001-marmarakoy-icon_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Ccloud_cover_high&past_days=3&forecast_days=1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:13:31.124162+00:00",
+    "sha256": "2e189fd809c4b787ed8c7e0c00f652e18a99adf20788fe0e32968f4ea9a24aa2",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+      "past_days": 3,
+      "forecast_days": 1
+    }
+  },
+  {
+    "name": "lead1-marmarakoy-ecmwf_ifs025",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&past_days=3&forecast_days=1&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cprecipitation_previous_day1%2Cprecipitation_probability_previous_day1%2Cweather_code_previous_day1%2Ccloud_cover_previous_day1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:15:13.249400+00:00",
+    "sha256": "d06a648b0d6029f7ca918f1dfde27c35fda09d02ec6ba4729618679dd30d5af2",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "past_days": 3,
+      "forecast_days": 1,
+      "hourly": "temperature_2m_previous_day1,relative_humidity_2m_previous_day1,precipitation_previous_day1,precipitation_probability_previous_day1,weather_code_previous_day1,cloud_cover_previous_day1"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-ecmwf_ifs025",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-ecmwf_ifs025",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "lead1-marmarakoy-gfs_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&past_days=3&forecast_days=1&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cprecipitation_previous_day1%2Cprecipitation_probability_previous_day1%2Cweather_code_previous_day1%2Ccloud_cover_previous_day1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:15:13.290005+00:00",
+    "sha256": "9f7b16595bbf28eb65b393d97ef365176943cea406869a30df8ba0ed13f59107",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "past_days": 3,
+      "forecast_days": 1,
+      "hourly": "temperature_2m_previous_day1,relative_humidity_2m_previous_day1,precipitation_previous_day1,precipitation_probability_previous_day1,weather_code_previous_day1,cloud_cover_previous_day1"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-gfs_seamless",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-gfs_seamless",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "lead1-marmarakoy-icon_seamless",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&past_days=3&forecast_days=1&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cprecipitation_previous_day1%2Cprecipitation_probability_previous_day1%2Cweather_code_previous_day1%2Ccloud_cover_previous_day1",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:15:13.357857+00:00",
+    "sha256": "b82408e1f8565247722e945d953c1d5ff13b0e3d2de6de9a9f75d2df2129b9c5",
+    "rows": 96,
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "past_days": 3,
+      "forecast_days": 1,
+      "hourly": "temperature_2m_previous_day1,relative_humidity_2m_previous_day1,precipitation_previous_day1,precipitation_probability_previous_day1,weather_code_previous_day1,cloud_cover_previous_day1"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-icon_seamless",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-icon_seamless",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cprecipitation_probability%2Cweather_code%2Ccloud_cover",
+    "error": "HTTP Error 400: Bad Request",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "era5-context20251001",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.3517&longitude=27.9743&timezone=Europe%2FIstanbul&models=era5&start_date=2025-10-01&end_date=2025-10-03&hourly=temperature_2m%2Cprecipitation%2Ccloud_cover",
+    "status": 200,
+    "fetched_at": "2026-10-01T18:15:13.349280+00:00",
+    "sha256": "76ee4a345c8d3f6ffa803b52c956565937a4b32f19f1c31dc93ff156e18f8e90",
+    "rows": 72,
+    "requested": {
+      "latitude": 40.3517,
+      "longitude": 27.9743,
+      "timezone": "Europe/Istanbul",
+      "models": "era5",
+      "start_date": "2025-10-01",
+      "end_date": "2025-10-03",
+      "hourly": "temperature_2m,precipitation,cloud_cover"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-ecmwf_ifs025-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "status": 200,
+    "sha256": "403a84d2b80027b37798f19b1bdacc2b597ff61a63389aec8a6947033945c1b3",
+    "rows": 24,
+    "fetched_at": "2026-10-01T18:16:12.365475+00:00",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-ecmwf_ifs025-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=ecmwf_ifs025&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "error": "{\"reason\":\"The requested model run is not available. Model: ecmwf_ifs025, run: 2026-10-01T12:00Z\",\"error\":true}",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "ecmwf_ifs025",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-gfs_seamless-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "status": 200,
+    "sha256": "b23633d4215bbbfd95ea77fd0ce73ba4a95cd65666e8aea8648f32438de0c86c",
+    "rows": 24,
+    "fetched_at": "2026-10-01T18:16:12.359903+00:00",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-gfs_seamless-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=gfs_seamless&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "error": "{\"error\":true,\"reason\":\"The requested model run is not available. Model: ncep_gfs025, run: 2026-10-01T12:00Z\"}",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "gfs_seamless",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run06-marmarakoy-icon_seamless-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&run=2026-10-01T06%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "status": 200,
+    "sha256": "6e02949964e9a801111e249fe35f9d9f81c7f4b88562e6994d60ed77540c1d94",
+    "rows": 24,
+    "fetched_at": "2026-10-01T18:16:12.408609+00:00",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "run": "2026-10-01T06:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  },
+  {
+    "name": "run12-marmarakoy-icon_seamless-deterministic",
+    "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=40.3531&longitude=27.9763&timezone=Europe%2FIstanbul&models=icon_seamless&run=2026-10-01T12%3A00&forecast_days=1&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cweather_code%2Ccloud_cover",
+    "status": 200,
+    "sha256": "1e67b2fb686bb46f6ba1739b53fd7b452a97e9a254fa693a45fd3b31d5557002",
+    "rows": 24,
+    "fetched_at": "2026-10-01T18:16:12.415904+00:00",
+    "requested": {
+      "latitude": 40.3531,
+      "longitude": 27.9763,
+      "timezone": "Europe/Istanbul",
+      "models": "icon_seamless",
+      "run": "2026-10-01T12:00",
+      "forecast_days": 1,
+      "hourly": "temperature_2m,relative_humidity_2m,precipitation,weather_code,cloud_cover"
+    }
+  }
+]

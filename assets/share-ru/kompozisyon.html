@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><script>window.getWeather=function(){};</script>
+<style>
+  html,body{margin:0;padding:0;background:#020617}
+  #sahne{position:relative;width:1200px;height:630px;overflow:hidden;
+    background:radial-gradient(900px 520px at 22% 38%, rgba(0,57,166,.38), transparent 60%),
+               radial-gradient(760px 520px at 78% 40%, rgba(244,114,182,.30), transparent 62%),
+               linear-gradient(160deg,#0b1224 0%,#0f172a 45%,#1e1b4b 100%);}
+  #bayrak{position:absolute;left:96px;top:118px;}
+  #ikonKap{position:absolute;left:744px;top:120px;width:340px;height:340px;border-radius:76px;overflow:hidden;
+    box-shadow:0 0 0 2px rgba(255,255,255,.18),0 26px 60px rgba(0,0,0,.55),0 0 90px rgba(244,114,182,.35);}
+  #ikonKap img{width:100%;height:100%;display:block}
+  #arti{position:absolute;left:624px;top:250px;width:80px;text-align:center;font:700 64px "DejaVu Sans",sans-serif;color:rgba(226,232,240,.75)}
+  #yazi{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:700 46px "DejaVu Sans",sans-serif;color:#f8fafc;
+    letter-spacing:.3px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  #yazi span{color:#f9a8d4}
+</style></head>
+<body><div id="sahne">
+  <canvas id="bayrak" width="520" height="380"></canvas>
+  <div id="arti">+</div>
+  <div id="ikonKap"><img id="ikon" src="ikon.png" alt=""></div>
+  <div id="yazi">RoseSun Weather — <span>теперь на русском</span></div>
+</div>
+<script>
+(async () => {
+  const c = document.getElementById("bayrak"), g = c.getContext("2d");
+  const W = 440, H = 290, x0 = 40, y0 = 40, A = 16, L = 300;
+  const renk = ["#FFFFFF", "#0039A6", "#D52B1E"];
+  // gölge katmanı
+  g.save(); g.filter = "blur(14px)"; g.fillStyle = "rgba(0,0,0,.45)";
+  for (let x = 0; x <= W; x++) { const dy = A * Math.sin(2 * Math.PI * x / L) * (0.35 + 0.65 * x / W); g.fillRect(x0 + x + 10, y0 + dy + 22, 1.6, H); }
+  g.restore();
+  for (let x = 0; x <= W; x++) {
+    const k = 0.35 + 0.65 * x / W;                       // direğe yakın taraf daha az dalgalanır
+    const dy = A * Math.sin(2 * Math.PI * x / L) * k;
+    const egim = Math.cos(2 * Math.PI * x / L) * k;      // ışık-gölge
+    for (let s = 0; s < 3; s++) {
+      g.fillStyle = renk[s];
+      g.fillRect(x0 + x, y0 + dy + s * H / 3, 1.6, H / 3 + 0.6);
+    }
+    const isik = egim > 0 ? `rgba(255,255,255,${0.16 * egim})` : `rgba(0,0,0,${0.24 * -egim})`;
+    g.fillStyle = isik; g.fillRect(x0 + x, y0 + dy, 1.6, H);
+  }
+  // direk
+  const grad = g.createLinearGradient(x0 - 22, 0, x0, 0);
+  grad.addColorStop(0, "#94a3b8"); grad.addColorStop(.5, "#f1f5f9"); grad.addColorStop(1, "#64748b");
+  g.fillStyle = grad; g.fillRect(x0 - 20, y0 - 18, 14, H + 70);
+  g.beginPath(); g.arc(x0 - 13, y0 - 20, 11, 0, Math.PI * 2); g.fillStyle = "#e2e8f0"; g.fill();
+  const img = document.getElementById("ikon");
+  if (!img.complete) await new Promise(r => img.onload = r);
+  window.__hazir = true;
+})();
+</script></body></html>

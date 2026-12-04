@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr" data-theme="autumn" data-theme-mode="auto" data-scheme="dark" data-scheme-mode="dark" data-env="prod">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Yalnız kendi dosyalarımız ve üç veri servisi. Satır içi betik/stil yok;
+       ikon fontu stil dosyasında data: URI olarak gömülü. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src data:; connect-src https://archive-api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://photon.komoot.io; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Canlı indeksleme: arama motorlarına açık. -->
+  <meta name="robots" content="index, follow">
+  <title>Geçmiş Hava Durumu · RoseSun Weather</title>
+  <meta name="description" content="Doğduğun gün hava nasıldı? 1940'tan bu yana dünyanın her yerinde geçmiş günlerin havası — RoseSun Weather.">
+  <link rel="canonical" href="https://gecmis.rosesunweather.com/">
+  <meta name="theme-color" content="#0f172a">
+  <!-- Paylaşım önizlemesi: RoseSun logo v2 (tam dolu kare, ana uygulamayla aynı görsel). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RoseSun Weather">
+  <meta property="og:title" content="Geçmiş Hava Durumu · RoseSun Weather">
+  <meta property="og:description" content="Doğduğun gün hava nasıldı? 1940'tan bu yana dünyanın her yerinde geçmiş günlerin havası.">
+  <meta property="og:url" content="https://gecmis.rosesunweather.com/">
+  <meta property="og:image" content="https://gecmis.rosesunweather.com/icon-maskable-512.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="RoseSun Weather">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Geçmiş Hava Durumu · RoseSun Weather">
+  <meta name="twitter:description" content="Doğduğun gün hava nasıldı? 1940'tan bu yana dünyanın her yerinde geçmiş günlerin havası.">
+  <meta name="twitter:image" content="https://gecmis.rosesunweather.com/icon-maskable-512.png">
+  <meta name="color-scheme" content="dark light">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gecmis.rosesunweather.com/#webpage","url":"https://gecmis.rosesunweather.com/","name":"Geçmiş Hava Durumu · RoseSun Weather","description":"Doğduğun gün hava nasıldı? 1940'tan bu yana dünyanın her yerinde geçmiş günlerin havası — RoseSun Weather.","inLanguage":"tr","isPartOf":{"@type":"WebSite","name":"RoseSun Weather","url":"https://rosesunweather.com/"}},{"@type":"WebApplication","@id":"https://gecmis.rosesunweather.com/#app","name":"RoseSun Weather · Geçmiş","url":"https://gecmis.rosesunweather.com/","applicationCategory":"WeatherApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":["tr","en","de","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"RoseSun Weather"}}]}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="js/history-boot.js"></script>
+  <link rel="stylesheet" href="history-icons.css">
+  <link rel="stylesheet" href="history.css">
+  <script type="module" src="js/history-app.js"></script>
+</head>
+<body>
+  <div id="themeGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <!-- Sosyal medyadan doğrudan gelen ziyaretçi için ana uygulamaya kapı. href,
+           tıklama/odak anında konum + tercihleri taşıyan #fragment ile tazelenir. -->
+      <a id="backLink" class="brand" href="https://rosesunweather.com/" rel="noopener" data-i18n-label="liveCtaLabel" aria-label="Canlı hava durumu için RoseSun Weather’a geç" title="Canlı hava durumu için RoseSun Weather’a geç">
+        <img src="rosesun-logo-header-transparent.svg" alt="" width="40" height="40" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name">RoseSun Weather</span>
+          <span class="brand-sub" data-i18n="appTitle">Geçmiş Hava Durumu</span>
+          <span class="live-cta"><span class="live-cta-ok" aria-hidden="true">←</span><span data-i18n="liveCta">Canlı Hava İçin</span></span>
+        </span>
+      </a>
+      <div class="top-controls">
+        <label class="sr-only" for="languageSelect" data-i18n="language">Dil</label>
+        <select id="languageSelect" class="select">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="ru">Русский</option>
+        </select>
+        <label class="sr-only" for="temperatureUnitSelect" data-i18n="temperatureUnit">Sıcaklık birimi</label>
+        <select id="temperatureUnitSelect" class="select select-unit">
+          <option value="c">°C</option>
+          <option value="f">°F</option>
+        </select>
+        <label class="sr-only" for="distanceUnitSelect" data-i18n="distanceUnit">Hız birimi</label>
+        <select id="distanceUnitSelect" class="select select-unit">
+          <option value="km">km</option>
+          <option value="mi">mi</option>
+        </select>
+        <div class="theme-wrap">
+          <button id="themeButton" type="button" class="icon-button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" data-i18n-label="themeButton" aria-label="Görünüm ve Mevsim Teması" title="Görünüm ve Mevsim Teması">
+            <span id="themeIcon" aria-hidden="true">🍂</span>
+          </button>
+          <div id="themeMenu" class="theme-menu" hidden>
+            <p class="menu-title" id="schemeTitle" data-i18n="schemeTitle">Görünüm</p>
+            <div class="scheme-row" role="radiogroup" aria-labelledby="schemeTitle">
+              <button type="button" class="scheme-option" role="radio" aria-checked="false" data-scheme-choice="light"><i class="bi bi-sun" aria-hidden="true"></i><span data-i18n="schemeLight">Açık</span></button>
+              <button type="button" class="scheme-option" role="radio" aria-checked="false" data-scheme-choice="dark"><i class="bi bi-moon-stars" aria-hidden="true"></i><span data-i18n="schemeDark">Koyu</span></button>
+              <button type="button" class="scheme-option" role="radio" aria-checked="false" data-scheme-choice="system"><i class="bi bi-brightness-alt-high" aria-hidden="true"></i><span data-i18n="schemeSystem">Sistem</span></button>
+            </div>
+            <p class="menu-title" id="seasonTitle" data-i18n="seasonTitle">Mevsim Teması</p>
+            <div class="season-list" role="radiogroup" aria-labelledby="seasonTitle">
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="auto"><span aria-hidden="true">🔄</span><span id="themeAutoLabel" data-i18n="themeAuto">Otomatik</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="autumn"><span aria-hidden="true">🍂</span><span data-i18n="themeAutumn">Sonbahar</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="winter"><span aria-hidden="true">❄️</span><span data-i18n="themeWinter">Kış</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="spring"><span aria-hidden="true">🌸</span><span data-i18n="themeSpring">İlkbahar</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="summer"><span aria-hidden="true">☀️</span><span data-i18n="themeSummer">Yaz</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+              <button type="button" class="season-option" role="radio" aria-checked="false" data-theme-choice="default"><span aria-hidden="true">🌌</span><span data-i18n="themeDefault">Klasik</span><i class="bi bi-check2 check" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="card hero-card" aria-labelledby="heroTitle">
+      <p class="eyebrow">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span data-i18n="appTitle">Geçmiş Hava Durumu</span>
+        <span class="test-badge" data-i18n="testBadge">TEST</span>
+      </p>
+      <h1 id="heroTitle" class="hero-title" data-i18n="heroTitle">Doğduğun gün hava nasıldı?</h1>
+      <p class="hero-sub" data-i18n="heroSub">1940’tan bugüne, geçmişin gökyüzüne dön.</p>
+
+      <noscript><p class="error-box">Bu sayfa JavaScript gerektirir. · This page requires JavaScript.</p></noscript>
+
+      <form id="queryForm" class="query" novalidate>
+        <fieldset class="field">
+          <legend class="field-label" data-i18n="locationLabel">Konum</legend>
+          <div id="locationChip" class="location-chip" data-empty="true">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span class="location-texts">
+              <span id="locationName" class="location-name"></span>
+              <span id="locationCoords" class="location-coords"></span>
+            </span>
+          </div>
+          <div class="search-row">
+            <label class="sr-only" for="searchInput" data-i18n="searchLabel">Yer ara</label>
+            <input id="searchInput" class="input" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="100" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults" data-i18n-placeholder="searchPlaceholder" placeholder="Şehir, ilçe veya yer ara…">
+          </div>
+          <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+          <p id="searchStatus" class="muted small" aria-live="polite"></p>
+          <button id="gpsButton" type="button" class="button ghost"><i class="bi bi-crosshair" aria-hidden="true"></i><span data-i18n="useMyLocation">Konumumu kullan</span></button>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label" data-i18n="dateLabel">Tarih</legend>
+          <div class="date-row">
+            <label class="date-part">
+              <span class="date-part-label" data-i18n="dayLabel">Gün</span>
+              <input id="dayInput" class="input date-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-i18n-placeholder="dayPlaceholder" placeholder="GG">
+            </label>
+            <span class="date-sep" aria-hidden="true">/</span>
+            <label class="date-part">
+              <span class="date-part-label" data-i18n="monthLabel">Ay</span>
+              <input id="monthInput" class="input date-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-i18n-placeholder="monthPlaceholder" placeholder="AA">
+            </label>
+            <span class="date-sep" aria-hidden="true">/</span>
+            <label class="date-part date-part-year">
+              <span class="date-part-label" data-i18n="yearLabel">Yıl</span>
+              <input id="yearInput" class="input date-input date-input-year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-i18n-placeholder="yearPlaceholder" placeholder="YYYY">
+            </label>
+            <span class="calendar-wrap">
+              <button id="calendarButton" type="button" class="icon-button calendar-button" data-i18n-label="openCalendar" aria-label="Takvimden seç" title="Takvimden seç"><i class="bi bi-calendar-week" aria-hidden="true"></i></button>
+              <input id="nativeDate" class="native-date" type="date" min="1940-01-01" tabindex="-1" aria-hidden="true">
+            </span>
+          </div>
+          <p class="muted small" data-i18n="dateHint">1 Ocak 1940’tan düne kadar herhangi bir gün.</p>
+          <p id="dateError" class="field-error" role="alert" hidden></p>
+        </fieldset>
+
+        <button id="showButton" type="submit" class="button primary"><i class="bi bi-clock-history" aria-hidden="true"></i><span data-i18n="showButton">Göster</span></button>
+      </form>
+    </section>
+
+    <section id="statusArea" class="status-area" aria-live="polite"></section>
+
+    <section id="result" class="result" hidden aria-labelledby="resultPlace"></section>
+
+    <section class="card info-card" aria-labelledby="infoTitle">
+      <h2 id="infoTitle" class="section-title"><i class="bi bi-info-circle" aria-hidden="true"></i><span data-i18n="infoTitle">Bu veriler nereden geliyor?</span></h2>
+      <p data-i18n="infoReanalysis"></p>
+      <p data-i18n="infoGrid"></p>
+      <p data-i18n="infoSource"></p>
+      <p data-i18n="infoCopernicus"></p>
+      <p data-i18n="infoCodes"></p>
+      <p class="attribution-line">
+        <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Weather data by Open-Meteo.com</a>
+        · <span data-i18n="infoLicense">Lisans</span>:
+        <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>
+        · <a href="https://cds.climate.copernicus.eu/" rel="noopener noreferrer" target="_blank">Copernicus C3S</a>
+      </p>
+      <p class="muted small" data-i18n="infoGeocoding"></p>
+      <p class="muted small" data-i18n="infoPrivacy"></p>
+    </section>
+    <div id="klavyeBoslugu" aria-hidden="true"></div>
+  </main>
+
+  <footer class="footer wrap">
+    <p class="footer-tagline" data-i18n="footerTagline">Ücretsiz, Reklamsız, Takipsiz, Kar Amacı Olmayan, Deneysel, Açık Kaynak Hava Uygulaması</p>
+    <p class="footer-meta"><a href="https://rosesunweather.com/">Canlı Hava Durumu</a> · <a href="https://rosesunweather.com/gecmis-hava-durumu/">Geçmiş Hava Durumu Rehberi</a> · <a href="https://rosesunweather.com/veri-kaynaklari/">Veri Kaynakları</a></p>
+    <p class="footer-meta">by RoseSun Weather · <span id="versionLine">v1.2.8</span></p>
+  </footer>
+
+  <!-- En üste dön: ana uygulamanın v10.7.85 #ghScrollTop'u ile aynı görünüm ve mantık
+       (history.css + history-app.js setupScrollTop). Yerleşime katılmaz (position: fixed). -->
+  <button id="ghScrollTop" type="button" data-i18n-label="scrollTop" aria-label="En üste dön" title="En üste dön">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs>
+<linearGradient id="sunGradient" x1=".2" x2=".85" y1="0" y2="1" objectBoundingBox="true"><stop stop-color="#FFEE83"/><stop offset=".55" stop-color="#FFCA44"/><stop offset="1" stop-color="#FFA929"/></linearGradient>
+<linearGradient id="roseBase" x1=".1" y1="0" x2="1" y2="1" objectBoundingBox="true"><stop stop-color="#FF9AA9"/><stop offset=".5" stop-color="#FF537A"/><stop offset="1" stop-color="#E83862"/></linearGradient>
+<linearGradient id="cloudGradient" x1=".12" y1=".05" x2=".88" y2="1" objectBoundingBox="true"><stop stop-color="#FFFFFF"/><stop offset=".53" stop-color="#E3F5FF"/><stop offset="1" stop-color="#88CFF6"/></linearGradient>
+<linearGradient id="darkBG" x1="0" y1="0" x2="1" y2="1" objectBoundingBox="true"><stop stop-color="#182A44"/><stop offset="1" stop-color="#081524"/></linearGradient>
+<linearGradient id="lightBG" x1="0" y1="0" x2="1" y2="1" objectBoundingBox="true"><stop stop-color="#F6FDFF"/><stop offset="1" stop-color="#DCEFFC"/></linearGradient>
+</defs>
+<!-- Sunny weather: generous clear geometry that stays crisp at every size -->
+<g stroke-linecap="round">
+  <g stroke="#FFBF36" stroke-width="19">
+    <path d="M302 48v23 M302 282v16 M160 190h20 M423 190h21 M201 89l17 17 M385 272l17 17 M403 89l-17 17 M203 290l16-16"/>
+  </g>
+  <circle cx="302" cy="190" r="100" fill="#FFE086"/>
+  <circle cx="302" cy="190" r="89" fill="url(#sunGradient)"/>
+  <path d="M268 112c-34 21-53 62-44 104" fill="none" stroke="#FFF5C5" stroke-opacity=".72" stroke-width="14"/>
+</g>
+<!-- Rose, reduced to an expressive silhouette with three strong petals -->
+<path d="M172 389C142 398 121 417 114 447c31-1 53-16 65-39" fill="#26AD7B"/>
+<path d="M213 402c17-24 46-32 73-27-12 28-33 45-67 43" fill="#35C890"/>
+<path d="M182 400l15 43" stroke="#15845E" stroke-width="9" stroke-linecap="round"/>
+<path d="M169 236c-31-17-70 7-69 45-20 28-4 63 17 74 4 36 42 57 73 46 27 17 58-3 65-32 28-17 29-56 7-76 1-38-29-65-61-59-10-3-22-3-32 2z" fill="url(#roseBase)"/>
+<path d="M112 304c17-22 49-31 73-10-17 0-31 9-40 26 12 27 31 29 52 26-12 19-36 30-56 25-30-7-44-38-29-67z" fill="#FF8193"/>
+<path d="M205 241c-32-1-53 19-57 38 19-11 40-8 54 7 17-2 37 9 40 26 15-27-1-69-37-71z" fill="#FFB1B8"/>
+<path d="M219 297c-14-22-47-22-62-2-12 17-5 41 17 43 8 0 17-4 20-12-23 7-29-19-10-28 15-7 27 0 35 11 3-4 3-9 0-12z" fill="#D92D62"/>
+<!-- Cloud, unmistakably weather-specific with a soft but limited gradient -->
+<path d="M259 399h153c37 0 60-25 60-55 0-31-23-52-51-52-8 0-15 1-22 4-15-37-44-54-80-48-33 5-56 28-65 59-22-2-43 10-51 30-18 29 6 62 56 62z" fill="url(#cloudGradient)" stroke="#EAF8FF" stroke-width="6" stroke-linejoin="round"/>
+<path d="M286 323c12-25 37-38 62-34" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="12" stroke-linecap="round"/>
+</svg>

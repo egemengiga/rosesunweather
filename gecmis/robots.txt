@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gecmis.rosesunweather.com/sitemap.xml

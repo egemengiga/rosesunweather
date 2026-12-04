@@ -1,0 +1,32 @@
+{
+  "konum": {
+    "label": "Karacabey, Karacabey İlçesi, Bursa İli",
+    "lat": 40.21323,
+    "lon": 28.3612,
+    "score": 204.10580168707534,
+    "kaynak": "openmeteo"
+  },
+  "cekim_utc": "2026-10-07T20:52:09.002375+00:00",
+  "modeller": {
+    "best_match": {
+      "http": 200,
+      "saat": 168,
+      "esit": true
+    },
+    "ecmwf_ifs025": {
+      "http": 200,
+      "saat": 168,
+      "esit": true
+    },
+    "gfs_seamless": {
+      "http": 200,
+      "saat": 168,
+      "esit": true
+    },
+    "icon_seamless": {
+      "http": 200,
+      "saat": 168,
+      "esit": true
+    }
+  }
+}

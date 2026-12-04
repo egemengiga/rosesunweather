@@ -1,0 +1,123 @@
+{
+ "aciklama": "12.11.2026 gercek yanitlar (Open-Meteo tr, Nominatim tr, Photon default; Photon yalniz suburb+station): Icerenkoy ASCII kaydi (GeoNames 11524791). Ana sayfa v10.9.26 ile ayni duzeltmenin kilidi.",
+ "om": [
+  {
+   "id": 11524791,
+   "name": "Icerenkoy",
+   "latitude": 40.97483,
+   "longitude": 29.10909,
+   "feature_code": "PPL",
+   "country_code": "TR",
+   "country": "Türkiye Cumhuriyeti",
+   "admin1": "İstanbul",
+   "admin2": "Ataşehir",
+   "timezone": "Europe/Istanbul"
+  }
+ ],
+ "nominatim": [
+  {
+   "name": "İçerenköy",
+   "display_name": "İçerenköy, Kayışdağı Caddesi, Karakol Yolu, İçerenköy Mahallesi, Ataşehir, İstanbul, Marmara Bölgesi, 34752, Türkiye",
+   "type": "station",
+   "category": "railway",
+   "importance": 0.3367302927095036,
+   "lat": "40.9789595",
+   "lon": "29.1262074",
+   "address": {
+    "railway": "İçerenköy",
+    "road": "Kayışdağı Caddesi",
+    "quarter": "Karakol Yolu",
+    "suburb": "İçerenköy Mahallesi",
+    "town": "Ataşehir",
+    "province": "İstanbul",
+    "ISO3166-2-lvl4": "TR-34",
+    "region": "Marmara Bölgesi",
+    "postcode": "34752",
+    "country": "Türkiye",
+    "country_code": "tr"
+   }
+  },
+  {
+   "name": "İçerenköy Mahallesi",
+   "display_name": "İçerenköy Mahallesi, Ataşehir, İstanbul, Marmara Bölgesi, 34752, Türkiye",
+   "type": "administrative",
+   "category": "boundary",
+   "importance": 0.22898814784265079,
+   "lat": "40.9701086",
+   "lon": "29.1110569",
+   "address": {
+    "suburb": "İçerenköy Mahallesi",
+    "town": "Ataşehir",
+    "province": "İstanbul",
+    "ISO3166-2-lvl4": "TR-34",
+    "region": "Marmara Bölgesi",
+    "postcode": "34752",
+    "country": "Türkiye",
+    "country_code": "tr"
+   }
+  }
+ ],
+ "photon": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "N",
+     "osm_id": 6932391800,
+     "osm_key": "railway",
+     "osm_value": "station",
+     "type": "house",
+     "name": "İçerenköy",
+     "street": "Kayışdağı Caddesi",
+     "locality": "Karakol Yolu",
+     "district": "İçerenköy",
+     "city": "Ataşehir",
+     "state": "İstanbul",
+     "country": "Türkiye",
+     "postcode": "34752",
+     "countrycode": "TR"
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      29.1262074,
+      40.9789595
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "properties": {
+     "osm_type": "R",
+     "osm_id": 3403828,
+     "osm_key": "place",
+     "osm_value": "suburb",
+     "type": "district",
+     "name": "İçerenköy",
+     "city": "Ataşehir",
+     "state": "İstanbul",
+     "country": "Türkiye",
+     "postcode": "34752",
+     "countrycode": "TR",
+     "extra": {
+      "admin_level": "8"
+     },
+     "extent": [
+      29.0946991,
+      40.9819958,
+      29.1271055,
+      40.9590646
+     ]
+    },
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      29.1110569,
+      40.9701086
+     ]
+    }
+   }
+  ]
+ }
+}

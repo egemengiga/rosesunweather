@@ -1,0 +1,64 @@
+
+*.7z
+build/
+**/.cache/
+.cache/
+*.cert
+**/.cloudflare/
+.cloudflare/
+*.crt
+*sftp-client*
+# Dependencies / build/cache
+dist/
+.DS_Store
+*.env
+.env
+.env.*
+*ERISIM*
+ERISIM_BILGILERI.md
+*ftp-client*
+**/.gemini/
+.gemini/
+github_tamamla.sh
+.idea/
+id_ed25519
+id_rsa
+*.kdbx
+*.key
+# Local backup archives
+# Local memory/backups
+# Local scripts / one-time setup helpers
+**/memory_backup/
+memory_backup/
+**/.netlify/
+.netlify/
+**/node_modules/
+node_modules/
+# OS/editor
+*.p12
+*passwd*
+*password*
+*.pem
+*.rar
+**/rclone.conf
+rclone.conf
+repo-cleanup-backups/
+*secret*
+# Secrets and local access files
+# Secrets / local credentials
+*.tar.gz
+*.tgz
+Thumbs.db
+*token*
+# Tool auth/cache
+.vscode/
+**/.wrangler/
+.wrangler/
+*.zip
+
+# Ozel yazismalar (e-posta dokumleri vb.) - asla yayina veya git gecmisine girmez
+yazismalar/
+yazışmalar/
+
+# Geçici git worktree dizinleri repoya gitlink olarak girmesin
+.claude/worktrees/

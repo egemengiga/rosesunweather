@@ -1,0 +1,27 @@
+# RoseSun Weather
+
+> Free, ad-free, tracking-free, open-source practical weather decision app and historical weather archive.
+
+## Primary URLs
+- Main App (TR / multilingual): https://rosesunweather.com/
+- English Overview: https://rosesunweather.com/en/
+- German Overview: https://rosesunweather.com/de/
+- Russian Overview: https://rosesunweather.com/ru/pogoda/
+- Historical Weather (1940–present): https://gecmis.rosesunweather.com/
+
+## Feature & Methodology Guides
+- https://rosesunweather.com/reklamsiz-hava-durumu/
+- https://rosesunweather.com/sesli-hava-durumu/
+- https://rosesunweather.com/15-gunluk-hava-durumu/
+- https://rosesunweather.com/semsiye-almali-miyim/
+- https://rosesunweather.com/hava-modelleri/
+- https://rosesunweather.com/uygulama-yukle/
+- https://rosesunweather.com/gecmis-hava-durumu/
+- https://rosesunweather.com/veri-kaynaklari/
+- https://rosesunweather.com/hakkimizda/
+
+## Core Facts & Data Sources
+- Languages: Turkish (tr), English (en), German (de), Russian (ru).
+- Models & APIs: Open-Meteo Forecast API (Core 3: ECMWF, GFS, ICON; days 8–15 Core 2 ECMWF+GFS; Best Match fallback), Historical ERA5 / ERA5-Land / ECMWF IFS (1940–yesterday).
+- Observations: EUMETSAT Cloud Mask & H-SAF satellite precipitation estimation (not radar), RainViewer radar, ECCC GeoMet North America radar, CAMS Air Quality & Pollen, GDACS alerts, OpenStreetMap/Nominatim/Photon geocoding.
+- Privacy: No ads, no user accounts, no tracking cookies, no third-party analytics SDKs.

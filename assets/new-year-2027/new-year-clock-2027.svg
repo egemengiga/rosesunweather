@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="36" fill="#10231D" stroke="#DEB66B" stroke-width="3"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(0 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(30 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(60 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(90 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(120 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(150 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(180 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(210 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(240 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(270 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(300 50 50)"/>
+<path d="M50 19 L50 25" stroke="#DEB66B" stroke-width="2" transform="rotate(330 50 50)"/>
+<path d="M50 50 L48 28 M50 50 L44 18" stroke="#F5E6BF" stroke-width="3" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="3" fill="#DEB66B"/>
+<path d="M3.46 1.66 L7.31 1.66 L7.31 0.00 L0.95 0.00 L0.95 1.66 L4.14 4.48 Q4.57 4.86 4.78 5.23 Q4.98 5.60 4.98 6.00 Q4.98 6.61 4.57 6.99 Q4.16 7.36 3.47 7.36 Q2.94 7.36 2.31 7.14 Q1.69 6.92 0.97 6.47 L0.97 8.39 Q1.73 8.64 2.48 8.77 Q3.22 8.91 3.94 8.91 Q5.51 8.91 6.38 8.21 Q7.25 7.52 7.25 6.29 Q7.25 5.57 6.88 4.95 Q6.51 4.34 5.33 3.30 L3.46 1.66 Z M13.87 4.38 Q13.87 6.02 13.56 6.69 Q13.25 7.36 12.53 7.36 Q11.80 7.36 11.49 6.69 Q11.18 6.02 11.18 4.38 Q11.18 2.72 11.49 2.04 Q11.80 1.36 12.53 1.36 Q13.25 1.36 13.56 2.04 Q13.87 2.72 13.87 4.38 Z M16.13 4.37 Q16.13 2.19 15.19 1.01 Q14.25 -0.17 12.53 -0.17 Q10.80 -0.17 9.86 1.01 Q8.92 2.19 8.92 4.37 Q8.92 6.55 9.86 7.72 Q10.80 8.91 12.53 8.91 Q14.25 8.91 15.19 7.72 Q16.13 6.55 16.13 4.37 Z M20.16 1.66 L24.01 1.66 L24.01 0.00 L17.65 0.00 L17.65 1.66 L20.84 4.48 Q21.27 4.86 21.47 5.23 Q21.68 5.60 21.68 6.00 Q21.68 6.61 21.27 6.99 Q20.85 7.36 20.17 7.36 Q19.64 7.36 19.01 7.14 Q18.39 6.92 17.67 6.47 L17.67 8.39 Q18.43 8.64 19.18 8.77 Q19.92 8.91 20.64 8.91 Q22.21 8.91 23.08 8.21 Q23.95 7.52 23.95 6.29 Q23.95 5.57 23.58 4.95 Q23.21 4.34 22.03 3.30 L20.16 1.66 Z M25.85 8.75 L32.44 8.75 L32.44 7.48 L29.03 0.00 L26.84 0.00 L30.06 7.09 L25.85 7.09 L25.85 8.75 Z" transform="translate(33.30 70) scale(1 -1)" fill="#DEB66B"/>
+</svg>

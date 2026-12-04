@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 1 64 64" width="64" height="64">
+  <!-- RoseSun Weather özgün kazak ikonu (v10.8.86): yalnız geometrik şekiller, dış bağımlılık yok. -->
+  <g stroke="#9A3412" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M21 11 L13 13.5 Q9 15.5 8 21 L3 45 L10.5 47 L16.5 29 Z" fill="#FBBF24"/>
+    <path d="M43 11 L51 13.5 Q55 15.5 56 21 L61 45 L53.5 47 L47.5 29 Z" fill="#FBBF24"/>
+    <path d="M3 45 L10.5 47 L9.6 51.5 L2 49.4 Z" fill="#F59E0B"/>
+    <path d="M61 45 L53.5 47 L54.4 51.5 L62 49.4 Z" fill="#F59E0B"/>
+    <path d="M21 11 L43 11 L47.5 17 L47.5 51 L16.5 51 L16.5 17 Z" fill="#EA580C"/>
+    <rect x="16.5" y="51" width="31" height="5.5" rx="1.5" fill="#C2410C"/>
+  </g>
+  <path d="M24.5 11 Q32 19.5 39.5 11" fill="#FDE68A" stroke="#9A3412" stroke-width="1.4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="19.5,28 23,24.5 26.5,28 30,24.5 33.5,28 37,24.5 40.5,28 44.5,24.5"/>
+    <polyline points="19.5,36 23,32.5 26.5,36 30,32.5 33.5,36 37,32.5 40.5,36 44.5,32.5"/>
+  </g>
+  <g stroke="#9A3412" stroke-width="1" stroke-linecap="round" opacity=".55">
+    <path d="M22 52.5 V55 M27 52.5 V55 M32 52.5 V55 M37 52.5 V55 M42 52.5 V55"/>
+  </g>
+</svg>

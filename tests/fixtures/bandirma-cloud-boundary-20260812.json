@@ -1,0 +1,43 @@
+{
+  "modelCloud": 31,
+  "marmarakoy": {
+    "now": "2026-08-12T04:53:00Z",
+    "visual": "8/8 overcast in five photos",
+    "payload": {
+      "latitude": 40.35,
+      "longitude": 27.975002,
+      "hourly": {
+        "time": [
+          "2026-08-12T04:30:00Z",
+          "2026-08-12T04:40:00Z",
+          "2026-08-12T04:50:00Z",
+          "2026-08-12T05:00:00Z"
+        ],
+        "direct_normal_irradiance_instant": [0, 0, 0, null],
+        "shortwave_radiation_instant": [23.7, 39.5, 65.7, null],
+        "shortwave_radiation_clear_sky_instant": [167.1, 198.5, 229.8, null]
+      }
+    },
+    "expectedTexts": ["Kapalı / Çok Bulutlu"]
+  },
+  "ornekli": {
+    "now": "2026-08-12T05:17:00Z",
+    "visual": "3-4/8 partly cloudy with a wide blue opening",
+    "payload": {
+      "latitude": 40.300003,
+      "longitude": 28.025002,
+      "hourly": {
+        "time": [
+          "2026-08-12T04:50:00Z",
+          "2026-08-12T05:00:00Z",
+          "2026-08-12T05:10:00Z",
+          "2026-08-12T05:20:00Z"
+        ],
+        "direct_normal_irradiance_instant": [220, 279.4, 320.9, null],
+        "shortwave_radiation_instant": [194.9, 230.5, 263.8, null],
+        "shortwave_radiation_clear_sky_instant": [230.9, 263.1, 296.3, null]
+      }
+    },
+    "expectedTexts": ["Güneşli / Parçalı Bulutlu", "Parçalı Bulutlu"]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "release": "v10.8.53",
+  "sourceArchive": "kiyas-2026-09-27T15-07-44-527Z.json / kiyas-2026-09-27T15-10-41-857Z.json",
+  "cases": [
+    {
+      "name": "Berlin",
+      "timestamp": "2026-09-27T15:10:41.857Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": { "text": "Açık", "icon": "bi-sun", "rainy": false }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "fresh": true,
+        "observedCloud": 0,
+        "localCloudPct": 0,
+        "cloudPct": 0,
+        "bestMatchCloud": 15,
+        "bestMatchLowCloud": 0,
+        "bestMatchMidCloud": 15,
+        "bestMatchHighCloud": 0,
+        "modelFallbackCloud": 15,
+        "directSun": null,
+        "ageMinutes": 12,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5,
+        "observationPeriod": "day",
+        "satelliteName": "Meteosat-0° (FES)"
+      }
+    },
+    {
+      "name": "Riyad",
+      "timestamp": "2026-09-27T15:07:44.527Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 94,
+        "forecastCloudCover": 94,
+        "condition": { "text": "Kapalı / Çok Bulutlu", "icon": "bi-clouds-fill", "rainy": false }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "fresh": true,
+        "observedCloud": 100,
+        "localCloudPct": 100,
+        "cloudPct": 100,
+        "bestMatchCloud": 94,
+        "bestMatchLowCloud": 0,
+        "bestMatchMidCloud": 87,
+        "bestMatchHighCloud": 100,
+        "modelFallbackCloud": 94,
+        "directSun": false,
+        "ageMinutes": 12,
+        "viewQuality": 1,
+        "satelliteWeight": 1,
+        "observationPeriod": "night",
+        "satelliteName": "Meteosat-0° (FES)"
+      }
+    }
+  ]
+}

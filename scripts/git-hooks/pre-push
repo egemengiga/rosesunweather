@@ -1,0 +1,44 @@
+#!/bin/bash
+# ============================================================================
+# Gercek Hava Durumu - pre-push hook
+# ----------------------------------------------------------------------------
+# Push aninda tum commit SHA'lari kesinlesmis olur; COMMITS.md'nin git
+# gecmisiyle senkronize edilecegi dogru an burasidir.
+#
+# Yapilan is:
+#   1. scripts/commits-md-uret.sh ile COMMITS.md yeniden uretilir
+#   2. Degistiyse otomatik "docs: COMMITS.md senkronizasyonu" commit'i atilir
+#   3. Push devam eder
+#
+# Atlamak icin: git push --no-verify
+# ============================================================================
+
+set -uo pipefail
+
+KOK="$(git rev-parse --show-toplevel)"
+cd "$KOK"
+
+SARI='\033[0;33m'; YESIL='\033[0;32m'; NORM='\033[0m'
+
+[ -x "$KOK/scripts/commits-md-uret.sh" ] || exit 0
+
+# Calisma agaci COMMITS.md disinda kirliyse otomatik commit riskli olur.
+if ! git diff --quiet -- COMMITS.md 2>/dev/null; then
+    echo -e "${SARI}UYARI:${NORM} COMMITS.md'de commit edilmemis degisiklik var, otomatik senkron atlandi." >&2
+    exit 0
+fi
+
+"$KOK/scripts/commits-md-uret.sh" >/dev/null 2>&1 || exit 0
+
+if git diff --quiet -- COMMITS.md; then
+    echo -e "${YESIL}OK:${NORM} COMMITS.md git gecmisiyle senkron."
+    exit 0
+fi
+
+echo -e "${SARI}COMMITS.md guncel degildi, otomatik senkronize ediliyor...${NORM}"
+git add COMMITS.md
+# Normal pre-commit remains enabled; only generated COMMITS.md is staged.
+git commit -m "docs: COMMITS.md senkronizasyonu (pre-push otomatik)" >/dev/null
+
+echo -e "${YESIL}OK:${NORM} COMMITS.md senkronlandi ve commit'lendi. Push devam ediyor."
+exit 0

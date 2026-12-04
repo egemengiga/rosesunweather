@@ -1,0 +1,20 @@
+{
+  "sorgu": "Marmarakoy",
+  "zaman": "2026-10-07T18:05:20.359Z",
+  "sonuclar": [
+    {
+      "label": "Marmarakoy, Bandırma, Balıkesir",
+      "lat": 40.3531,
+      "lon": 27.9763,
+      "score": 104,
+      "kaynak": "nominatim"
+    },
+    {
+      "label": "Doğansaray, Sarıkaya, Yozgat",
+      "lat": 39.4948,
+      "lon": 35.48712,
+      "score": 25,
+      "kaynak": "openmeteo"
+    }
+  ]
+}

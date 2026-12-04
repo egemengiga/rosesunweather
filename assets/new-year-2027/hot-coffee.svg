@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<style>@media (prefers-color-scheme: light) { .steam { stroke: #58786F; } }</style>
+<ellipse cx="49" cy="84" rx="37" ry="7" fill="#C3AD82"/>
+<path d="M73 41 C99 32 99 68 73 66" stroke="#F3EADB" stroke-width="7" fill="none"/>
+<path d="M21 37 L77 37 L71 70 Q49 90 28 70Z" fill="#F3EADB"/>
+<ellipse cx="49" cy="37" rx="28" ry="7" fill="#976244"/>
+<ellipse cx="49" cy="37" rx="23" ry="4.5" fill="#4F2C20"/>
+<path class="steam" d="M37 25 Q29 17 39 8 M51 24 Q43 16 53 5 M64 25 Q56 17 65 9" stroke="#B4C8BF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M49 51 C39 41 30 56 49 66 C68 56 59 41 49 51" fill="#BD4149"/>
+</svg>

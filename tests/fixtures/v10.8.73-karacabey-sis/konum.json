@@ -1,0 +1,34 @@
+{
+  "sorgu": "Karacabey",
+  "zaman": "2026-10-07T20:52:08.868Z",
+  "sonuclar": [
+    {
+      "label": "Karacabey, Karacabey İlçesi, Bursa İli",
+      "lat": 40.21323,
+      "lon": 28.3612,
+      "score": 204.10580168707534,
+      "kaynak": "openmeteo"
+    },
+    {
+      "label": "Karacabey, Sungurlu, Çorum",
+      "lat": 40.01126,
+      "lon": 34.32557,
+      "score": 153,
+      "kaynak": "openmeteo"
+    },
+    {
+      "label": "Karacabey, Mengen İlçesi, Bolu",
+      "lat": 40.97546,
+      "lon": 32.09548,
+      "score": 153,
+      "kaynak": "openmeteo"
+    },
+    {
+      "label": "Karacabey, Yeşilhisar, Kayseri",
+      "lat": 38.3576968,
+      "lon": 35.08848,
+      "score": 102,
+      "kaynak": "nominatim"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "latitude": 40.31634,
+  "longitude": 27.974684,
+  "generationtime_ms": 0.37920475006103516,
+  "utc_offset_seconds": 0,
+  "timezone": "GMT",
+  "timezone_abbreviation": "GMT",
+  "elevation": 38.0,
+  "location_id": 1,
+  "hourly_units": {
+    "time": "iso8601",
+    "temperature_2m_ecmwf_ifs": "°C",
+    "relative_humidity_2m_ecmwf_ifs": "%",
+    "dew_point_2m_ecmwf_ifs": "°C",
+    "precipitation_ecmwf_ifs": "mm",
+    "precipitation_probability_ecmwf_ifs": "%",
+    "weather_code_ecmwf_ifs": "wmo code",
+    "cloud_cover_ecmwf_ifs": "%",
+    "temperature_2m_icon_seamless": "°C",
+    "relative_humidity_2m_icon_seamless": "%",
+    "dew_point_2m_icon_seamless": "°C",
+    "precipitation_icon_seamless": "mm",
+    "precipitation_probability_icon_seamless": "%",
+    "weather_code_icon_seamless": "wmo code",
+    "cloud_cover_icon_seamless": "%",
+    "temperature_2m_gfs_seamless": "°C",
+    "relative_humidity_2m_gfs_seamless": "%",
+    "dew_point_2m_gfs_seamless": "°C",
+    "precipitation_gfs_seamless": "mm",
+    "precipitation_probability_gfs_seamless": "%",
+    "weather_code_gfs_seamless": "wmo code",
+    "cloud_cover_gfs_seamless": "%"
+  },
+  "hourly": {
+    "time": [
+      "2026-11-30T18:00",
+      "2026-11-30T19:00",
+      "2026-11-30T20:00",
+      "2026-11-30T21:00",
+      "2026-11-30T22:00",
+      "2026-11-30T23:00"
+    ],
+    "temperature_2m_ecmwf_ifs": [
+      6.2,
+      6.1,
+      6.2,
+      6.4,
+      6.6,
+      6.4
+    ],
+    "relative_humidity_2m_ecmwf_ifs": [
+      81,
+      81,
+      78,
+      73,
+      70,
+      73
+    ],
+    "dew_point_2m_ecmwf_ifs": [
+      3.2,
+      3.1,
+      2.7,
+      2.0,
+      1.6,
+      1.9
+    ],
+    "precipitation_ecmwf_ifs": [
+      0.3,
+      0.3,
+      0.2,
+      0.2,
+      0.1,
+      0.1
+    ],
+    "precipitation_probability_ecmwf_ifs": [
+      76,
+      78,
+      84,
+      90,
+      94,
+      98
+    ],
+    "weather_code_ecmwf_ifs": [
+      51,
+      51,
+      51,
+      51,
+      51,
+      51
+    ],
+    "cloud_cover_ecmwf_ifs": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "temperature_2m_icon_seamless": [
+      6.7,
+      6.4,
+      6.7,
+      6.8,
+      6.9,
+      6.8
+    ],
+    "relative_humidity_2m_icon_seamless": [
+      78,
+      79,
+      77,
+      76,
+      77,
+      76
+    ],
+    "dew_point_2m_icon_seamless": [
+      3.1,
+      3.0,
+      3.0,
+      2.8,
+      3.2,
+      2.8
+    ],
+    "precipitation_icon_seamless": [
+      0.2,
+      0.3,
+      0.1,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "precipitation_probability_icon_seamless": [
+      28,
+      20,
+      15,
+      8,
+      3,
+      5
+    ],
+    "weather_code_icon_seamless": [
+      80,
+      80,
+      3,
+      3,
+      3,
+      80
+    ],
+    "cloud_cover_icon_seamless": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "temperature_2m_gfs_seamless": [
+      7.3,
+      6.7,
+      7.5,
+      7.7,
+      7.6,
+      7.7
+    ],
+    "relative_humidity_2m_gfs_seamless": [
+      80,
+      92,
+      81,
+      77,
+      78,
+      72
+    ],
+    "dew_point_2m_gfs_seamless": [
+      4.1,
+      5.5,
+      4.5,
+      3.9,
+      4.0,
+      3.0
+    ],
+    "precipitation_gfs_seamless": [
+      0.1,
+      0.4,
+      0.5,
+      0.3,
+      0.2,
+      0.2
+    ],
+    "precipitation_probability_gfs_seamless": [
+      74,
+      82,
+      87,
+      87,
+      81,
+      71
+    ],
+    "weather_code_gfs_seamless": [
+      51,
+      51,
+      53,
+      51,
+      51,
+      51
+    ],
+    "cloud_cover_gfs_seamless": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  }
+}

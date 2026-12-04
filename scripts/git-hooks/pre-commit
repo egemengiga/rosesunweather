@@ -1,0 +1,250 @@
+#!/bin/bash
+# ============================================================================
+# Gercek Hava Durumu - pre-commit hook  (SERT KAPI)
+# ----------------------------------------------------------------------------
+# Bu hook elle yapilan ve arac destekli tum commit'ler icin ayni sekilde
+# calisir.
+# Prompt'a guvenmez; mekanik olarak dogrular.
+#
+# UC KONTROL (calisma sirasiyla):
+#   A) SURUM TUTARLILIGI : 8 kanonik noktadaki surum ayni mi?
+#                          (7 ve 8 -> gh_sw_reloaded anahtari ve ?v= cache-busting
+#                          sorgulari; 17.08.2026'da eklendi, v10.7.30'da atlanmisti)
+#   B) I18N SIZINTI      : EN/DE sozluklerinde Turkce sizinti var mi?
+#                          (tests/i18n-leak.test.cjs, v10.7.27 btt.community
+#                          bildirimi sonrasi eklendi; surum degismese bile
+#                          HER index.html commit'inde calisir)
+#   C) MEVSIMSEL TEMA    : Temalar, yarimkure hesabi, kart isiklari ve sozlukler tam mi?
+#                          (tests/mevsimsel-tema.test.cjs, v10.8.00; surum degismese
+#                          bile HER index.html commit'inde calisir)
+#   D) CHANGELOG ZORUNLU : surum yukseldiyse CHANGELOG.md'de o surum var mi?
+#
+# Acil durumda atlamak icin:  git commit --no-verify
+# Kurulum:                    ./scripts/hook-kur.sh
+# ============================================================================
+
+set -uo pipefail
+
+KOK="$(git rev-parse --show-toplevel)"
+cd "$KOK"
+
+# shellcheck source=scripts/surum-lib.sh
+. "$KOK/scripts/surum-lib.sh"
+
+KIRMIZI='\033[0;31m'; SARI='\033[0;33m'; YESIL='\033[0;32m'; NORM='\033[0m'
+hata() { echo -e "${KIRMIZI}HATA:${NORM} $*" >&2; }
+uyari() { echo -e "${SARI}UYARI:${NORM} $*" >&2; }
+tamam() { echo -e "${YESIL}OK:${NORM} $*"; }
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+STAGED="$(git diff --cached --name-only --diff-filter=ACMRD)"
+stagede_var() { echo "$STAGED" | grep -Fqx -- "$1"; }
+
+# Uc surum dosyasindan hicbiri stage'de degilse surum kapisi calismaz.
+# Boylece dokuman/script commit'leri serbest kalir; ancak service-worker.js veya
+# manifest.webmanifest tek basina degistiginde de tutarsizlik sessizce gecemez.
+SURUM_DOSYASI_STAGEDE=false
+for yol in index.html service-worker.js manifest.webmanifest; do
+    if stagede_var "$yol"; then
+        SURUM_DOSYASI_STAGEDE=true
+        break
+    fi
+done
+if [ "$SURUM_DOSYASI_STAGEDE" = false ]; then
+    exit 0
+fi
+
+# --- olusacak commit'in icerigini cikar --------------------------------------
+# Stage'deki dosya stage'den, diger kanonik dosyalar HEAD'den okunur. Calisma
+# agacindaki stage edilmemis degisiklikler bu denetimi yaniltamaz.
+stage_veya_head_al() {
+    local yol="$1" hedef="$2" kaynak
+    if stagede_var "$yol"; then
+        kaynak=":$yol"
+    else
+        kaynak="HEAD:$yol"
+    fi
+
+    if ! git show "$kaynak" > "$hedef" 2>/dev/null; then
+        hata "Kanonik surum dosyasi commit'te bulunamadi: $yol"
+        return 1
+    fi
+}
+
+if ! stage_veya_head_al "index.html" "$TMP/index.html" ||
+   ! stage_veya_head_al "service-worker.js" "$TMP/service-worker.js" ||
+   ! stage_veya_head_al "manifest.webmanifest" "$TMP/manifest.webmanifest"; then
+    hata "SURUM KAPISI TAMAMLANAMADI - commit reddedildi."
+    exit 1
+fi
+
+YENI_SURUM="$(surum_title "$TMP/index.html")"
+if [ -z "$YENI_SURUM" ]; then
+    hata "index.html <title> etiketinden surum okunamadi - commit reddedildi."
+    exit 1
+fi
+
+# ============================================================================
+# A) SURUM TUTARLILIGI
+# ============================================================================
+declare -a BOZUK=()
+kontrol_et() {
+    local etiket="$1" deger="$2"
+    if [ -z "$deger" ]; then
+        BOZUK+=("$etiket -> EKSIK")
+        return 0
+    fi
+    [ "$deger" = "$YENI_SURUM" ] || BOZUK+=("$etiket -> $deger")
+}
+
+kontrol_et "index.html rozet div (.rgb-gradient-text)" "$(surum_rozet "$TMP/index.html")"
+kontrol_et "index.html GH_APP_VERSION / document.title" "$(surum_dinamik_title "$TMP/index.html")"
+# 7. nokta: service worker reload guard anahtari (alt cizgili format)
+kontrol_et "index.html gh_sw_reloaded anahtari"        "$(surum_reload_key "$TMP/index.html")"
+# 8. nokta: cache-busting sorgulari. Atlanirsa tarayici guncellenen JS'i
+# cache'ten eski haliyle sunar; degisiklik canliya ciksa bile calismaz.
+kontrol_et "index.html suncalc.js?v="        "$(surum_asset_query "$TMP/index.html" "suncalc.js")"
+kontrol_et "index.html reality-cloud.js?v="  "$(surum_asset_query "$TMP/index.html" "reality-cloud.js")"
+kontrol_et "index.html reality-precip.js?v=" "$(surum_asset_query "$TMP/index.html" "reality-precip.js")"
+kontrol_et "index.html service-worker.js?v=" "$(surum_asset_query "$TMP/index.html" "service-worker.js")"
+if [ -f "$TMP/service-worker.js" ]; then
+    kontrol_et "service-worker.js yorum satiri"  "$(surum_sw_yorum "$TMP/service-worker.js")"
+    kontrol_et "service-worker.js CACHE_NAME"    "$(surum_sw_cache "$TMP/service-worker.js")"
+fi
+[ -f "$TMP/manifest.webmanifest" ] && \
+    kontrol_et "manifest.webmanifest" "$(surum_manifest "$TMP/manifest.webmanifest")"
+
+if [ ${#BOZUK[@]} -gt 0 ]; then
+    echo >&2
+    hata "SURUM TUTARSIZLIGI - commit reddedildi."
+    echo "  index.html <title> surumu : $YENI_SURUM" >&2
+    echo "  Eslesmeyen noktalar:" >&2
+    for b in "${BOZUK[@]}"; do echo "    - $b" >&2; done
+    echo >&2
+    echo "  Tum noktalari $YENI_SURUM yapin. Unutmayin: service-worker.js" >&2
+    echo "  CACHE_NAME tire formatindadir -> gercek-hava-${YENI_SURUM//./-}" >&2
+    echo "  (Bu hata gecmiste 3 ayri duzeltme commit'ine yol acti: 3c3388e, 5e72234, 975b661)" >&2
+    echo >&2
+    echo "  Atlamak icin: git commit --no-verify" >&2
+    exit 1
+fi
+
+# ============================================================================
+# B) I18N SIZINTI TARAMASI  (index.html stage'e girdiginde HER ZAMAN calisir,
+#    surum degismese bile: sozluk metni surumden bagimsiz duzenlenebilir)
+# ============================================================================
+if stagede_var "index.html" && [ -f "$KOK/tests/i18n-leak.test.cjs" ]; then
+    if ! GH_INDEX_HTML_PATH="$TMP/index.html" node "$KOK/tests/i18n-leak.test.cjs"; then
+        echo >&2
+        hata "I18N SIZINTI TARAMASI BASARISIZ - commit reddedildi."
+        echo "  Detay icin yukaridaki node ciktisina bakin." >&2
+        echo "  Gercek bir yer adi/ozel isimse tests/i18n-leak.test.cjs icindeki" >&2
+        echo "  ALLOWLIST_VALUES'e ekleyip nedenini belgeleyin." >&2
+        echo >&2
+        echo "  Atlamak icin: git commit --no-verify" >&2
+        exit 1
+    fi
+    tamam "i18n sizinti taramasi gecti (tests/i18n-leak.test.cjs)."
+fi
+
+# v10.8.94: Rusca (RU) bekcisi — EN/DE'ye eklenen her metnin RU karsiligi, RU'da
+# Turkce/Ingilizce kalinti yok, Rusca dilbilgisi kaliplari ve tembel yukleme sozlesmesi.
+if { stagede_var "index.html" || stagede_var "i18n-ru.js"; } && [ -f "$KOK/tests/i18n-ru.test.cjs" ]; then
+    if ! GH_INDEX_HTML_PATH="$TMP/index.html" node "$KOK/tests/i18n-ru.test.cjs"; then
+        echo >&2
+        hata "RUSCA (RU) I18N BEKCISI BASARISIZ - commit reddedildi."
+        echo "  EN/DE'ye yeni metin eklediyseniz i18n-ru.js icine Rusca karsiligini ekleyin." >&2
+        echo >&2
+        exit 1
+    fi
+    tamam "Rusca i18n bekcisi gecti (tests/i18n-ru.test.cjs)."
+fi
+
+# ============================================================================
+# C) MEVSİMSEL TEMA VE OLASILIK MATRİSİ  (index.html stage'e girdiginde
+#    HER ZAMAN calisir, surum degismese bile: temalar, yarimkure hesabi,
+#    kart isiklari ve sozlukler hicbir degisiklikte kirilamaz)
+# ============================================================================
+if stagede_var "index.html" && [ -f "$KOK/tests/mevsimsel-tema.test.cjs" ]; then
+    if ! GH_INDEX_HTML_PATH="$TMP/index.html" node "$KOK/tests/mevsimsel-tema.test.cjs"; then
+        echo >&2
+        hata "MEVSİMSEL TEMA VE OLASILIK MATRİSİ TARAMASI BAŞARISIZ - commit reddedildi."
+        echo "  Detay icin yukaridaki node ciktisina bakin." >&2
+        echo >&2
+        echo "  Atlamak icin: git commit --no-verify" >&2
+        exit 1
+    fi
+    tamam "mevsimsel tema ve olasilik matrisi gecti (tests/mevsimsel-tema.test.cjs)."
+fi
+
+# ============================================================================
+# C2) STATIK VARLIK KAPSAMASI  (v10.8.19'dan itibaren, index.html stage'e
+#     girdiginde HER ZAMAN calisir)
+#
+#     v10.8.19'da Tailwind Play CDN ve jsdelivr bootstrap-icons kaldirildi;
+#     ikisinin ciktisi da index.html icine gomulu bloklara alindi. Play CDN
+#     CALISMA ANINDA her sinif icin CSS uretirdi, gomulu blok ise DERLEME
+#     aninda uretilmis sabit bir metindir. Yani yeni bir Tailwind sinifi veya
+#     yeni bir `bi-*` ikonu eklenip derleyici calistirilmazsa o sinif SESSIZCE
+#     stilsiz kalir: sayfa patlamaz, sadece yanlis gorunur. Sessiz bozulma bu
+#     projede en pahali hata turudur; bu yuzden kapi mekaniktir.
+#     Duzeltme: node scripts/tailwind-statik-derle.cjs
+#               node scripts/ikon-altkume-derle.cjs
+# ============================================================================
+if stagede_var "index.html" && [ -f "$KOK/tests/statik-varlik-kapsama.test.cjs" ]; then
+    if ! GH_INDEX_HTML_PATH="$TMP/index.html" node "$KOK/tests/statik-varlik-kapsama.test.cjs"; then
+        echo >&2
+        hata "STATIK VARLIK KAPSAMA KAPISI BASARISIZ - commit reddedildi."
+        echo "  Yukaridaki bulgu satirlari hangi sinif/ikonun eksik oldugunu yazar." >&2
+        echo "  Cogu durumda cozum su iki komuttan biridir:" >&2
+        echo "    node scripts/tailwind-statik-derle.cjs" >&2
+        echo "    node scripts/ikon-altkume-derle.cjs" >&2
+        echo >&2
+        echo "  Atlamak icin: git commit --no-verify" >&2
+        exit 1
+    fi
+    tamam "statik varlik kapsamasi gecti (tests/statik-varlik-kapsama.test.cjs)."
+fi
+
+# ============================================================================
+# D) CHANGELOG ZORUNLULUGU  (yalnizca surum YUKSELDIGINDE)
+# ============================================================================
+git show "HEAD:index.html" > "$TMP/index_head.html" 2>/dev/null || exit 0
+ESKI_SURUM="$(surum_title "$TMP/index_head.html")"
+
+if [ "$YENI_SURUM" = "$ESKI_SURUM" ]; then
+    tamam "Surum degismedi ($YENI_SURUM), CHANGELOG kontrolu atlandi."
+    exit 0
+fi
+
+if ! stagede_var "CHANGELOG.md"; then
+    echo >&2
+    hata "SURUM YUKSELTILDI AMA CHANGELOG.md GUNCELLENMEDI - commit reddedildi."
+    echo "  $ESKI_SURUM -> $YENI_SURUM" >&2
+    echo >&2
+    echo "  Zorunlu adimlar:" >&2
+    echo "    1. CHANGELOG.md basina '## $YENI_SURUM — $(date +%d.%m.%Y)' blogu ekleyin" >&2
+    echo "    2. git add CHANGELOG.md" >&2
+    echo >&2
+    echo "  Atlamak icin: git commit --no-verify" >&2
+    exit 1
+fi
+
+git show ":CHANGELOG.md" > "$TMP/CHANGELOG.md" 2>/dev/null
+if ! grep -qE "^## .*${YENI_SURUM//./\\.}" "$TMP/CHANGELOG.md"; then
+    echo >&2
+    hata "CHANGELOG.md stage'de ama '$YENI_SURUM' basligi yok - commit reddedildi."
+    echo "  Beklenen bicim:  ## $YENI_SURUM — $(date +%d.%m.%Y)" >&2
+    echo "  (Gruplu baslik da kabul edilir: '## $YENI_SURUM – v10.x.y — tarih')" >&2
+    echo >&2
+    echo "  Atlamak icin: git commit --no-verify" >&2
+    exit 1
+fi
+
+tamam "Surum $ESKI_SURUM -> $YENI_SURUM, 8 kanonik nokta tutarli, CHANGELOG.md kaydi mevcut."
+
+# COMMITS.md bu asamada uretilemez (commit henuz SHA almadi).
+# Senkronizasyon pre-push hook'unda yapilir.
+exit 0

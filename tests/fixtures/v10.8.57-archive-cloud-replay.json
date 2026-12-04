@@ -1,0 +1,4656 @@
+{
+  "base": "479d943",
+  "limitation": "Captured cloud fields only; no original hourly model API/layer arrays. Day mode inferred from captured radiation directSun boolean, not recomputed astronomy. Ground bands and repeated station observations are not independent samples.",
+  "cases": [
+    {
+      "name": "yer-dogrulama-2026-08-25T10-29-25-979Z.json:0:Yozgat",
+      "timestamp": "2026-08-25T10:29:13.034Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 57,
+        "forecastCloudCover": 57,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 36,
+        "bestMatchCloud": 67,
+        "modelFallbackCloud": 67,
+        "ageMinutes": 29.123333333333335,
+        "directSun": true,
+        "viewQuality": 0.97,
+        "satelliteWeight": 0.485
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "station": 96601,
+        "observationTime": "2026-08-25T10:24:00.000Z",
+        "distance": 1.1,
+        "recordedCloud": 47
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-25T10-29-25-979Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-25T10:29:20.159Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 8,
+        "forecastCloudCover": 8,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 31,
+        "modelFallbackCloud": 16,
+        "ageMinutes": 29.23225,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-25T10:25:00.000Z",
+        "distance": 4.7,
+        "recordedCloud": 8.222222222222221
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-25T10-29-25-979Z.json:2:Erzurum",
+      "timestamp": "2026-08-25T10:29:25.675Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 20,
+        "forecastCloudCover": 20,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 35,
+        "ageMinutes": 29.345016666666666,
+        "directSun": true,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 92501,
+        "observationTime": "2026-08-25T10:24:00.000Z",
+        "distance": 1.2,
+        "recordedCloud": 35
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-25T10-30-04-958Z.json:0:Erzurum",
+      "timestamp": "2026-08-25T10:30:04.278Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 20,
+        "forecastCloudCover": 20,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 35,
+        "ageMinutes": 29.98581666666667,
+        "directSun": true,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 92501,
+        "observationTime": "2026-08-25T10:24:00.000Z",
+        "distance": 1.2,
+        "recordedCloud": 35
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T11-32-09-102Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-08-26T11:31:13.809Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 10,
+        "forecastCloudCover": 10,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 18,
+        "ageMinutes": 31.1159,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93435,
+        "observationTime": "2026-08-26T11:29:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 9.555555555555555
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T11-32-09-102Z.json:3:Sile",
+      "timestamp": "2026-08-26T11:31:21.395Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 11,
+        "forecastCloudCover": 11,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 67,
+        "bestMatchCloud": 41,
+        "modelFallbackCloud": 22,
+        "ageMinutes": 31.247033333333334,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93413,
+        "observationTime": "2026-08-26T11:29:00.000Z",
+        "distance": 0,
+        "recordedCloud": 39
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T11-32-09-102Z.json:4:Ankara",
+      "timestamp": "2026-08-26T11:31:28.747Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 1,
+        "forecastCloudCover": 1,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "ageMinutes": 31.37025,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 90601,
+        "observationTime": "2026-08-26T11:29:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 0.8888888888888888
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T11-32-09-102Z.json:7:Izmir",
+      "timestamp": "2026-08-26T11:31:53.139Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "ageMinutes": 31.749333333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93501,
+        "observationTime": "2026-08-26T11:29:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-26T12:06:50.184Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 28,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 24,
+        "ageMinutes": 21.56673333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-26T12:05:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 14
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-26T12:06:57.402Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 1,
+        "forecastCloudCover": 1,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 3,
+        "modelFallbackCloud": 3,
+        "cloudPct": 9,
+        "ageMinutes": 21.855866666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-26T12:05:00.000Z",
+        "distance": 4.69,
+        "recordedCloud": 1.1111111111111112
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:4:Ankara",
+      "timestamp": "2026-08-26T12:07:19.624Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 1,
+        "forecastCloudCover": 1,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 22.23828333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 90601,
+        "observationTime": "2026-08-26T12:04:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 0.8888888888888888
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:6:Erzurum",
+      "timestamp": "2026-08-26T12:07:30.040Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 55,
+        "forecastCloudCover": 55,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 77,
+        "bestMatchCloud": 71,
+        "modelFallbackCloud": 66,
+        "cloudPct": 73,
+        "ageMinutes": 22.44195,
+        "directSun": false,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.41
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 92501,
+        "observationTime": "2026-08-26T12:04:00.000Z",
+        "distance": 1.16,
+        "recordedCloud": 64
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:7:Izmir",
+      "timestamp": "2026-08-26T12:07:34.111Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 22.5062,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93501,
+        "observationTime": "2026-08-26T12:04:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:8:Trabzon",
+      "timestamp": "2026-08-26T12:07:39.256Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 58,
+        "forecastCloudCover": 58,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 4,
+        "bestMatchCloud": 92,
+        "modelFallbackCloud": 78,
+        "cloudPct": 31,
+        "ageMinutes": 22.574066666666667,
+        "directSun": true,
+        "viewQuality": 0.83,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 96101,
+        "observationTime": "2026-08-26T12:03:00.000Z",
+        "distance": 4.06,
+        "recordedCloud": 31
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T12-07-44-762Z.json:9:Diyarbakir",
+      "timestamp": "2026-08-26T12:07:43.905Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 6,
+        "forecastCloudCover": 6,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 1,
+        "modelFallbackCloud": 1,
+        "cloudPct": 4,
+        "ageMinutes": 22.66645,
+        "directSun": true,
+        "viewQuality": 0.89,
+        "satelliteWeight": 0.445
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 92101,
+        "observationTime": "2026-08-26T12:04:00.000Z",
+        "distance": 1.62,
+        "recordedCloud": 5.888888888888888
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T22-10-52-136Z.json:0:Marmarakoy",
+      "timestamp": "2026-08-26T22:10:45.794Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 12,
+        "forecastCloudCover": 12,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 37,
+        "modelFallbackCloud": 21,
+        "cloudPct": 1,
+        "ageMinutes": 25.7122,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 1
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-26T21:50:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 12.333333333333332
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T22-11-12-366Z.json:0:Marmarakoy",
+      "timestamp": "2026-08-26T22:11:11.188Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 12,
+        "forecastCloudCover": 12,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 37,
+        "modelFallbackCloud": 21,
+        "cloudPct": 1,
+        "ageMinutes": 26.13195,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 1
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-26T21:50:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 12.333333333333332
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T22-12-02-438Z.json:0:Marmarakoy",
+      "timestamp": "2026-08-26T22:12:01.023Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 12,
+        "forecastCloudCover": 12,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 37,
+        "modelFallbackCloud": 21,
+        "cloudPct": 1,
+        "ageMinutes": 26.9678,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 1
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-26T21:50:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 12.333333333333332
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T22-20-49-937Z.json:0:Marmarakoy",
+      "timestamp": "2026-08-26T22:20:48.636Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 12,
+        "forecastCloudCover": 12,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 37,
+        "modelFallbackCloud": 26,
+        "cloudPct": 1,
+        "ageMinutes": 20.7618,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-26T21:51:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 26
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-26T22-53-15-153Z.json:0:Marmarakoy/Bandirma",
+      "timestamp": "2026-08-26T22:53:13.787Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 14,
+        "forecastCloudCover": 14,
+        "condition": {
+          "icon": "bi-cloud-moon",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 38,
+        "modelFallbackCloud": 12,
+        "cloudPct": 1,
+        "ageMinutes": 23.175266666666666,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 1
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-26T22:30:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 1
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-35-43-648Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T05:35:25.978Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 68,
+        "ageMinutes": 20.4183,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-35-43-648Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-08-27T05:35:42.520Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 20.61645,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-27T05:09:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-15-093Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T05:37:57.355Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 68,
+        "ageMinutes": 22.482066666666668,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-15-093Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-08-27T05:38:13.969Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 23.111266666666666,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-27T05:09:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-32-923Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T05:37:15.780Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 68,
+        "ageMinutes": 22.18845,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-32-923Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-08-27T05:37:33.137Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 21,
+        "forecastCloudCover": 21,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 80,
+        "bestMatchCloud": 51,
+        "modelFallbackCloud": 39,
+        "cloudPct": 66,
+        "ageMinutes": 22.414116666666665,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "station": 93435,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 51
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-32-923Z.json:3:Sile",
+      "timestamp": "2026-08-27T05:37:40.903Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 21,
+        "forecastCloudCover": 21,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 69,
+        "bestMatchCloud": 56,
+        "modelFallbackCloud": 42,
+        "cloudPct": 35,
+        "ageMinutes": 22.569783333333334,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93413,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 0,
+        "recordedCloud": 45
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-32-923Z.json:7:Izmir",
+      "timestamp": "2026-08-27T05:38:15.148Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 23.1567,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93501,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-38-32-923Z.json:8:Trabzon",
+      "timestamp": "2026-08-27T05:38:22.446Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 19,
+        "forecastCloudCover": 19,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 5,
+        "bestMatchCloud": 62,
+        "modelFallbackCloud": 12,
+        "cloudPct": 2,
+        "ageMinutes": 23.26605,
+        "directSun": true,
+        "viewQuality": 0.83,
+        "satelliteWeight": 0.415
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 96101,
+        "observationTime": "2026-08-27T05:31:00.000Z",
+        "distance": 4.06,
+        "recordedCloud": 13
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T05:38:45.433Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 68,
+        "ageMinutes": 23.37013333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-27T05:38:49.515Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 16,
+        "forecastCloudCover": 16,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 41,
+        "bestMatchCloud": 35,
+        "modelFallbackCloud": 25,
+        "cloudPct": 61,
+        "ageMinutes": 23.77245,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 4.69,
+        "recordedCloud": 29
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-08-27T05:38:55.631Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 21,
+        "forecastCloudCover": 21,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 80,
+        "bestMatchCloud": 51,
+        "modelFallbackCloud": 39,
+        "cloudPct": 66,
+        "ageMinutes": 23.831933333333332,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "station": 93435,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 51
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:3:Sile",
+      "timestamp": "2026-08-27T05:39:00.046Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 21,
+        "forecastCloudCover": 21,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 69,
+        "bestMatchCloud": 56,
+        "modelFallbackCloud": 42,
+        "cloudPct": 35,
+        "ageMinutes": 23.94415,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93413,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 0,
+        "recordedCloud": 45
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:4:Ankara",
+      "timestamp": "2026-08-27T05:39:05.084Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 24.008,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 90601,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:6:Erzurum",
+      "timestamp": "2026-08-27T05:39:14.231Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 4,
+        "ageMinutes": 24.184233333333335,
+        "directSun": true,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.41
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "station": 92501,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 1.16,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:7:Izmir",
+      "timestamp": "2026-08-27T05:39:17.803Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 24.242833333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 93501,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:8:Trabzon",
+      "timestamp": "2026-08-27T05:39:21.593Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 19,
+        "forecastCloudCover": 19,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 5,
+        "bestMatchCloud": 62,
+        "modelFallbackCloud": 12,
+        "cloudPct": 2,
+        "ageMinutes": 24.302633333333333,
+        "directSun": true,
+        "viewQuality": 0.83,
+        "satelliteWeight": 0.415
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 96101,
+        "observationTime": "2026-08-27T05:31:00.000Z",
+        "distance": 4.06,
+        "recordedCloud": 13
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-27-597Z.json:9:Diyarbakir",
+      "timestamp": "2026-08-27T05:39:26.353Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 9,
+        "forecastCloudCover": 9,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 2,
+        "bestMatchCloud": 48,
+        "modelFallbackCloud": 12,
+        "cloudPct": 5,
+        "ageMinutes": 24.36555,
+        "directSun": true,
+        "viewQuality": 0.89,
+        "satelliteWeight": 0.445
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 92101,
+        "observationTime": "2026-08-27T05:34:00.000Z",
+        "distance": 1.62,
+        "recordedCloud": 8.666666666666666
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-58-749Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T05:39:49.212Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 68,
+        "ageMinutes": 24.708216666666665,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:35:00.000Z",
+        "distance": 2.85,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-39-58-749Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-08-27T05:39:58.098Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 34,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 24.90965,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 91023,
+        "observationTime": "2026-08-27T05:09:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 56
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T05-57-55-356Z.json:0:maintainer konumu",
+      "timestamp": "2026-08-27T05:57:53.909Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 57,
+        "bestMatchCloud": 48,
+        "modelFallbackCloud": 36,
+        "cloudPct": 53,
+        "ageMinutes": 27.8322,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "station": 91003,
+        "observationTime": "2026-08-27T05:55:00.000Z",
+        "distance": 3.62,
+        "recordedCloud": 38
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T07-02-24-756Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-27T07:01:49.354Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 28,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 12,
+        "cloudPct": 27,
+        "ageMinutes": 16.664716666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          38,
+          63
+        ],
+        "oktas": 4,
+        "station": 91023,
+        "observationTime": "2026-08-27T06:30:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 22
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T07-02-24-756Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-27T07:02:02.450Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 14,
+        "forecastCloudCover": 14,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 41,
+        "modelFallbackCloud": 12,
+        "cloudPct": 9,
+        "ageMinutes": 16.842366666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          38,
+          63
+        ],
+        "oktas": 4,
+        "station": 91023,
+        "observationTime": "2026-08-27T06:30:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 8
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-27T07-02-24-756Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-08-27T07:02:14.709Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 23,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 12,
+        "cloudPct": 24,
+        "ageMinutes": 17.06035,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          38,
+          63
+        ],
+        "oktas": 4,
+        "station": 91023,
+        "observationTime": "2026-08-27T06:30:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 14.88888888888889
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-29T12-26-28-320Z.json:0:Hatay Antakya",
+      "timestamp": "2026-08-29T12:26:27.139Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 26.35285,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 93101,
+        "observationTime": "2026-08-29T12:24:00.000Z",
+        "distance": 20.84,
+        "recordedCloud": 99.11111111111111
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-29T13-34-55-996Z.json:0:Hatay Antakya",
+      "timestamp": "2026-08-29T13:34:54.777Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 94,
+        "forecastCloudCover": 94,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 34.74655,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 93101,
+        "observationTime": "2026-08-29T13:25:00.000Z",
+        "distance": 20.84,
+        "recordedCloud": 93.77777777777777
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-29T13-35-26-935Z.json:0:Hatay Antakya",
+      "timestamp": "2026-08-29T13:35:25.524Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 94,
+        "forecastCloudCover": 94,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 20.32968333333333,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 93101,
+        "observationTime": "2026-08-29T13:25:00.000Z",
+        "distance": 20.84,
+        "recordedCloud": 93.77777777777777
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-29T13-35-51-225Z.json:0:Hatay Antakya",
+      "timestamp": "2026-08-29T13:35:50.004Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 94,
+        "forecastCloudCover": 94,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 20.7663,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 93101,
+        "observationTime": "2026-08-29T13:25:00.000Z",
+        "distance": 20.84,
+        "recordedCloud": 93.77777777777777
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-30T17-47-00-148Z.json:0:Artvin",
+      "timestamp": "2026-08-30T17:46:27.080Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 85,
+        "forecastCloudCover": 85,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 99,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 99,
+        "cloudPct": 88,
+        "ageMinutes": 31.270033333333334,
+        "directSun": null,
+        "viewQuality": 0.78,
+        "satelliteWeight": 0.78
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 90801,
+        "observationTime": "2026-08-30T17:44:00.000Z",
+        "distance": 0.85,
+        "recordedCloud": 96
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T05-26-15-748Z.json:0:Marmarakoy Bandirma",
+      "timestamp": "2026-08-31T05:26:14.314Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 22,
+        "forecastCloudCover": 22,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 94,
+        "bestMatchCloud": 32,
+        "modelFallbackCloud": 25,
+        "cloudPct": 66,
+        "ageMinutes": 26.16915,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T05:04:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 58
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T05-30-40-310Z.json:0:Marmarakoy Bandirma",
+      "timestamp": "2026-08-31T05:30:38.980Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 21,
+        "forecastCloudCover": 21,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 94,
+        "bestMatchCloud": 35,
+        "modelFallbackCloud": 25,
+        "cloudPct": 66,
+        "ageMinutes": 30.56465,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T05:04:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 58
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-06-243Z.json:0:Altinordu",
+      "timestamp": "2026-08-31T06:20:47.641Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 20.6371,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.435
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T06:19:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 99
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-06-243Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T06:21:04.708Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 25,
+        "forecastCloudCover": 25,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 93,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 20.810566666666666,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:00:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 59
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-08-781Z.json:0:Altinordu",
+      "timestamp": "2026-08-31T06:20:50.509Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 20.632866666666665,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.435
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T06:19:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 99
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-08-781Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T06:21:07.544Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 25,
+        "forecastCloudCover": 25,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 93,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 20.8654,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:00:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 59
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-49-145Z.json:0:Altinordu",
+      "timestamp": "2026-08-31T06:21:40.285Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 21.576466666666665,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.435
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T06:19:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 99
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-21-49-145Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T06:21:48.070Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 25,
+        "forecastCloudCover": 25,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 93,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 21.691133333333333,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:00:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 59
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-22-44-881Z.json:0:Altinordu",
+      "timestamp": "2026-08-31T06:22:34.896Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 22.45415,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.435
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T06:19:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 99
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T06-22-44-881Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T06:22:43.578Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 25,
+        "forecastCloudCover": 25,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 93,
+        "bestMatchCloud": 43,
+        "modelFallbackCloud": 25,
+        "cloudPct": 69,
+        "ageMinutes": 22.5976,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:00:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 59
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-00-35-598Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-31T07:00:20.132Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 47,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 34,
+        "cloudPct": 44,
+        "ageMinutes": 29.996116666666666,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:40:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 34
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-00-35-598Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T07:00:25.415Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 84,
+        "bestMatchCloud": 45,
+        "modelFallbackCloud": 34,
+        "cloudPct": 60,
+        "ageMinutes": 30.3516,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:40:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 34
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-00-35-598Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-08-31T07:00:30.457Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 43,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 34,
+        "cloudPct": 42,
+        "ageMinutes": 30.436766666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:40:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 34
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-00-35-598Z.json:3:Altinordu",
+      "timestamp": "2026-08-31T07:00:34.939Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 94,
+        "forecastCloudCover": 94,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 26,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 89,
+        "ageMinutes": 30.521266666666666,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:0:Bandirma merkez",
+      "timestamp": "2026-08-31T07:02:45.276Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 47,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 34,
+        "cloudPct": 44,
+        "ageMinutes": 32.494083333333336,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:40:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 34
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-08-31T07:02:51.742Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 18,
+        "forecastCloudCover": 18,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 84,
+        "bestMatchCloud": 45,
+        "modelFallbackCloud": 34,
+        "cloudPct": 60,
+        "ageMinutes": 32.774033333333335,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 91023,
+        "observationTime": "2026-08-31T06:40:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 34
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-08-31T07:02:58.083Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 31,
+        "forecastCloudCover": 31,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 97,
+        "bestMatchCloud": 81,
+        "modelFallbackCloud": 25,
+        "cloudPct": 76,
+        "ageMinutes": 32.875483333333335,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "oktas": null,
+        "station": 93435,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 25
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:3:Sile",
+      "timestamp": "2026-08-31T07:03:05.402Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 25,
+        "forecastCloudCover": 25,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 2,
+        "bestMatchCloud": 74,
+        "modelFallbackCloud": 43,
+        "cloudPct": 18,
+        "ageMinutes": 32.981883333333336,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "oktas": null,
+        "station": 93413,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 0,
+        "recordedCloud": 43
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:4:Ankara",
+      "timestamp": "2026-08-31T07:03:11.693Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 1,
+        "forecastCloudCover": 1,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 3,
+        "modelFallbackCloud": 3,
+        "cloudPct": 0,
+        "ageMinutes": 33.10413333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 90601,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 3
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:5:Yozgat",
+      "timestamp": "2026-08-31T07:03:17.899Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 68,
+        "forecastCloudCover": 68,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 5,
+        "bestMatchCloud": 82,
+        "modelFallbackCloud": 50,
+        "cloudPct": 50,
+        "ageMinutes": 33.21066666666667,
+        "directSun": true,
+        "viewQuality": 0.97,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          50,
+          75
+        ],
+        "oktas": 5,
+        "station": 96601,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 1.09,
+        "recordedCloud": 50
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:6:Erzurum",
+      "timestamp": "2026-08-31T07:03:22.368Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 29,
+        "forecastCloudCover": 29,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 80,
+        "bestMatchCloud": 78,
+        "modelFallbackCloud": 46,
+        "cloudPct": 54,
+        "ageMinutes": 33.310633333333335,
+        "directSun": true,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          50,
+          75
+        ],
+        "oktas": 5,
+        "station": 92501,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 1.16,
+        "recordedCloud": 46
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:7:Izmir",
+      "timestamp": "2026-08-31T07:03:27.461Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 33.37866666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 93501,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:8:Trabzon",
+      "timestamp": "2026-08-31T07:03:34.388Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 44,
+        "forecastCloudCover": 44,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 9,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 77,
+        "cloudPct": 3,
+        "ageMinutes": 33.475966666666665,
+        "directSun": true,
+        "viewQuality": 0.83,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "oktas": null,
+        "station": 96101,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 4.06,
+        "recordedCloud": 77
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T07-03-39-070Z.json:9:Diyarbakir",
+      "timestamp": "2026-08-31T07:03:38.469Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 14,
+        "forecastCloudCover": 14,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 96,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 4,
+        "cloudPct": 60,
+        "ageMinutes": 33.589216666666665,
+        "directSun": true,
+        "viewQuality": 0.89,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 92101,
+        "observationTime": "2026-08-31T06:59:00.000Z",
+        "distance": 1.62,
+        "recordedCloud": 4
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T11-20-37-610Z.json:1:Artvin",
+      "timestamp": "2026-08-31T11:19:52.343Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 89,
+        "forecastCloudCover": 89,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 37,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 81,
+        "ageMinutes": 19.75485,
+        "directSun": false,
+        "viewQuality": 0.78,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 90801,
+        "observationTime": "2026-08-31T11:14:00.000Z",
+        "distance": 0.85,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T11-20-37-610Z.json:2:Posof",
+      "timestamp": "2026-08-31T11:20:00.943Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 92,
+        "forecastCloudCover": 92,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 19.889316666666666,
+        "directSun": false,
+        "viewQuality": 0.75,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 97505,
+        "observationTime": "2026-08-31T11:14:00.000Z",
+        "distance": 1.59,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T11-20-37-610Z.json:3:Giresun",
+      "timestamp": "2026-08-31T11:20:10.125Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 63,
+        "forecastCloudCover": 63,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 10,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 85,
+        "cloudPct": 31,
+        "ageMinutes": 20.0321,
+        "directSun": true,
+        "viewQuality": 0.86,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 92801,
+        "observationTime": "2026-08-31T11:14:00.000Z",
+        "distance": 1.11,
+        "recordedCloud": 85
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T11-20-37-610Z.json:5:Altınordu",
+      "timestamp": "2026-08-31T11:20:27.983Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 64,
+        "forecastCloudCover": 64,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 81,
+        "modelFallbackCloud": 75,
+        "cloudPct": 100,
+        "ageMinutes": 20.3296,
+        "directSun": false,
+        "viewQuality": 0.87,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 95201,
+        "observationTime": "2026-08-31T11:19:00.000Z",
+        "distance": 0.58,
+        "recordedCloud": 75
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-08-31T11-20-37-610Z.json:6:Marmarakoy",
+      "timestamp": "2026-08-31T11:20:36.503Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 4,
+        "forecastCloudCover": 4,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 14,
+        "modelFallbackCloud": 12,
+        "cloudPct": 1,
+        "ageMinutes": 20.481266666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-08-31T10:51:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T08-39-05-462Z.json:0:Edirne",
+      "timestamp": "2026-09-03T08:39:04.281Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 76,
+        "forecastCloudCover": 76,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 61,
+        "modelFallbackCloud": 50,
+        "cloudPct": 100,
+        "ageMinutes": 23.963866666666668,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 92201,
+        "observationTime": "2026-09-03T08:34:00.000Z",
+        "distance": 0.41,
+        "recordedCloud": 50
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:0:Bandirma merkez",
+      "timestamp": "2026-09-03T12:44:45.415Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 11,
+        "forecastCloudCover": 11,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 46,
+        "bestMatchCloud": 28,
+        "modelFallbackCloud": 12,
+        "cloudPct": 30,
+        "ageMinutes": 29.37305,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-09-03T12:20:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-09-03T12:44:58.727Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 10,
+        "forecastCloudCover": 10,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 22,
+        "modelFallbackCloud": 12,
+        "cloudPct": 23,
+        "ageMinutes": 29.773383333333335,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-09-03T12:20:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-09-03T12:45:17.058Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 13,
+        "forecastCloudCover": 13,
+        "condition": {
+          "icon": "bi-cloud-moon",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 41,
+        "modelFallbackCloud": 12,
+        "cloudPct": 6,
+        "ageMinutes": 29.997183333333332,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "oktas": null,
+        "station": 93435,
+        "observationTime": "2026-09-03T12:39:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:3:Sile",
+      "timestamp": "2026-09-03T12:45:29.607Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 13,
+        "forecastCloudCover": 13,
+        "condition": {
+          "icon": "bi-cloud-moon",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 18,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 12,
+        "cloudPct": 54,
+        "ageMinutes": 30.302183333333332,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "oktas": null,
+        "station": 93413,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 0,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:4:Ankara",
+      "timestamp": "2026-09-03T12:45:37.655Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 30.511216666666666,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 90601,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:5:Yozgat",
+      "timestamp": "2026-09-03T12:45:44.581Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 30.6407,
+        "directSun": null,
+        "viewQuality": 0.97,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 96601,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 1.09,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:6:Erzurum",
+      "timestamp": "2026-09-03T12:45:52.425Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 15,
+        "forecastCloudCover": 15,
+        "condition": {
+          "icon": "bi-cloud-moon",
+          "text": "Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 12,
+        "cloudPct": 8,
+        "ageMinutes": 30.7558,
+        "directSun": null,
+        "viewQuality": 0.82,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          25
+        ],
+        "oktas": 1,
+        "station": 92501,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 1.16,
+        "recordedCloud": 12
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:8:Trabzon",
+      "timestamp": "2026-09-03T12:46:08.305Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 56,
+        "forecastCloudCover": 56,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 13,
+        "bestMatchCloud": 90,
+        "modelFallbackCloud": 76,
+        "cloudPct": 57,
+        "ageMinutes": 31.024466666666665,
+        "directSun": null,
+        "viewQuality": 0.83,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          60,
+          92
+        ],
+        "oktas": null,
+        "station": 96101,
+        "observationTime": "2026-09-03T12:43:00.000Z",
+        "distance": 4.06,
+        "recordedCloud": 76
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-46-17-095Z.json:9:Diyarbakir",
+      "timestamp": "2026-09-03T12:46:16.039Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 31.151066666666665,
+        "directSun": null,
+        "viewQuality": 0.89,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          15
+        ],
+        "oktas": null,
+        "station": 92101,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 1.62,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:0:Bandirma merkez",
+      "timestamp": "2026-09-03T12:48:13.512Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 11,
+        "forecastCloudCover": 11,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 46,
+        "bestMatchCloud": 38,
+        "modelFallbackCloud": 12,
+        "cloudPct": 30,
+        "ageMinutes": 32.95133333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-09-03T12:24:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 29
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-09-03T12:48:19.858Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 10,
+        "forecastCloudCover": 10,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 1,
+        "bestMatchCloud": 31,
+        "modelFallbackCloud": 12,
+        "cloudPct": 23,
+        "ageMinutes": 33.24446666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-09-03T12:24:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 9.555555555555555
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:2:Istanbul Ornekli",
+      "timestamp": "2026-09-03T12:48:26.991Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 13,
+        "forecastCloudCover": 13,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 45,
+        "modelFallbackCloud": 12,
+        "cloudPct": 6,
+        "ageMinutes": 33.34485,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          10,
+          40
+        ],
+        "oktas": null,
+        "station": 93435,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 10.96,
+        "recordedCloud": 7
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:3:Sile",
+      "timestamp": "2026-09-03T12:48:32.926Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 13,
+        "forecastCloudCover": 13,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Az Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 18,
+        "bestMatchCloud": 46,
+        "modelFallbackCloud": 12,
+        "cloudPct": 54,
+        "ageMinutes": 33.463633333333334,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "oktas": null,
+        "station": 93413,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 0,
+        "recordedCloud": 13.11111111111111
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:4:Ankara",
+      "timestamp": "2026-09-03T12:48:38.450Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-sun",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 33.56236666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 90601,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-03T12-49-03-717Z.json:5:Yozgat",
+      "timestamp": "2026-09-03T12:48:44.057Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 0,
+        "forecastCloudCover": 0,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 0,
+        "modelFallbackCloud": 0,
+        "cloudPct": 0,
+        "ageMinutes": 33.65358333333333,
+        "directSun": null,
+        "viewQuality": 0.97,
+        "satelliteWeight": 0.485
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 96601,
+        "observationTime": "2026-09-03T12:44:00.000Z",
+        "distance": 1.09,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-11T06-42-31-514Z.json:0:Bandirma merkez",
+      "timestamp": "2026-09-11T06:42:22.641Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 54,
+        "forecastCloudCover": 54,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 30,
+        "bestMatchCloud": 53,
+        "modelFallbackCloud": 12,
+        "cloudPct": 20,
+        "ageMinutes": 27.187383333333333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          25,
+          50
+        ],
+        "oktas": 3,
+        "station": 91023,
+        "observationTime": "2026-09-11T06:09:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 42
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-11T06-42-31-514Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-09-11T06:42:27.475Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 53,
+        "forecastCloudCover": 53,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 50,
+        "modelFallbackCloud": 12,
+        "cloudPct": 6,
+        "ageMinutes": 27.3925,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          25,
+          50
+        ],
+        "oktas": 3,
+        "station": 91023,
+        "observationTime": "2026-09-11T06:09:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 27
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-11T06-42-31-514Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-09-11T06:42:30.888Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 54,
+        "forecastCloudCover": 54,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 24,
+        "bestMatchCloud": 53,
+        "modelFallbackCloud": 12,
+        "cloudPct": 18,
+        "ageMinutes": 27.46705,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          25,
+          50
+        ],
+        "oktas": 3,
+        "station": 91023,
+        "observationTime": "2026-09-11T06:09:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 39
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T13-39-13-551Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-20T13:39:08.746Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 98,
+        "modelFallbackCloud": 98,
+        "cloudPct": 100,
+        "ageMinutes": 24.038983333333334,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          50,
+          75
+        ],
+        "oktas": 5,
+        "station": 91023,
+        "observationTime": "2026-09-20T13:20:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 98.88888888888889
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T13-39-13-551Z.json:1:Bandirma",
+      "timestamp": "2026-09-20T13:39:12.906Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 98,
+        "modelFallbackCloud": 98,
+        "cloudPct": 100,
+        "ageMinutes": 24.1613,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          50,
+          75
+        ],
+        "oktas": 5,
+        "station": 91023,
+        "observationTime": "2026-09-20T13:20:00.000Z",
+        "distance": 3.07,
+        "recordedCloud": 98.88888888888889
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T13-39-51-328Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-20T13:39:50.068Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 98,
+        "modelFallbackCloud": 98,
+        "cloudPct": 100,
+        "ageMinutes": 24.769066666666667,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          50,
+          75
+        ],
+        "oktas": 5,
+        "station": 91023,
+        "observationTime": "2026-09-20T13:20:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 98.88888888888889
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T16-34-52-721Z.json:3:Ankara",
+      "timestamp": "2026-09-20T16:34:47.090Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 19.73105,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 90601,
+        "observationTime": "2026-09-20T16:29:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 98.66666666666666
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T16-36-30-317Z.json:3:Ankara",
+      "timestamp": "2026-09-20T16:36:07.813Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 99,
+        "forecastCloudCover": 99,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 21.07475,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          63,
+          88
+        ],
+        "oktas": 6,
+        "station": 90601,
+        "observationTime": "2026-09-20T16:34:00.000Z",
+        "distance": 4.38,
+        "recordedCloud": 98.66666666666666
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T16-36-30-317Z.json:4:Izmir",
+      "timestamp": "2026-09-20T16:36:11.728Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 36,
+        "forecastCloudCover": 36,
+        "condition": {
+          "icon": "bi-cloud-moon",
+          "text": "Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 86,
+        "modelFallbackCloud": 67,
+        "cloudPct": 0,
+        "ageMinutes": 21.136066666666668,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.3
+      },
+      "reference": {
+        "band": [
+          38,
+          63
+        ],
+        "oktas": 4,
+        "station": 93501,
+        "observationTime": "2026-09-20T16:34:00.000Z",
+        "distance": 4.57,
+        "recordedCloud": 0
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T16-36-30-317Z.json:5:Bursa",
+      "timestamp": "2026-09-20T16:36:15.181Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 95,
+        "forecastCloudCover": 95,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 97,
+        "bestMatchCloud": 90,
+        "modelFallbackCloud": 90,
+        "cloudPct": 94,
+        "ageMinutes": 21.20095,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          38,
+          63
+        ],
+        "oktas": 4,
+        "station": 91601,
+        "observationTime": "2026-09-20T16:33:00.000Z",
+        "distance": 7.01,
+        "recordedCloud": 95.33333333333333
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-20T16-36-30-317Z.json:7:Konya",
+      "timestamp": "2026-09-20T16:36:22.490Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 64,
+        "forecastCloudCover": 64,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 82,
+        "modelFallbackCloud": 78,
+        "cloudPct": 26,
+        "ageMinutes": 21.31795,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.3
+      },
+      "reference": {
+        "band": [
+          35,
+          70
+        ],
+        "oktas": null,
+        "station": 94201,
+        "observationTime": "2026-09-20T16:34:00.000Z",
+        "distance": 2.03,
+        "recordedCloud": 55
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-21T16-28-07-321Z.json:0:Bandirma Ornekli",
+      "timestamp": "2026-09-21T16:28:05.806Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 5,
+        "forecastCloudCover": 5,
+        "condition": {
+          "icon": "bi-moon-stars",
+          "text": "Açık",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 0,
+        "bestMatchCloud": 20,
+        "modelFallbackCloud": 12,
+        "cloudPct": 2,
+        "ageMinutes": 27.994116666666667,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          0,
+          13
+        ],
+        "oktas": 0,
+        "station": 91023,
+        "observationTime": "2026-09-21T16:10:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 5.333333333333333
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T05-36-07-135Z.json:0:Sample Site:Bandirma",
+      "timestamp": "2026-09-22T05:36:05.918Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 21.01895,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T05:12:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T05-41-31-700Z.json:0:Bandirma merkez",
+      "timestamp": "2026-09-22T05:41:09.665Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 25.952583333333333,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T05:12:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T05-41-31-700Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-09-22T05:41:15.741Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 26.176316666666665,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T05:12:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T05-41-31-700Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-09-22T05:41:21.007Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 26.275366666666667,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T05:12:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T05-41-31-700Z.json:3:Marmara Sample Site",
+      "timestamp": "2026-09-22T05:41:30.283Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 26.449166666666667,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T05:12:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T06-35-22-192Z.json:0:Is Yeri",
+      "timestamp": "2026-09-22T06:35:21.018Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 20.227733333333333,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T06:10:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T06-48-22-297Z.json:0:Is Yeri",
+      "timestamp": "2026-09-22T06:48:20.875Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 18.22465,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T06:30:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T07-14-47-677Z.json:0:Is Yeri",
+      "timestamp": "2026-09-22T07:14:46.519Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 29.71725,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T06:50:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T20-06-42-461Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-22T20:06:41.248Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 92,
+        "modelFallbackCloud": 92,
+        "cloudPct": 100,
+        "ageMinutes": 21.618916666666667,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T19:43:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T20-07-05-651Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-22T20:07:04.405Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 92,
+        "modelFallbackCloud": 92,
+        "cloudPct": 100,
+        "ageMinutes": 21.923916666666667,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T19:43:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T20-17-21-410Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-22T20:17:20.243Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 93,
+        "modelFallbackCloud": 93,
+        "cloudPct": 100,
+        "ageMinutes": 32.290816666666665,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T20:00:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-22T23-52-34-825Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-22T23:52:33.218Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 100,
+        "ageMinutes": 22.50305,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-22T23:30:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-23T01-41-46-575Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-23T01:41:45.356Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 98,
+        "modelFallbackCloud": 98,
+        "cloudPct": 100,
+        "ageMinutes": 26.700333333333333,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-23T01:15:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-23T01-42-06-723Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-23T01:42:05.305Z",
+      "isDay": false,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 100,
+        "bestMatchCloud": 98,
+        "modelFallbackCloud": 98,
+        "cloudPct": 100,
+        "ageMinutes": 27.01405,
+        "directSun": null,
+        "viewQuality": 1,
+        "satelliteWeight": 0.75
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-23T01:15:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 100
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-23T04-16-14-138Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-23T04:16:12.925Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 77,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 70,
+        "ageMinutes": 31.15475,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-23T04:00:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 89
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-23T04-16-33-230Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-23T04:16:31.781Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 77,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 70,
+        "ageMinutes": 31.4791,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-23T04:00:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 89
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-09-23T04-18-32-488Z.json:0:Marmarakoy",
+      "timestamp": "2026-09-23T04:18:30.593Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 100,
+        "forecastCloudCover": 100,
+        "condition": {
+          "icon": "bi-clouds",
+          "text": "Kapalı / Çok Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 77,
+        "bestMatchCloud": 100,
+        "modelFallbackCloud": 100,
+        "cloudPct": 70,
+        "ageMinutes": 33.45715,
+        "directSun": false,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-09-23T04:00:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 89
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-10-01T15-52-11-804Z.json:0:Bandirma merkez",
+      "timestamp": "2026-10-01T15:51:47.399Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 34,
+        "forecastCloudCover": 34,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 98,
+        "bestMatchCloud": 53,
+        "modelFallbackCloud": 42,
+        "cloudPct": 98,
+        "ageMinutes": 21.5933,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-10-01T15:20:00.000Z",
+        "distance": 3.09,
+        "recordedCloud": 66
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-10-01T15-52-11-804Z.json:1:Bandirma Ornekli",
+      "timestamp": "2026-10-01T15:51:53.276Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 33,
+        "forecastCloudCover": 33,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 98,
+        "bestMatchCloud": 52,
+        "modelFallbackCloud": 41,
+        "cloudPct": 88,
+        "ageMinutes": 21.8333,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-10-01T15:20:00.000Z",
+        "distance": 6.26,
+        "recordedCloud": 66
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-10-01T15-52-11-804Z.json:2:Bandirma Marmarakoy",
+      "timestamp": "2026-10-01T15:51:57.060Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 34,
+        "forecastCloudCover": 34,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 98,
+        "bestMatchCloud": 53,
+        "modelFallbackCloud": 42,
+        "cloudPct": 98,
+        "ageMinutes": 21.894716666666667,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-10-01T15:20:00.000Z",
+        "distance": 2.41,
+        "recordedCloud": 66
+      }
+    },
+    {
+      "name": "yer-dogrulama-2026-10-01T15-52-11-804Z.json:3:Marmara Sample Site",
+      "timestamp": "2026-10-01T15:52:04.389Z",
+      "isDay": true,
+      "current": {
+        "cloudCover": 34,
+        "forecastCloudCover": 34,
+        "condition": {
+          "icon": "bi-cloud-sun",
+          "text": "Güneşli / Parçalı Bulutlu",
+          "rainy": false
+        }
+      },
+      "observation": {
+        "kind": "cloud-mask",
+        "usableForCloud": true,
+        "observedCloud": 99,
+        "bestMatchCloud": 53,
+        "modelFallbackCloud": 42,
+        "cloudPct": 90,
+        "ageMinutes": 21.958716666666668,
+        "directSun": true,
+        "viewQuality": 1,
+        "satelliteWeight": 0.5
+      },
+      "reference": {
+        "band": [
+          75,
+          100
+        ],
+        "oktas": 7,
+        "station": 91023,
+        "observationTime": "2026-10-01T15:20:00.000Z",
+        "distance": 4.6,
+        "recordedCloud": 67
+      }
+    }
+  ]
+}

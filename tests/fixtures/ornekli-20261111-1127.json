@@ -1,0 +1,81 @@
+{
+ "_not": "11:27 kopyası Telegram'da satelliteCandidate içinde kesildi; işlenmiş observation'dan yalnız HAM ışınım alanları + Best Match/Core bağlamı alındı (füzyon çıktısı alanları alınmadı).",
+ "Core3": {
+  "cloud": 64,
+  "low": 40,
+  "mid": 8.777777777777777,
+  "high": 52.222222222222214
+ },
+ "radiation": {
+  "sampleTimeMs": 1794384600000,
+  "dni": 514.7,
+  "ghi": 423.4,
+  "clearSkyGhi": 456.9,
+  "isSyntheticClearSky": false,
+  "clearSkyIndex": 0.9266797986430291,
+  "observedCloud": 50,
+  "kind": "radiation",
+  "ageMinutes": 17.119233333333334,
+  "fresh": true,
+  "usableForCloud": true,
+  "satelliteWeight": 0.75,
+  "directSun": true,
+  "directSunAgeMinutes": 17.119233333333334,
+  "temporalSpread": 61,
+  "transition": true,
+  "recentSampleCount": 3,
+  "gridLatitude": 40.300003,
+  "gridLongitude": 28.05,
+  "source": "Open-Meteo Satellite Radiation / satellite_radiation_seamless",
+  "bestMatchCloud": 59,
+  "bestMatchLowCloud": 33,
+  "bestMatchMidCloud": 23,
+  "bestMatchHighCloud": 25,
+  "bestMatchSampleTime": "2026-11-11T11:15",
+  "bestMatchSource": "Open-Meteo Best Match current",
+  "modelFallbackCloud": 59,
+  "modelFallbackDecisionMode": "best-near-consensus",
+  "modelFallbackConfidence": "medium-high",
+  "coreModelClouds": [
+   {
+    "key": "ecmwf",
+    "label": "ECMWF",
+    "cloud": 37,
+    "lowCloud": 5,
+    "midCloud": 1,
+    "humidity": 71,
+    "displayBand": "partly-cloudy",
+    "weight": 40,
+    "correlatedWithBest": false
+   },
+   {
+    "key": "gfs",
+    "label": "GFS",
+    "cloud": 100,
+    "lowCloud": 5,
+    "midCloud": 5,
+    "humidity": 68,
+    "displayBand": "overcast",
+    "weight": 30,
+    "correlatedWithBest": false
+   },
+   {
+    "key": "icon",
+    "label": "ICON",
+    "cloud": 64,
+    "lowCloud": 40,
+    "midCloud": 30,
+    "humidity": 76,
+    "displayBand": "mostly-cloudy",
+    "weight": 20,
+    "correlatedWithBest": false
+   }
+  ],
+  "coreDisplayMajorityBand": null,
+  "coreDisplayMajorityCount": 0,
+  "coreDisplayModelCount": 0
+ },
+ "ekranda": {
+  "effectiveCloud": 54
+ }
+}

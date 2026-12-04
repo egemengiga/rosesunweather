@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {stopOwnBrowser,readDebugPort} = require('./lib/own-browser-stop.cjs');
+let calls=[],kills=0;
+const run=(...a)=>calls.push(a);
+stopOwnBrowser({pid:12345,exitCode:null,signalCode:null,kill:()=>kills++},'win32',run);
+assert.deepEqual(calls[0].slice(0,2),['taskkill',['/PID','12345','/T','/F']]);
+assert.equal(calls[0][2].windowsHide,true);
+assert.equal(kills,1);
+for(const child of [null,{pid:0},{pid:-1},{pid:1,exitCode:0,signalCode:null}])stopOwnBrowser(child,'win32',run);
+assert.equal(calls.length,1);
+for(const code of ['EBUSY','EPERM','ENOENT'])assert.equal(readDebugPort('owned-profile',()=>{throw Object.assign(new Error(code),{code});}),null);
+assert.equal(readDebugPort('owned-profile',()=> '12345\r\n/path'),12345);
+assert.equal(readDebugPort('owned-profile',()=> 'incomplete'),null);
+assert.throws(()=>readDebugPort('owned-profile',()=>{throw Object.assign(new Error('disk'),{code:'EIO'});}));
+console.log('Owned browser cleanup / port readiness: PASS (10 assertions; only supplied PID tree)');
