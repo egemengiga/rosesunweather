@@ -17,7 +17,7 @@ A multi-model Progressive Web App (PWA) for practical daily weather decisions, l
   - `rainviewer.js` — RainViewer radar tile priority, Universal Blue RGBA→dBZ decoding, and continuity guard.
   - `reality-lightning.js` — Optical lightning observation layer (MTG LI / GOES GLM / METAR fallback).
   - `reality-fog.js` — Visibility, dew-point depression, and fog reality layer.
-  - `suncalc.js` — Astronomical sunrise/sunset, twilight, and lunar phase calculations (MIT; see `THIRD_PARTY_NOTICES.txt`).
+  - `suncalc.js` — Astronomical sunrise/sunset, twilight, and lunar phase calculations (BSD-2-Clause; see `THIRD_PARTY_NOTICES.txt`).
 - **Practical Decision Cards:** Umbrella / precipitation decision, clothing guidance across 5 chronological periods, window-cleaning & car-wash advisories, hourly 24-hour & 15-day forecast charts, UV & glare protection, air quality & pollen.
 - **Multilingual Support (`TR`, `EN`, `DE`, `RU`):** Complete interface and voice-reading localization (`i18n-ru.js` for Russian).
 - **Voice Summaries & Optional Offline-Cached TTS:** Web Speech API plus optional SHA-256-verified Piper TTS worker (`piper-tts-worker.js`).
