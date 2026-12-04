@@ -1,4 +1,4 @@
-/* OTOMATİK KOPYA — ELLE DÜZENLEMEYİN. Ana uygulama index.html v10.9.71 arama sıralaması
+/* OTOMATİK KOPYA — ELLE DÜZENLEMEYİN. Ana uygulama index.html v10.9.72 arama sıralaması
  * (searchLocation: dedupe → isAllowed → score → centroid). Özet 8bb2f104ec8b236e.
  * Yeniden üret: node gecmis/scripts/ana-arama-kopyala.cjs [gelecek.js yolu] */
 /* eslint-disable */

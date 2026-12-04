@@ -57,15 +57,15 @@ esit(HTML.split(ortak7).length - 1, 24, 'ortak kart CSS listesine 24 kuralda kat
 dogrula(!HTML.includes(':is(#ghYenilikKarti, #ghGecmisDuyuruKarti, #ghGelecekDuyuruKarti, #ghRuscaDuyuruKarti, #ghSurumYenilikKarti, #ghCikolataDuyuruKarti)'), 'eski 6li liste kalmadi');
 dogrula(/#ghPwaYardimSatiri:not\(\.gh-pwa-goster\) \{ display: none; \}/.test(HTML), 'kilavuz satiri yalniz .gh-pwa-goster ile gorunur');
 
-const sira = ['ghYardimKur();', 'if (typeof window.ghPwaYukleKur === "function") window.ghPwaYukleKur();', 'ghSurumYenilikleriKur();', 'ghCikolataDuyurusuKur();', 'ghRuscaDuyurusuKur();', 'ghSosyalTakipKur();', 'ghAcikTemaDuyurusuKur();', 'ghGelecekDuyurusuKur();', 'ghGecmisDuyurusuKur();']
+const sira = ['ghYardimKur();', 'if (typeof window.ghPwaYukleKur === "function") window.ghPwaYukleKur();', 'ghSurumYenilikleriKur();', 'ghCikolataDuyurusuKur();', 'ghRuscaDuyurusuKur();', 'ghAcikTemaDuyurusuKur();', 'ghGelecekDuyurusuKur();', 'ghGecmisDuyurusuKur();']
   .map(x => HTML.indexOf('\n' + x));
-dogrula(sira.every((v, i) => v > 0 && (i === 0 || v > sira[i - 1])), `kurulum sirasi rehber -> YUKLE -> yenilikler -> Cikolata -> Rusca -> takip -> acik tema -> Gelecek -> Gecmis (${sira})`);
-esit((HTML.match(/if \(window\.__ghPwaYukleBuAcilista\) return;/g) || []).length, 5, 'ses / Cikolata / Rusca / takip / acik tema bu acilista kurulmaz (5 satir)');
+dogrula(sira.every((v, i) => v > 0 && (i === 0 || v > sira[i - 1])), `kurulum sirasi rehber -> YUKLE -> yenilikler -> Cikolata -> Rusca -> acik tema -> Gelecek -> Gecmis (${sira})`);
+esit((HTML.match(/if \(window\.__ghPwaYukleBuAcilista\) return;/g) || []).length, 4, 'ses / Cikolata / Rusca / acik tema bu acilista kurulmaz (4 satir; v10.9.72 sosyal takip ekrani kaldirildi)');
 esit((HTML.match(/if \(window\.__ghPwaYukleBuAcilista\) return false;/g) || []).length, 2, 'Gelecek ve Gecmis uygunlugu bu acilista false (2 satir)');
 // v10.9.69: Yeni Yil bildirimi dali PWA dalindan HEMEN sonra gelebilir; PWA yine zincirin ilk dalidir.
 const yardimKapat = HTML.slice(HTML.indexOf('function ghYardimKapat() {'), HTML.indexOf('function ghYardimKur() {'));
 dogrula(/if \(ghYardimIlkZiyaret\) \{[\s\S]*?if \(window\.__ghPwaYukleBuAcilista && typeof window\.ghPwaYukleTetikle === "function"\) \{\s*window\.ghPwaYukleTetikle\(1500\);\s*\}(?: else if \(window\.__ghYeniYilBuAcilista[^\n]*\n[^\n]*\n\s*\})? else if \(window\.__ghSurumYenilikBuAcilista/.test(yardimKapat), 'rehber kapaninca zincirin ILK dali yukle karti');
-esit((HTML.match(/"ghGelecekDuyuruKarti", "(?:ghCikolataDuyuruKarti|ghSurumYenilikKarti)", "ghPwaYukleKarti"(?:, "ghYeniYilDuyuru")?\]|"ghGelecekDuyuruKarti", "ghPwaYukleKarti"(?:, "ghYeniYilDuyuru")?\]/g) || []).length, 3, 'ses / Cikolata / takip bekleme listeleri yukle kartini bekler');
+esit((HTML.match(/"ghGelecekDuyuruKarti", "(?:ghCikolataDuyuruKarti|ghSurumYenilikKarti)", "ghPwaYukleKarti"(?:, "ghYeniYilDuyuru")?\]|"ghGelecekDuyuruKarti", "ghPwaYukleKarti"(?:, "ghYeniYilDuyuru")?\]/g) || []).length, 2, 'ses / Cikolata bekleme listeleri yukle kartini bekler (v10.9.72 sosyal takip ekrani kaldirildi)');
 esit((HTML.match(/document\.getElementById\("ghPwaYukleKarti"\)\?\.classList\.contains\("gh-gorunur"\)/g) || []).length, 3, 'Gecmis / Gelecek / Rusca bekleme kosullari yukle kartini bekler');
 dogrula(/const pyKapat = document\.getElementById\("ghPwaYukleKapat"\);[\s\S]{0,200}translateUiText\("Kapat"\)/.test(HTML), 'x dugmesinin aria-label i dil degisiminde cevrilir');
 dogrula(HTML.includes('const GH_YARDIM_DAMGASI = "2026-09-25-15-gun-v1";'), 'GH_YARDIM_DAMGASI artirilmadi (rehber herkese yeniden acilmaz)');

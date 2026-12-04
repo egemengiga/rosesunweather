@@ -1,10 +1,36 @@
-# RoseSun Weather
+<div align="center">
 
-Free, ad-free, tracking-free, non-profit, experimental, open-source weather application.
+<img src="assets/branding/v2/png/icon-512.png" alt="RoseSun Weather logo" width="128" height="128">
+
+<h1>RoseSun Weather</h1>
+
+<p><strong>Free, ad-free, tracking-free, non-profit, experimental, open-source weather application.</strong></p>
+
+<p>
+  <a href="LICENSE"><img src=".github/badges/license.svg" alt="License: Apache 2.0"></a>
+  <a href="CHANGELOG.md"><img src=".github/badges/version.svg" alt="Version: 10.9.72"></a>
+  <img src=".github/badges/platform.svg" alt="Platform: PWA">
+  <img src=".github/badges/ads.svg" alt="Ads: None">
+  <img src=".github/badges/tracking.svg" alt="Tracking: None">
+</p>
+
+<p>English · Türkçe · Deutsch · Русский</p>
+
+<p>
+  <a href="https://rosesunweather.com/"><strong>Live Website</strong></a> ·
+  <a href="https://github.com/egemengiga/rosesunweather/issues"><strong>Report an Issue</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>Contribute</strong></a>
+</p>
+
+</div>
+
+---
+
+## About RoseSun Weather
 
 A multi-model Progressive Web App (PWA) for practical daily weather decisions, live radar & satellite calibration, voice summaries, and historical weather exploration.
 
-**Current Release:** `v10.9.71`
+**Current Release:** `v10.9.72` — Open Source Community Update
 
 ---
 
@@ -98,3 +124,11 @@ For the historical companion app (`gecmis/`), configure `GH_GECMIS_WEBROOT`, `GH
 - The source code is licensed under the [Apache License, Version 2.0](LICENSE). Commercial use, modification and redistribution are permitted under its terms; keep the [`NOTICE`](NOTICE) file with redistributions.
 - Third-party components keep their own licenses; see [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt).
 - The software license does not automatically grant rights to the RoseSun Weather name, logo or mascot. See [`TRADEMARK.md`](TRADEMARK.md).
+
+---
+
+## Community
+
+- **Bug reports and feature ideas:** [GitHub Issues](https://github.com/egemengiga/rosesunweather/issues) (a GitHub account is required).
+- **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests are reviewed and merged only by the maintainer.
+- **Security:** please do not post vulnerability details in public issues; see [`SECURITY.md`](SECURITY.md).

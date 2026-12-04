@@ -53,11 +53,11 @@ dogrula(/Türkçe, İngilizce ve Almanca/.test(METIN.p1) && !/Rusça/.test(METIN
 const ortak = ':is(#ghYenilikKarti, #ghGecmisDuyuruKarti, #ghGelecekDuyuruKarti, #ghRuscaDuyuruKarti, #ghSurumYenilikKarti, #ghCikolataDuyuruKarti, #ghPwaYukleKarti)';
 dogrula(HTML.split(ortak).length - 1 === 24, `ortak kart CSS listesine 24 kuralda katildi (${HTML.split(ortak).length - 1})`);
 dogrula(!HTML.includes(':is(#ghYenilikKarti, #ghGecmisDuyuruKarti, #ghGelecekDuyuruKarti, #ghRuscaDuyuruKarti)'), 'eski 4lu liste kalmadi');
-const sira = ['ghYardimKur();', 'ghSurumYenilikleriKur();', 'ghRuscaDuyurusuKur();', 'ghSosyalTakipKur();', 'ghAcikTemaDuyurusuKur();', 'ghGelecekDuyurusuKur();', 'ghGecmisDuyurusuKur();']
+const sira = ['ghYardimKur();', 'ghSurumYenilikleriKur();', 'ghRuscaDuyurusuKur();', 'ghAcikTemaDuyurusuKur();', 'ghGelecekDuyurusuKur();', 'ghGecmisDuyurusuKur();']
   .map(x => HTML.indexOf('\n' + x));
-dogrula(sira.every((v, i) => v > 0 && (i === 0 || v > sira[i - 1])), `kurulum sirasi rehber -> YENILIKLER -> Rusca -> takip -> acik tema -> Gelecek -> Gecmis (${sira})`);
-// v10.9.13: Cikolata duyurusu da panelin acilisinda kurulmaz (6. satir).
-dogrula((HTML.match(/if \(window\.__ghSurumYenilikBuAcilista\) return/g) || []).length === 6, 'Rusca / takip / acik tema / Gelecek / Gecmis / Cikolata panelin acilisinda kurulmaz (6 satir)');
+dogrula(sira.every((v, i) => v > 0 && (i === 0 || v > sira[i - 1])), `kurulum sirasi rehber -> YENILIKLER -> Rusca -> acik tema -> Gelecek -> Gecmis (${sira})`);
+// v10.9.13: Cikolata duyurusu da panelin acilisinda kurulmaz. v10.9.72: sosyal takip ekrani kaldirildi (6 -> 5 satir).
+dogrula((HTML.match(/if \(window\.__ghSurumYenilikBuAcilista\) return/g) || []).length === 5, 'Rusca / acik tema / Gelecek / Gecmis / Cikolata panelin acilisinda kurulmaz (5 satir)');
 dogrula(HTML.includes(`const GH_SURUM_YENILIK_ANAHTAR = "${ANAHTAR}";`), 'surume ozgu anahtar');
 const fonkAdlari = ['ghSurumYenilikBekliyorMu', 'ghSurumYenilikIsaretle', 'ghSurumYenilikDepoYazilabilirMi', 'ghSurumYenilikAcikMi',
   'ghSurumYenilikGizle', 'ghSurumYenilikSesAyarlarinaGit', 'ghSurumYenilikTetikle', 'ghSurumYenilikleriKur'];
@@ -308,7 +308,7 @@ function ortam({ depo = {}, ilkZiyaret = false, rusca = false, takip = false, de
 
 // ---------------------------------------------------------------- C. diger duyurularla etkilesim (gercek fonksiyonlar)
 {
-  const kod = ['ghYardimKapat', 'ghRuscaDuyurusuKur', 'ghSosyalTakipKur'].map(a => extractFunction(HTML, a)).join('\n');
+  const kod = ['ghYardimKapat', 'ghRuscaDuyurusuKur'].map(a => extractFunction(HTML, a)).join('\n');
   function cevre({ bayrak, ilkZiyaret = false, yardimGoruldu = true }) {
     const cagri = [];
     const oge = () => ({ classList: sinifListesi(['gh-acik']), addEventListener() {}, setAttribute() {}, getAttribute: () => null });
@@ -337,16 +337,16 @@ function ortam({ depo = {}, ilkZiyaret = false, rusca = false, takip = false, de
   c = cevre({ bayrak: false, ilkZiyaret: true });
   c.calistir('ghYardimKapat()');
   esit(c.cagri.join(','), 'rusca:1500', 'panel gorulmusse ilk ziyaret zinciri eskisi gibi (Rusca)');
-  // C3 Rusca ve takip kurulumu panelin acilisinda hicbir sey kurmaz
+  // C3 Rusca kurulumu panelin acilisinda hicbir sey kurmaz (v10.9.72: sosyal takip ekrani kaldirildi)
   c = cevre({ bayrak: true });
-  c.calistir('ghRuscaDuyurusuKur(); ghSosyalTakipKur();');
-  esit(c.cagri.join(','), '', 'panel acilisinda Rusca ve takip ekrani tetiklenmez');
-  dogrula(!c.ctx.__ghRuscaDuyuruBuAcilista && !c.ctx.__ghSosyalTakipBuAcilista, 'Rusca / takip bayraklari kurulmaz (anahtarlar degismez, sonraki ziyaret)');
+  c.calistir('ghRuscaDuyurusuKur();');
+  esit(c.cagri.join(','), '', 'panel acilisinda Rusca tetiklenmez');
+  dogrula(!c.ctx.__ghRuscaDuyuruBuAcilista, 'Rusca bayragi kurulmaz (anahtar degismez, sonraki ziyaret)');
   // C4 panel yokken eski davranis aynen
   c = cevre({ bayrak: false });
-  c.calistir('ghRuscaDuyurusuKur(); ghSosyalTakipKur();');
-  esit(c.cagri.join(','), 'rusca:2000', 'panel yokken Rusca eskisi gibi (takip Rusca kapaninca)');
-  dogrula(c.ctx.__ghRuscaDuyuruBuAcilista && c.ctx.__ghSosyalTakipBuAcilista, 'panel yokken eski bayraklar eskisi gibi');
+  c.calistir('ghRuscaDuyurusuKur();');
+  esit(c.cagri.join(','), 'rusca:2000', 'panel yokken Rusca eskisi gibi');
+  dogrula(c.ctx.__ghRuscaDuyuruBuAcilista, 'panel yokken eski bayrak eskisi gibi');
 }
 
 // ---------------------------------------------------------------- D. eski Rusca duyurusu kalici kapali (CANLI onayi)

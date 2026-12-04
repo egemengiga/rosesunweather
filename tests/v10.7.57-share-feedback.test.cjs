@@ -19,18 +19,19 @@ must(index.includes('error?.name === "AbortError"'), 'cancelled native share mus
 must(index.includes('navigator.clipboard?.writeText'), 'clipboard fallback is missing');
 must(index.includes('document.execCommand("copy")'), 'legacy local-copy fallback is missing');
 
-const feedbackLink = index.match(/<a\s+id="feedbackEmailLink"[\s\S]*?<\/a>/)?.[0] || '';
-must(feedbackLink, 'feedback email link is missing');
-must(feedbackLink.includes('mailto:contact@rosesunweather.com?subject='), 'feedback recipient or subject is wrong');
-must(feedbackLink.includes('<span>Geri bildirim gönder</span>'), 'feedback link text is missing');
+// v10.9.72: feedback goes to GitHub Issues (the unverified mailto link was removed).
+const feedbackLink = index.match(/<a\s+id="ghFeedbackLink"[\s\S]*?<\/a>/)?.[0] || '';
+must(feedbackLink, 'feedback link is missing');
+must(feedbackLink.includes('href="https://github.com/egemengiga/rosesunweather/issues"'), 'feedback target is wrong');
+must(!index.includes('mailto:'), 'no mailto link may remain');
+must(feedbackLink.includes('<span data-gh-i18n>Geri bildirim gönder</span>'), 'feedback link text is missing');
 must(index.indexOf('id="feedbackArea"') > index.indexOf('id="cardOrderResetArea"'), 'feedback link must remain at the bottom');
 
 for (const [source, en, de] of [
   ['Site bağlantısını paylaş', 'Share site link', 'Website-Link teilen'],
   ['Site bağlantısı panoya kopyalandı.', 'Site link copied to the clipboard.', 'Der Website-Link wurde in die Zwischenablage kopiert.'],
   ['Site bağlantısı kopyalanamadı.', 'The site link could not be copied.', 'Der Website-Link konnte nicht kopiert werden.'],
-  ['Geri bildirim gönder', 'Send feedback', 'Feedback senden'],
-  ['E-posta ile geri bildirim gönder', 'Send feedback by email', 'Feedback per E-Mail senden']
+  ['Geri bildirim gönder', 'Send feedback', 'Feedback senden']
 ]) {
   must(index.includes(`${JSON.stringify(source)}: ${JSON.stringify(en)}`), `EN translation missing: ${source}`);
   must(index.includes(`${JSON.stringify(source)}: ${JSON.stringify(de)}`), `DE translation missing: ${source}`);

@@ -24,7 +24,7 @@ const LATIN_IZINLI = new Set([
   'RoseSun', 'Weather', 'Core', 'Best', 'Match', 'ECMWF', 'GFS', 'ICON', 'JMA', 'EUMETSAT', 'H-SAF', 'H40B', 'H63', 'ECCC',
   'GeoMet', 'NOAA', 'MRMS', 'CONUS', 'AMeDAS', 'DWD', 'RADOLAN', 'Open-Meteo', 'Forecast', 'API', 'OSM', 'Nominatim',
   'BigDataCloud', 'OpenStreetMap', 'GDACS', 'CAMS', 'AQI', 'European', 'Reality', 'Check', 'REALITY', 'CHECK', 'Practical',
-  'Blend', 'SPF', 'UV400', 'dBZ', 'GPS', 'Wi-Fi', 'HTTP', 'IANA', 'Chrome', 'Firefox', 'Facebook', 'Instagram', 'Cloud',
+  'Blend', 'SPF', 'UV400', 'dBZ', 'GPS', 'Wi-Fi', 'HTTP', 'IANA', 'Chrome', 'Firefox', 'GitHub', 'Issues', 'Apache', 'License', 'Cloud',
   'Mask', 'NWP', 'MSG', 'MTG', 'Himawari', 'IODC', 'Level-2', 'WMS', 'PM2.5', 'PM10', 'TEST', 'MAE', 'IFS', 'W', 'C', 'F',
   'UTC', 'Bremen', 'Leaflet', 'pp', 'UV', 'DE', 'EN', 'TR', 'RU',
   // kimyasal formüller (NO₂, O₃, SO₂, CO), teknik bölüm harfleri, yıldırım haritası sağlayıcıları

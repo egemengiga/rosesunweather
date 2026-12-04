@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in RoseSun Weather looks wrong or does not work.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a problem.
+        **Security vulnerabilities must not be reported here** — see SECURITY.md.
+        Please do not include personal data such as your home address or exact coordinates; a city name is enough.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown under the RoseSun Weather title (for example v10.9.72).
+      placeholder: v10.9.72
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to see instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Search for a city
+        3. ...
+    validations:
+      required: false
+  - type: input
+    id: location
+    attributes:
+      label: Location (city level)
+      description: The city or area you looked at, and the local time if the problem is weather-related.
+      placeholder: Berlin, 14:30 local time
+    validations:
+      required: false
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language
+      options:
+        - English
+        - Türkçe
+        - Deutsch
+        - Русский
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 15, Chrome 131 / iPhone, Safari / Windows, Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Please crop out anything personal.
+    validations:
+      required: false

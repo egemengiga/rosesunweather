@@ -95,11 +95,13 @@ const LATIN_IZINLI = new Set([
   "RoseSun", "Weather", "Core", "Best", "Match", "ECMWF", "GFS", "ICON", "JMA", "EUMETSAT", "H-SAF", "H40B", "H63",
   "ECCC", "GeoMet", "NOAA", "MRMS", "CONUS", "AMeDAS", "DWD", "RADOLAN", "Open-Meteo", "Forecast", "API", "OSM",
   "Nominatim", "BigDataCloud", "OpenStreetMap", "GDACS", "CAMS", "AQI", "European", "Reality", "Check", "REALITY",
-  "CHECK", "Practical", "Blend", "SPF", "UV400", "dBZ", "GPS", "Wi-Fi", "HTTP", "IANA", "Chrome", "Firefox", "Facebook",
-  "Instagram", "Cloud", "Mask", "NWP", "MSG", "MTG", "Himawari", "IODC", "Level-2", "WMS", "PM2.5", "PM10", "TEST",
+  "CHECK", "Practical", "Blend", "SPF", "UV400", "dBZ", "GPS", "Wi-Fi", "HTTP", "IANA", "Chrome", "Firefox",
+  "Cloud", "Mask", "NWP", "MSG", "MTG", "Himawari", "IODC", "Level-2", "WMS", "PM2.5", "PM10", "TEST",
   "MAE", "IFS", "W", "b", "C", "F", "UTC", "Bremen",
   // v10.9.15: "Uygulama olarak yükle" kartı — tarayıcı / işletim sistemi ürün adları (Rusça arayüzde de Latin yazılır).
-  "Safari", "Dock", "macOS", "Sonoma"
+  "Safari", "Dock", "macOS", "Sonoma",
+  // v10.9.72: alt bilgi GitHub baglantilari — urun adlari cevrilmez ("GitHub Issues").
+  "GitHub", "Issues"
 ]);
 const latinKalinti = metin => (String(metin).match(/[A-Za-z][A-Za-z0-9.+\-]*/g) || [])
   .map(w => w.replace(/[.\-]+$/u, ""))

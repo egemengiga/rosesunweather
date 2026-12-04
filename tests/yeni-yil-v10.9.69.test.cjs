@@ -242,10 +242,10 @@ const z = ["window.__ghPwaYukleBuAcilista && typeof window.ghPwaYukleTetikle", "
 dogrula(z.every((v, i) => v > 0 && (i === 0 || v > z[i - 1])), `rehber kapaninca PWA -> Yeni Yil -> ses (${z})`);
 const kurulum = ['if (typeof window.ghPwaYukleKur === "function") window.ghPwaYukleKur();', 'if (typeof window.ghYeniYilKur === "function") window.ghYeniYilKur();', "ghSurumYenilikleriKur();"].map(x => HTML.indexOf("\n" + x));
 dogrula(kurulum.every((v, i) => v > 0 && (i === 0 || v > kurulum[i - 1])), `kurulum sirasi PWA -> Yeni Yil -> ses (${kurulum})`);
-esit((HTML.match(/if \(window\.__ghYeniYilBuAcilista\) return;/g) || []).length, 5, "ses / Cikolata / Rusca / takip / acik tema bu acilista kurulmaz");
+esit((HTML.match(/if \(window\.__ghYeniYilBuAcilista\) return;/g) || []).length, 4, "ses / Cikolata / Rusca / acik tema bu acilista kurulmaz (v10.9.72 sosyal takip ekrani kaldirildi)");
 esit((HTML.match(/if \(window\.__ghYeniYilBuAcilista\) return false;/g) || []).length, 2, "Gelecek ve Gecmis uygunlugu bu acilista false");
 dogrula(/const baskaDuyuru = [^;]*window\.__ghYeniYilBuAcilista/.test(HTML), "masaustu PWA karti Yeni Yil acilisini yutmaz");
-esit((HTML.match(/"ghPwaYukleKarti", "ghYeniYilDuyuru"\]/g) || []).length, 3, "ses / Cikolata / takip bekleme listeleri Yeni Yil bildirimini bekler");
+esit((HTML.match(/"ghPwaYukleKarti", "ghYeniYilDuyuru"\]/g) || []).length, 2, "ses / Cikolata bekleme listeleri Yeni Yil bildirimini bekler (v10.9.72 sosyal takip ekrani kaldirildi)");
 dogrula(HTML.includes('"ghGelecekDuyuruKarti", "ghYeniYilDuyuru"];'), "PWA modulu Yeni Yil bildirimi acikken bekler");
 
 /* ---------- Isaretleme ---------- */

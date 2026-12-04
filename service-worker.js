@@ -1,4 +1,4 @@
-// RoseSun Weather - v10.9.71 PWA service worker
+// RoseSun Weather - v10.9.72 PWA service worker
 // Announcement policy revision: daily-ten (keep existing daily counts).
 // PWA metadata refresh 2026-11-10: display=fullscreen, orientation=any; preserve existing voice caches.
 // Open-tab refresh 2026-11-16: bytes changed on purpose so tabs open since before the support-poll page reload once; cache name unchanged.
@@ -7,7 +7,7 @@
 // v10.7.92: shell dosyalarında ÖNCE tam eşleşme aranır — `?v=` cache-bust'ın
 // çalışması için şart. Gevşek (ignoreSearch) eşleşme yalnız çevrimdışı çaresidir.
 
-const CACHE_NAME = "gercek-hava-v10-9-71";
+const CACHE_NAME = "gercek-hava-v10-9-72";
 
 
 const APP_SHELL = [

@@ -2,6 +2,17 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
+## v10.9.72 — Open Source Community Update
+
+First application update after RoseSun Weather became a public, Apache 2.0 licensed open-source project. Meteorological engines, decision algorithms, model weights and data-source behaviour are unchanged.
+
+- **Social media links removed:** the RoseSun Weather Facebook and Instagram accounts have been closed. The footer links, the full-screen "Follow us" panel, the About page links and the JSON-LD `sameAs` entries were removed together with their CSS, JavaScript and translations (TR, EN, DE, RU). In-app browser detection for the install prompt is unaffected.
+- **New footer:** two side-by-side buttons — **Send feedback** (opens GitHub Issues; a GitHub account is required, which the footer states) and **GitHub** (project repository) — followed by a small, clickable **Apache License 2.0** attribution. The previous e-mail feedback link was removed because a working mailbox could not be verified. The project tagline is unchanged.
+- **About page:** contact now points to GitHub Issues and the source code licence is stated.
+- **Community files:** `CONTRIBUTING.md`, `SECURITY.md`, issue templates (bug report, feature request) and a pull request template. External contributions are merged only after maintainer review; there is no automatic merge or automatic production deployment.
+- **Deployment safety:** `deploy_all.sh` again protects separately deployed paths on the receiver (`/gelecek/` on TEST, `/game/` on production, plus control directories); the open-source packaging had dropped these rsync filters.
+- **README:** open-source showcase header with the original logo, local SVG badges (licence, version, PWA, no ads, no tracking), language list and project links.
+
 ## v10.9.71 — Initial Open-Source Baseline
 
 - **Core 3 Ensemble Engine:** Weighted meteorological blend of ECMWF, ICON, and GFS via Open-Meteo with adaptive Best Match confidence checks.

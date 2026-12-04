@@ -333,9 +333,15 @@ if [ "${DEPLOY_TARGET}" = "test" ]; then
     echo "GH_TEST_WEBROOT ortam degiskeniyle yazilabilir bir test dizini tanimlayin." >&2
     exit 1
   fi
+  # v10.9.72: receiver-side protect filters restored. Separately deployed
+  # sub-sites (/gelecek/ test copy) and control directories are never deleted
+  # by the TEST sync; stale public files of this app are still removed.
   echo "1. TEST dizinine senkronize ediliyor (${TEST_DIR})..."
   if ! rsync -a --no-owner --no-group --chmod=Fu+rw,Fgo+r,Du+rwx,Dgo+rx \
        --checksum --delay-updates --delete-delay \
+       --filter='P /.git/***' --filter='P /.codex/***' \
+       --filter='P /.aws/***' --filter='P /.agents/***' \
+       --filter='P /gelecek/***' \
        -- "${PUBLISH_DIR}/" "${TEST_DIR}/"; then
     echo "HATA: TEST rsync basarisiz." >&2
     exit 1
@@ -372,8 +378,13 @@ if [ ! -d "${PROD_DIR}" ] || [ -L "${PROD_DIR}" ] || \
 fi
 
 echo "3. Production webroot senkronize ediliyor (${PROD_DIR})..."
+# v10.9.72: protect filters restored; /game/ is deployed independently and is
+# kept outside both transfer and deletion.
 if rsync -a --no-owner --no-group --chmod=Fu+rw,Fgo+r,Du+rwx,Dgo+rx \
         --checksum --delay-updates --delete-delay \
+        --filter='P /.git/***' --filter='P /.codex/***' \
+        --filter='P /.aws/***' --filter='P /.agents/***' \
+        --exclude='/game/***' \
         -- "${PUBLISH_DIR}/" "${PROD_DIR}/"; then
     echo "Dosya senkronizasyonu tamamlandi."
 else

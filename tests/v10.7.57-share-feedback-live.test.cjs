@@ -13,7 +13,7 @@ async function main() {
   try {
     const result = await browser.evalp(`(async () => {
       const shareButton = document.getElementById('shareSiteButton');
-      const feedbackLink = document.getElementById('feedbackEmailLink');
+      const feedbackLink = document.getElementById('ghFeedbackLink');
       const resetArea = document.getElementById('cardOrderResetArea');
       const feedbackArea = document.getElementById('feedbackArea');
 
@@ -60,18 +60,19 @@ async function main() {
 
     must(result.nativePayload?.url === result.canonical, 'native share did not receive the canonical URL');
     must(result.copiedUrl === result.canonical, 'clipboard fallback did not copy the canonical URL');
-    must(result.feedbackHref.startsWith('mailto:contact@rosesunweather.com?subject='), 'mailto link is invalid');
+    // v10.9.72: feedback goes to GitHub Issues; the unverified mailto link was removed.
+    must(result.feedbackHref === 'https://github.com/egemengiga/rosesunweather/issues', 'feedback link target is wrong');
     must(result.symbolOnly && result.iconClass.includes('bi-share'), 'share control is not symbol-only');
     must(result.bottomOrder, 'feedback area is not after the reset area');
     must(result.en.shareLabel === 'Share site link', 'EN share label is wrong');
     must(result.en.feedbackText === 'Send feedback', 'EN feedback text is wrong');
-    must(result.en.feedbackLabel === 'Send feedback by email', 'EN feedback label is wrong');
+    must(result.en.feedbackLabel === 'Send feedback via GitHub Issues (GitHub account required, opens in a new tab)', 'EN feedback label is wrong');
     must(result.de.shareLabel === 'Website-Link teilen', 'DE share label is wrong');
     must(result.de.feedbackText === 'Feedback senden', 'DE feedback text is wrong');
-    must(result.de.feedbackLabel === 'Feedback per E-Mail senden', 'DE feedback label is wrong');
+    must(result.de.feedbackLabel === 'Feedback über GitHub Issues senden (GitHub-Konto erforderlich, öffnet in neuem Tab)', 'DE feedback label is wrong');
     must(browser.pageErrors.length === 0, `page errors: ${browser.pageErrors.join(' | ')}`);
 
-    console.log('v10.7.57 browser share + clipboard fallback + mailto + TR/EN/DE UI: PASS');
+    console.log('v10.7.57 browser share + clipboard fallback + GitHub feedback + TR/EN/DE UI: PASS');
   } finally {
     await browser.close();
     if (server) {
