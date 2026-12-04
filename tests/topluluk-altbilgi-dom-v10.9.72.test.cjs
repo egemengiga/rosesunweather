@@ -176,6 +176,16 @@ async function main() {
       if (dolu) break;
       await wait(500);
     }
+    // Yayimlanmis ortamda ilk ziyarette service worker sayfayi bir kez yeniden yukler
+    // (gh_sw_reloaded_*). Olcum, sayfa kimligi (timeOrigin) 8 sn degismeyene kadar beklenir.
+    let sonKimlik = null, sabit = 0;
+    for (let i = 0; i < 40 && sabit < 4; i++) {
+      const k = await evalp(`(() => { const t = document.getElementById('temp'); return /\\d/.test(t?.textContent || '') ? String(performance.timeOrigin) : null; })()`).catch(() => null);
+      sabit = (k && k === sonKimlik) ? sabit + 1 : 0;
+      sonKimlik = k;
+      await wait(2000);
+    }
+    ozet.sayfaSabit = sabit >= 4;
     ozet.surum = await evalp(`document.getElementById('ghVersionLine')?.textContent.trim()`);
     // Tema/sema gecis animasyonlari (body arka plani) olcumu ara degerde yakalamasin.
     await evalp(`(() => { const st = document.createElement('style'); st.id = 'gh-test-gecis-yok'; st.textContent = '*, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }'; document.head.appendChild(st); return true; })()`);
