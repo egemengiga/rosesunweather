@@ -2,7 +2,7 @@
   "id": "./",
   "name": "RoseSun Weather",
   "short_name": "RoseSun",
-  "description": "Core 3 + EUMETSAT H-SAF yağış gözlemi + ECCC GeoMet radar mozaiği + global Best Match model yedeği. v10.9.73",
+  "description": "Core 3 + EUMETSAT H-SAF yağış gözlemi + ECCC GeoMet radar mozaiği + global Best Match model yedeği. v10.9.74",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

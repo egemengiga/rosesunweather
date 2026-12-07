@@ -218,6 +218,16 @@ while read -r shell_dosya; do
 done < <(sed -n '/const APP_SHELL = \[/,/\];/p' "${PUBLISH_DIR}/service-worker.js" | grep -oE '"[^"]+"' | tr -d '"')
 echo "APP_SHELL bütünlüğü doğrulandı."
 
+# Optional area labels are packaged only for TEST. Never stage them in
+# v10-5-14-source, which is tracked by Git.
+if [ -n "${GH_TEST_GPS_AREAS:-}" ]; then
+  if [ "${DEPLOY_TARGET}" != "test" ]; then
+    echo "GH_TEST_GPS_AREAS requires the test deployment target." >&2
+    exit 1
+  fi
+  python3 scripts/test-gps-areas.py "${GH_TEST_GPS_AREAS}" "${PUBLISH_DIR}/index.html"
+fi
+
 # 3b. TEST ortamı: arama motoru indekslemesini paketin içinde kapat.
   # _headers geriye donuk paket uyumlulugu icin kalir; Hosting noindex
   # basligini ayri TEST Nginx vhost'u gonderir.

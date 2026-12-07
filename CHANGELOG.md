@@ -2,6 +2,10 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
+## v10.9.74 — Optional GPS area labels (TEST)
+
+- TEST packages can use an operator-supplied area label file from outside the repository. GPS coordinates continue to determine the weather query.
+
 ## v10.9.73 — Header attribution
 
 - Removed the byline from the shared application header. The version badge and the New Year theme’s 2027 suffix remain visible.
