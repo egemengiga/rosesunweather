@@ -24,9 +24,13 @@ set -euo pipefail
 DEPLOY_TARGET="${GH_DEPLOY_TARGET:-prod}"
 CLEANUP_PUBLISH_DIR=0
 PUBLISH_DIR=""
+PROD_OVERLAY_DIR=""
 GH_REF_HTML=""
 
 cleanup_deploy() {
+  if [ -n "${PROD_OVERLAY_DIR}" ]; then
+    rm -rf -- "${PROD_OVERLAY_DIR}"
+  fi
   if [ "${CLEANUP_PUBLISH_DIR}" = "1" ] && [ -n "${PUBLISH_DIR}" ] && [ -d "${PUBLISH_DIR}" ]; then
     rm -rf "${PUBLISH_DIR}"
   fi
@@ -225,7 +229,7 @@ if [ -n "${GH_TEST_GPS_AREAS:-}" ]; then
     echo "GH_TEST_GPS_AREAS requires the test deployment target." >&2
     exit 1
   fi
-  python3 scripts/test-gps-areas.py "${GH_TEST_GPS_AREAS}" "${PUBLISH_DIR}/index.html"
+  python3 scripts/package-gps-areas.py "${GH_TEST_GPS_AREAS}" "${PUBLISH_DIR}/index.html"
 fi
 
 # 3b. TEST ortamı: arama motoru indekslemesini paketin içinde kapat.
@@ -325,6 +329,16 @@ with zipfile.ZipFile(zout, 'w', zipfile.ZIP_DEFLATED) as zf:
   fi
 fi
 
+# Production area labels modify a temporary copy. The tracked release
+# directory is always built from the unconfigured source.
+DEPLOY_PAYLOAD="${PUBLISH_DIR}"
+if [ "${DEPLOY_TARGET}" = "prod" ] && [ -n "${GH_PROD_GPS_AREAS:-}" ]; then
+  PROD_OVERLAY_DIR="$(mktemp -d -t gercek-hava-prod-XXXXXX)"
+  cp -a -- "${PUBLISH_DIR}/." "${PROD_OVERLAY_DIR}/"
+  python3 scripts/package-gps-areas.py "${GH_PROD_GPS_AREAS}" "${PROD_OVERLAY_DIR}/index.html"
+  DEPLOY_PAYLOAD="${PROD_OVERLAY_DIR}"
+fi
+
 # GH_DEPLOY_DRY_RUN=1 ile yalnız paket kurulur ve doğrulanır; yayın yapılmaz.
 if [ "${GH_DEPLOY_DRY_RUN:-0}" = "1" ]; then
   echo "DRY RUN (${DEPLOY_TARGET}): paket hazır ve doğrulandı, yayın adımları atlandı."
@@ -396,7 +410,7 @@ if rsync -a --no-owner --no-group --chmod=Fu+rw,Fgo+r,Du+rwx,Dgo+rx \
         --filter='P /.aws/***' --filter='P /.agents/***' \
         --filter='P /yandex_*.html' \
         --exclude='/game/***' \
-        -- "${PUBLISH_DIR}/" "${PROD_DIR}/"; then
+        -- "${DEPLOY_PAYLOAD}/" "${PROD_DIR}/"; then
     echo "Dosya senkronizasyonu tamamlandi."
 else
     echo "HATA: Production rsync basarisiz; production deploy tamamlanmadi!" >&2
@@ -405,7 +419,7 @@ fi
 
 # Yerel yayin dizinindeki kritik dosyalar paketle bayt bayt ayni olmali.
 for dosya in index.html service-worker.js manifest.webmanifest; do
-    if ! kaynak_sha="$(sha256sum -- "${PUBLISH_DIR}/${dosya}")" ||
+    if ! kaynak_sha="$(sha256sum -- "${DEPLOY_PAYLOAD}/${dosya}")" ||
        ! hedef_sha="$(sha256sum -- "${PROD_DIR}/${dosya}")"; then
         echo "HATA: SHA256 okunamadi: ${dosya}" >&2
         exit 1

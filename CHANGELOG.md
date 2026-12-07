@@ -2,9 +2,9 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
-## v10.9.74 — Optional GPS area labels (TEST)
+## v10.9.74 — Optional GPS area labels
 
-- TEST packages can use an operator-supplied area label file from outside the repository. GPS coordinates continue to determine the weather query.
+- Deployments can use an operator-supplied area label file from outside the repository. The tracked release directory contains no configured areas. GPS coordinates continue to determine the weather query.
 
 ## v10.9.73 — Header attribution
 

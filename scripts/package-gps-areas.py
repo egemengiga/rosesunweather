@@ -1,4 +1,4 @@
-"""Insert operator-defined labels into a generated TEST package."""
+"""Insert operator-defined labels into a generated deployment package."""
 import json
 from pathlib import Path
 import sys
