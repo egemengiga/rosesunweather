@@ -6,7 +6,7 @@
   <title>RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu</title>
   <meta name="description" content="Saatlik ve 15 günlük hava durumu, yağış tahminleri, şemsiye ve giyim tavsiyeleri, sesli tahminler ve geçmiş hava durumu. Ücretsiz, reklamsız ve takipsiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="gh-version" content="v10.9.72">
+  <meta name="gh-version" content="v10.9.73">
   <link rel="canonical" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="tr" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="en" href="https://rosesunweather.com/en/">
@@ -257,7 +257,7 @@ try {
 (function () {
   var dil = null;
   try { dil = ghDilKarariOku().dil; } catch (e) {}
-  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.72"><\/script>');
+  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.73"><\/script>');
 })();
   </script>
   <script id="gh-free-orientation">
@@ -1350,7 +1350,7 @@ try {
     /* v10.8.95: 🎃 · Geçmiş · Tema aynı satırda, üçü 36×36 (eski 🎃 ölçüsü), aralık 8 px. */
     #ghFullscreenButton[hidden], #ghFullscreenHelpRow[hidden] { display: none; }
     #ghFutureButton, #ghHistoryButton, #ghThemeButton { width: 36px; height: 36px; flex: 0 0 auto; }
-    /* v10.8.71: Geçmiş düğmesi eklenince 360 px altında "by RoseSun Weather" yazısı
+    /* v10.8.71: Geçmiş düğmesi eklenince 360 px altında marka alt yazısı
      * düğmenin altına taşıyordu (ölçüldü, 320 px: TR 16 / EN 28 / DE 31 px örtüşme;
      * v10.8.70'te hiçbir genişlikte örtüşme yoktu). YALNIZ bu genişlikte Konum
      * düğmesi ikon olarak kalır; metin ekran okuyucu için erişilebilir durur.
@@ -1518,6 +1518,7 @@ try {
      * (33–103 px, ölçüldü); dar ekranda ek alt satıra iner, 640 px ve üstünde tek satır. */
     @media (max-width: 639.98px) { html.gh-test-ortami #ghVersionLine { white-space: normal; } }
     html.gh-test-ortami #ghVersionLine[data-test-ek]::after { content: " - " attr(data-test-ek); color: #c084fc; -webkit-text-fill-color: #c084fc; }
+    html.gh-test-ortami[data-theme="newyear"] #ghVersionLine[data-test-ek]::after { content: " - " attr(data-test-ek) " \00B7  \2726  2027"; }
     .gh-header-actions {
       display: flex;
       align-items: center;
@@ -4938,9 +4939,8 @@ html[data-scheme="light"] .rs79-surface{--rs79-ink:#1e293b;--rs79-muted:#475569;
 #appHeader h1.gh-brand-title{margin:0;gap:7px;font-size:clamp(1.125rem,2vw,1.5rem);line-height:1.2;white-space:normal}
 #appHeader .brand-logo-icon{width:26px!important;height:26px!important}
 #appHeader .gh-header-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px;margin-top:2px;font-size:12px;line-height:1.35}
-#appHeader .gh-header-caption>span{white-space:nowrap}
 #appHeader #ghVersionLine{margin:0;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
-#appHeader .gh-header-caption>span,#appHeader #ghVersionLine{font-weight:500}
+#appHeader #ghVersionLine{font-weight:500}
 #appHeader .gh-header-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 #appHeader .gh-header-preferences{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 #appHeader #unitControls{gap:6px;padding:4px;flex:0 0 auto}
@@ -5024,11 +5024,10 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
                yazildigi gunden beri hicbir glif cizmiyordu (bos bir kutu).
                Yazarin niyeti belli oldugu icin en yakin gercek ikonla
                degistirildi. -->
-          <img src="rosesun-logo-header-transparent.svg?v=10.9.72" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
+          <img src="rosesun-logo-header-transparent.svg?v=10.9.73" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
         </h1>
           <div class="gh-header-caption">
-            <span class="rgb-gradient-text neon-soft-text">by RoseSun Weather</span>
-            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.72</div>
+            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.73</div>
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
@@ -6254,12 +6253,12 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
     if (scene.dataset.scene !== next) scene.dataset.scene = next;
   };
 </script>
-<script src="./suncalc.js?v=10.9.72"></script>
-<script src="./reality-cloud.js?v=10.9.72"></script>
-<script src="./reality-precip.js?v=10.9.72"></script>
-<script src="./rainviewer.js?v=10.9.72"></script>
-<script src="./reality-lightning.js?v=10.9.72"></script>
-<script src="./reality-fog.js?v=10.9.72"></script>
+<script src="./suncalc.js?v=10.9.73"></script>
+<script src="./reality-cloud.js?v=10.9.73"></script>
+<script src="./reality-precip.js?v=10.9.73"></script>
+<script src="./rainviewer.js?v=10.9.73"></script>
+<script src="./reality-lightning.js?v=10.9.73"></script>
+<script src="./reality-fog.js?v=10.9.73"></script>
 <script id="rs-header-diag80">
 // Opt-in TEST diagnostics. No weather data, storage, network or automatic layout reads.
 (() => {
@@ -10296,7 +10295,7 @@ function ghRuSozluguYukle() {
   if (ghRuSozlukSozu) return ghRuSozlukSozu;
   ghRuSozlukSozu = new Promise(resolve => {
     const betik = document.createElement("script");
-    betik.src = "./i18n-ru.js?v=10.9.72";
+    betik.src = "./i18n-ru.js?v=10.9.73";
     betik.async = true;
     betik.onload = () => resolve(ghRuSozluguBagla());
     betik.onerror = () => resolve(false);
@@ -10333,7 +10332,7 @@ function applyLanguage(language, { persist = true, rerender = true } = {}) {
     ghDilSeridiGizle();
   }
   document.documentElement.lang = activeLanguage;
-  const GH_APP_VERSION = "v10.9.72";
+  const GH_APP_VERSION = "v10.9.73";
   const isTestEnv = (document.querySelector('meta[name="gh-environment"]')?.content === "test") || location.hostname === "test.rosesunweather.com";
   const seoBasliklar = {
     tr: "RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu",
@@ -35092,7 +35091,7 @@ window.addEventListener("load", () => {
   const PK_TERCIH = "rsw_ses_tercihi_v1";
   const PK_KURULU = "rsw_piper_kurulu_v1";
   const PK_SURUM = "1";
-  const PK_WORKER = "./piper-tts-worker.js?v=10.9.72";
+  const PK_WORKER = "./piper-tts-worker.js?v=10.9.73";
   const PK_JSD = "https://cdn.jsdelivr.net/npm/";
   const PK_RH = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a/";
   const PK_EMA = "https://huggingface.co/ozcancelik/ema-lightning-onnx/resolve/13c431db0356b2f7fafb1247cd823ec0d777c820/";
@@ -36269,7 +36268,7 @@ window.addEventListener("load", () => {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.72", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.73", {
           scope: "./",
           updateViaCache: "none"
         });
@@ -36341,7 +36340,7 @@ window.addEventListener("load", () => {
       /* v10.7.92: yardım penceresi bu bayrağa bakar; sayfa birazdan yeniden
        * yüklenecekse pencere açılmaz (açılıp anında kaybolması engellenir). */
       window.__ghSurumYenilemesiBekliyor = true;
-      const reloadKey = "gh_sw_reloaded_v10_9_72";
+      const reloadKey = "gh_sw_reloaded_v10_9_73";
       if (sessionStorage.getItem(reloadKey)) { settleStartup(); return; }
       refreshing = true;
 
