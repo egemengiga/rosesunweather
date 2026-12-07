@@ -6,7 +6,7 @@
   <title>RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu</title>
   <meta name="description" content="Saatlik ve 15 günlük hava durumu, yağış tahminleri, şemsiye ve giyim tavsiyeleri, sesli tahminler ve geçmiş hava durumu. Ücretsiz, reklamsız ve takipsiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="gh-version" content="v10.9.73">
+  <meta name="gh-version" content="v10.9.74">
   <link rel="canonical" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="tr" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="en" href="https://rosesunweather.com/en/">
@@ -257,7 +257,7 @@ try {
 (function () {
   var dil = null;
   try { dil = ghDilKarariOku().dil; } catch (e) {}
-  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.73"><\/script>');
+  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.74"><\/script>');
 })();
   </script>
   <script id="gh-free-orientation">
@@ -5024,10 +5024,10 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
                yazildigi gunden beri hicbir glif cizmiyordu (bos bir kutu).
                Yazarin niyeti belli oldugu icin en yakin gercek ikonla
                degistirildi. -->
-          <img src="rosesun-logo-header-transparent.svg?v=10.9.73" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
+          <img src="rosesun-logo-header-transparent.svg?v=10.9.74" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
         </h1>
           <div class="gh-header-caption">
-            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.73</div>
+            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.74</div>
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
@@ -6253,12 +6253,12 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
     if (scene.dataset.scene !== next) scene.dataset.scene = next;
   };
 </script>
-<script src="./suncalc.js?v=10.9.73"></script>
-<script src="./reality-cloud.js?v=10.9.73"></script>
-<script src="./reality-precip.js?v=10.9.73"></script>
-<script src="./rainviewer.js?v=10.9.73"></script>
-<script src="./reality-lightning.js?v=10.9.73"></script>
-<script src="./reality-fog.js?v=10.9.73"></script>
+<script src="./suncalc.js?v=10.9.74"></script>
+<script src="./reality-cloud.js?v=10.9.74"></script>
+<script src="./reality-precip.js?v=10.9.74"></script>
+<script src="./rainviewer.js?v=10.9.74"></script>
+<script src="./reality-lightning.js?v=10.9.74"></script>
+<script src="./reality-fog.js?v=10.9.74"></script>
 <script id="rs-header-diag80">
 // Opt-in TEST diagnostics. No weather data, storage, network or automatic layout reads.
 (() => {
@@ -10295,7 +10295,7 @@ function ghRuSozluguYukle() {
   if (ghRuSozlukSozu) return ghRuSozlukSozu;
   ghRuSozlukSozu = new Promise(resolve => {
     const betik = document.createElement("script");
-    betik.src = "./i18n-ru.js?v=10.9.73";
+    betik.src = "./i18n-ru.js?v=10.9.74";
     betik.async = true;
     betik.onload = () => resolve(ghRuSozluguBagla());
     betik.onerror = () => resolve(false);
@@ -10332,7 +10332,7 @@ function applyLanguage(language, { persist = true, rerender = true } = {}) {
     ghDilSeridiGizle();
   }
   document.documentElement.lang = activeLanguage;
-  const GH_APP_VERSION = "v10.9.73";
+  const GH_APP_VERSION = "v10.9.74";
   const isTestEnv = (document.querySelector('meta[name="gh-environment"]')?.content === "test") || location.hostname === "test.rosesunweather.com";
   const seoBasliklar = {
     tr: "RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu",
@@ -30054,7 +30054,7 @@ function migrateSavedGpsFacilityLabel(loc, language) {
 
 async function reverseGeocodeDetailed(lat, lon, language = activeLanguage, isRetry = false, intentToken = null) {
   const targetLanguage = SUPPORTED_LANGUAGES.includes(language) ? language : "en";
-  const facilityLabel = gpsFacilityLabel(lat, lon);
+  const facilityLabel = gpsFacilityLabel(Number(lat), Number(lon));
   if (facilityLabel) {
     return { label: facilityLabel, providerName: "local-osm-area", sourceText: "GPS / tarayıcı konumu" };
   }
@@ -35091,7 +35091,7 @@ window.addEventListener("load", () => {
   const PK_TERCIH = "rsw_ses_tercihi_v1";
   const PK_KURULU = "rsw_piper_kurulu_v1";
   const PK_SURUM = "1";
-  const PK_WORKER = "./piper-tts-worker.js?v=10.9.73";
+  const PK_WORKER = "./piper-tts-worker.js?v=10.9.74";
   const PK_JSD = "https://cdn.jsdelivr.net/npm/";
   const PK_RH = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a/";
   const PK_EMA = "https://huggingface.co/ozcancelik/ema-lightning-onnx/resolve/13c431db0356b2f7fafb1247cd823ec0d777c820/";
@@ -36268,7 +36268,7 @@ window.addEventListener("load", () => {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.73", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.74", {
           scope: "./",
           updateViaCache: "none"
         });
@@ -36340,7 +36340,7 @@ window.addEventListener("load", () => {
       /* v10.7.92: yardım penceresi bu bayrağa bakar; sayfa birazdan yeniden
        * yüklenecekse pencere açılmaz (açılıp anında kaybolması engellenir). */
       window.__ghSurumYenilemesiBekliyor = true;
-      const reloadKey = "gh_sw_reloaded_v10_9_73";
+      const reloadKey = "gh_sw_reloaded_v10_9_74";
       if (sessionStorage.getItem(reloadKey)) { settleStartup(); return; }
       refreshing = true;
 
