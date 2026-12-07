@@ -384,6 +384,7 @@ if rsync -a --no-owner --no-group --chmod=Fu+rw,Fgo+r,Du+rwx,Dgo+rx \
         --checksum --delay-updates --delete-delay \
         --filter='P /.git/***' --filter='P /.codex/***' \
         --filter='P /.aws/***' --filter='P /.agents/***' \
+        --filter='P /yandex_*.html' \
         --exclude='/game/***' \
         -- "${PUBLISH_DIR}/" "${PROD_DIR}/"; then
     echo "Dosya senkronizasyonu tamamlandi."
