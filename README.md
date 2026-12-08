@@ -8,7 +8,7 @@
 
 <p>
   <a href="LICENSE"><img src=".github/badges/license.svg" alt="License: Apache 2.0"></a>
-  <a href="https://github.com/egemengiga/rosesunweather/releases/tag/v10.9.74"><img src=".github/badges/version.svg" alt="Version: 10.9.74"></a>
+  <a href="https://github.com/egemengiga/rosesunweather/releases/tag/v10.9.74"><img src=".github/badges/version-10.9.74.svg" alt="Version: 10.9.74"></a>
   <img src=".github/badges/platform.svg" alt="Platform: PWA">
   <img src=".github/badges/ads.svg" alt="Ads: None">
   <img src=".github/badges/tracking.svg" alt="Tracking: None">
