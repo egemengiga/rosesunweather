@@ -8,7 +8,7 @@
 
 <p>
   <a href="LICENSE"><img src=".github/badges/license.svg" alt="License: Apache 2.0"></a>
-  <a href="CHANGELOG.md"><img src=".github/badges/version.svg" alt="Version: 10.9.72"></a>
+  <a href="https://github.com/egemengiga/rosesunweather/releases/tag/v10.9.74"><img src=".github/badges/version.svg" alt="Version: 10.9.74"></a>
   <img src=".github/badges/platform.svg" alt="Platform: PWA">
   <img src=".github/badges/ads.svg" alt="Ads: None">
   <img src=".github/badges/tracking.svg" alt="Tracking: None">
@@ -30,7 +30,7 @@
 
 A multi-model Progressive Web App (PWA) for practical daily weather decisions, live radar & satellite calibration, voice summaries, and historical weather exploration.
 
-**Current Release:** `v10.9.72` — Open Source Community Update
+**Current Release:** [`v10.9.74` — GPS Location Labels](https://github.com/egemengiga/rosesunweather/releases/tag/v10.9.74)
 
 ---
 
