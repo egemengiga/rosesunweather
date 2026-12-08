@@ -88,6 +88,21 @@ fails without your fix.
   `THIRD_PARTY_NOTICES.txt`. Only licences compatible with the Apache License
   2.0 are accepted.
 
+## Release checklist
+
+When preparing a version bump, update the README's green Version badge and
+**Current Release** line in the same commit as the app version and changelog.
+Give the badge a versioned filename (`.github/badges/version-X.Y.Z.svg`) so old
+cached images cannot be reused. Update the number drawn inside the SVG, its
+title and accessible label, and the README image's alt text. Link both the badge
+and the Current Release line to the exact GitHub version tag. The local
+pre-commit hook reads the staged files and rejects mismatches.
+
+For each live release, publish the GitHub Release for that tag, with a matching
+title and English release notes. After pushing, check the repository's rendered
+README and Releases page for the same version. Verify the badge shown by the
+README as well as the SVG in the source tree.
+
 ## Licence of contributions
 
 RoseSun Weather is licensed under the [Apache License 2.0](LICENSE). Unless you

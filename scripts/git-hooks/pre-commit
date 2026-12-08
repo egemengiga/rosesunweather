@@ -42,6 +42,15 @@ trap 'rm -rf "$TMP"' EXIT
 STAGED="$(git diff --cached --name-only --diff-filter=ACMRD)"
 stagede_var() { echo "$STAGED" | grep -Fqx -- "$1"; }
 
+# README and its badge are release metadata. Read the index so an
+# unstaged correction cannot hide a stale version in the commit.
+if stagede_var "index.html" || ! git diff --cached --quiet -- README.md .github/badges/; then
+    if ! python3 "$KOK/scripts/check-readme-release.py"; then
+        hata "README SURUM KAPISI BASARISIZ - commit reddedildi."
+        exit 1
+    fi
+fi
+
 # Uc surum dosyasindan hicbiri stage'de degilse surum kapisi calismaz.
 # Boylece dokuman/script commit'leri serbest kalir; ancak service-worker.js veya
 # manifest.webmanifest tek basina degistiginde de tutarsizlik sessizce gecemez.
