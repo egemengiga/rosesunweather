@@ -25,7 +25,7 @@ must(feedbackLink, 'feedback link is missing');
 must(feedbackLink.includes('href="https://github.com/egemengiga/rosesunweather/issues"'), 'feedback target is wrong');
 must(!index.includes('mailto:'), 'no mailto link may remain');
 must(feedbackLink.includes('<span data-gh-i18n>Geri bildirim gönder</span>'), 'feedback link text is missing');
-must(index.indexOf('id="feedbackArea"') > index.indexOf('id="cardOrderResetArea"'), 'feedback link must remain at the bottom');
+must(/id="feedbackArea"[\s\S]*id="cardOrderResetButton"[\s\S]*id="ghFeedbackLink"[\s\S]*id="ghSeoFooterWrap"/.test(index), 'feedback must follow reset in the footer');
 
 for (const [source, en, de] of [
   ['Site bağlantısını paylaş', 'Share site link', 'Website-Link teilen'],

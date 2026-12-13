@@ -6,7 +6,7 @@
   <title>RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu</title>
   <meta name="description" content="Saatlik ve 15 günlük hava durumu, yağış tahminleri, şemsiye ve giyim tavsiyeleri, sesli tahminler ve geçmiş hava durumu. Ücretsiz, reklamsız ve takipsiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="gh-version" content="v10.9.74">
+  <meta name="gh-version" content="v10.9.75">
   <link rel="canonical" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="tr" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="en" href="https://rosesunweather.com/en/">
@@ -257,7 +257,7 @@ try {
 (function () {
   var dil = null;
   try { dil = ghDilKarariOku().dil; } catch (e) {}
-  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.74"><\/script>');
+  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.75"><\/script>');
 })();
   </script>
   <script id="gh-free-orientation">
@@ -708,21 +708,80 @@ try {
       pointer-events: none;
     }
     body.gh-card-dragging .gh-card-drag-badge { display: grid; }
+    /* Keep all four actions together, outside the sortable weather cards. */
+    #feedbackArea {
+      max-width: 56rem;
+      margin-inline: auto;
+      padding: .75rem;
+      border: 1px solid var(--gh-theme-card-border);
+      border-radius: 1rem;
+      background: var(--gh-theme-card-bg);
+      box-shadow: var(--gh-theme-card-shadow);
+      text-align: center;
+    }
+    .gh-contact-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+    }
+    .gh-footer-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 3.5rem;
+      padding: .55rem .5rem;
+      border: 1px solid var(--gh-theme-inner-card-border);
+      border-radius: .75rem;
+      background: var(--gh-theme-inner-card-bg);
+      color: inherit;
+      font-size: .8125rem;
+      line-height: 1.35;
+      font-weight: 700;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+    .gh-footer-action > :is(i, svg) {
+      flex: none;
+      color: var(--gh-sabit-yazi);
+      font-size: 1.125rem;
+      line-height: 1;
+    }
+    .gh-contact-icon { width: 1em; height: 1em; }
+    .gh-footer-action small {
+      display: block;
+      font-size: .6875rem;
+      font-weight: 500;
+      color: var(--gh-sabit-yazi);
+    }
+    .gh-footer-action:is(:hover, :focus-visible) {
+      border-color: var(--gh-theme-accent-border);
+      background: rgba(var(--gh-sabit-rgb), .1);
+    }
+    .gh-footer-action:focus-visible, .gh-contact-meta a:focus-visible {
+      outline: 2px solid var(--gh-sabit-yazi);
+      outline-offset: 2px;
+    }
+    @media (max-width: 29.99rem) {
+      #feedbackArea { padding: .625rem; }
+      .gh-footer-action {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        justify-items: center;
+        justify-content: stretch;
+        gap: .375rem;
+        padding: .625rem .25rem;
+        font-size: .75rem;
+      }
+    }
+    @media (min-width: 52rem) {
+      .gh-contact-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     .gh-reset-order-button {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      width: min(100%, 28rem);
-      min-height: 2.9rem;
-      padding: .72rem 1rem;
-      border-radius: .9rem;
-      border: 1px solid rgba(71,85,105,.9);
-      background: rgba(15,23,42,.74);
-      color: #cbd5e1;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .01em;
-      cursor: pointer;
       -webkit-touch-callout: none;
       user-select: none;
     }
@@ -743,35 +802,25 @@ try {
       border-color: rgba(74,222,128,.75);
       color: #dcfce7;
     }
-    .gh-reset-status { min-height: 1.1rem; }
-    /* v10.9.72: alt bölüm iletişim satırı. Sosyal medya hesapları kapatıldı;
-     * yerine Geri bildirim (GitHub Issues) ve GitHub yan yana, altında küçük not ve
-     * lisans atfı. Dar ekranda iki düğme sığmazsa alt alta ortalanır. Alt boşluk
-     * sabit "En üste dön" düğmesinin (alttan 14 + 42 px + çentik payı) üstünde kalır. */
-    .gh-contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: .5rem;
+    .gh-reset-status:not(:empty) {
+      margin-top: .625rem;
+      font-size: .75rem;
+      color: var(--gh-sabit-yazi);
     }
-    .gh-contact-icon { width: 1em; height: 1em; flex: none; }
     .gh-contact-meta {
-      max-width: 36rem;
-      margin: .75rem auto 0;
-      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-      font-size: .6875rem;
-      line-height: 1.55;
-      color: #94a3b8;
+      margin-top: .75rem;
+      padding-top: .625rem;
+      border-top: 1px solid var(--gh-theme-card-border);
+      font-size: .75rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      text-wrap: balance;
       overflow-wrap: anywhere;
     }
     .gh-contact-meta p { margin: 0; }
-    .gh-contact-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-    .gh-contact-meta a:hover { color: #7dd3fc; }
-    .gh-contact-meta a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 2px; }
+    .gh-contact-meta a { color: var(--gh-sabit-yazi); text-decoration: underline; text-underline-offset: 2px; }
+    .gh-contact-meta a:hover { text-decoration-thickness: 2px; }
     html[data-scheme="light"] .gh-contact-meta { color: #475569; }
-    html[data-scheme="light"] .gh-contact-meta a:hover { color: #0369a1; }
-    html[data-scheme="light"] .gh-contact-meta a:focus-visible { outline-color: #17639B; }
     .hourly-scroll-cue {
       display: inline-flex;
       align-items: center;
@@ -2424,10 +2473,6 @@ video {
   margin-left: auto;
 }
 
-.mr-1 {
-  margin-right: 0.25rem;
-}
-
 .mr-2 {
   margin-right: 0.5rem;
 }
@@ -2486,6 +2531,10 @@ video {
 
 .grid {
   display: grid;
+}
+
+.contents {
+  display: contents;
 }
 
 .hidden {
@@ -2687,6 +2736,10 @@ video {
 
 .whitespace-nowrap {
   white-space: nowrap;
+}
+
+.text-wrap {
+  text-wrap: wrap;
 }
 
 .break-words {
@@ -3067,10 +3120,6 @@ video {
   background-color: rgb(15 23 42 / 0.5);
 }
 
-.bg-slate-900\/55 {
-  background-color: rgb(15 23 42 / 0.55);
-}
-
 .bg-slate-900\/60 {
   background-color: rgb(15 23 42 / 0.6);
 }
@@ -3225,10 +3274,6 @@ video {
 
 .pb-4 {
   padding-bottom: 1rem;
-}
-
-.pb-6 {
-  padding-bottom: 1.5rem;
 }
 
 .pl-5 {
@@ -3761,11 +3806,6 @@ video {
   border-color: rgb(2 132 199 / var(--tw-border-opacity, 1));
 }
 
-.hover\:border-sky-800:hover {
-  --tw-border-opacity: 1;
-  border-color: rgb(7 89 133 / var(--tw-border-opacity, 1));
-}
-
 .hover\:bg-emerald-700:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(4 120 87 / var(--tw-bg-opacity, 1));
@@ -3803,11 +3843,6 @@ video {
 .hover\:text-sky-200:hover {
   --tw-text-opacity: 1;
   color: rgb(186 230 253 / var(--tw-text-opacity, 1));
-}
-
-.hover\:text-sky-300:hover {
-  --tw-text-opacity: 1;
-  color: rgb(125 211 252 / var(--tw-text-opacity, 1));
 }
 
 .hover\:text-slate-100:hover {
@@ -4290,7 +4325,6 @@ video {
       box-shadow: 0 4px 14px rgba(24, 53, 77, .14);
     }
     html[data-scheme="light"] .gh-card-drop-marker { background: rgba(23, 99, 155, .85); box-shadow: 0 0 10px rgba(23, 99, 155, .30); }
-    html[data-scheme="light"] .gh-reset-order-button { background: #FFFFFF; border-color: #A9BFD0; color: #2B4763; }
     html[data-scheme="light"] .gh-reset-order-button::before { background: rgba(8, 120, 109, .18); }
     html[data-scheme="light"] .gh-reset-order-button.gh-reset-done { border-color: #07695F; color: #065F46; }
     html[data-scheme="light"] .hourly-scroll-cue {
@@ -5024,10 +5058,10 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
                yazildigi gunden beri hicbir glif cizmiyordu (bos bir kutu).
                Yazarin niyeti belli oldugu icin en yakin gercek ikonla
                degistirildi. -->
-          <img src="rosesun-logo-header-transparent.svg?v=10.9.74" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
+          <img src="rosesun-logo-header-transparent.svg?v=10.9.75" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
         </h1>
           <div class="gh-header-caption">
-            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.74</div>
+            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.75</div>
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
@@ -5769,44 +5803,29 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
       <span class="rgb-gradient-text inline-block">Ücretsiz, Reklamsız, Takipsiz, Kar Amacı Olmayan, Deneysel, Açık Kaynak Hava Uygulaması</span>
     </div>
 
-    <footer id="appDataFooter" class="text-center text-xs text-slate-500 pb-6 px-4">
+    <footer id="appDataFooter" class="text-center text-xs text-slate-500 px-4">
       Veri: Open-Meteo Tahmin API (Core 3 + global Best Match), kapsama içindeki EUMETSAT Cloud Mask ve H-SAF yağış gözlemleri, Kuzey Amerika için ECCC GeoMet radar mozaiği, uydu radyasyonu ve GDACS afet sinyalleri. H-SAF bir radar/dBZ kaynağı değildir; uydu yağış tahminidir. Yeni yağış gözlemleri kalibrasyon süresince yalnız gölge ölçümde tutulur. Doğrudan gözlem yoksa Best Match model tabanlı global yedektir. Harici API anahtarı/proxy yoktur.
     </footer>
 
-    <div id="cardOrderResetArea" class="text-center px-4 pb-2">
-      <button id="cardOrderResetButton" type="button" class="gh-reset-order-button">
-        <span class="relative z-10"><i class="bi bi-arrow-counterclockwise mr-1"></i> Sıralamayı sıfırlamak için basılı tutun</span>
-      </button>
-      <div id="cardOrderResetStatus" class="gh-reset-status mt-1 text-[10px] text-emerald-300" aria-live="polite"></div>
-    </div>
-
-    <!-- v10.7.85: Yardım tuşu — geri bildirimin ÜSTÜNDE. Aynı pencereyi
-         açar; kullanıcı ilk açılışta gördüğü yardıma buradan geri dönebilir. -->
-    <div id="ghHelpArea" class="text-center px-4 pb-2">
-      <button
-        id="ghHelpButton"
-        type="button"
-        class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/55 px-3 py-2 text-xs font-semibold text-slate-400 transition-colors hover:border-sky-800 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500/70"
-      >
-        <i class="bi bi-question-circle" aria-hidden="true"></i>
-        <span data-gh-i18n>Nasıl kullanılır?</span>
-      </button>
-    </div>
-
-
-    <!-- v10.9.72: Sosyal medya hesapları kapatıldı; topluluk merkezi GitHub.
-         Geri bildirim GitHub Issues'a gider (GitHub hesabı gerekir; not altta yazılı).
-         Çalıştığı doğrulanamayan e-posta bağlantısı bırakılmadı. Düz bağlantılar:
-         gömülü içerik, çerez veya analitik YOK. İkonlar satır içi SVG
-         (bootstrap-icons 1.11.3, MIT); ikon yazı tipi alt kümesi değişmedi. -->
-    <div id="feedbackArea" class="text-center px-4 pb-6">
+    <div id="feedbackArea">
       <div id="ghContactRow" class="gh-contact-row">
+        <button id="cardOrderResetButton" type="button" class="gh-footer-action gh-reset-order-button">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          <span>
+            <span data-gh-i18n>Sıralamayı sıfırla</span>
+            <small data-gh-i18n>3 sn basılı tut</small>
+          </span>
+        </button>
+        <button id="ghHelpButton" type="button" class="gh-footer-action">
+          <i class="bi bi-question-circle" aria-hidden="true"></i>
+          <span data-gh-i18n>Nasıl kullanılır?</span>
+        </button>
         <a
           id="ghFeedbackLink"
           href="https://github.com/egemengiga/rosesunweather/issues"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/55 px-3 py-2 text-xs font-semibold text-slate-400 transition-colors hover:border-sky-800 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+          class="gh-footer-action"
           aria-label="GitHub Issues üzerinden geri bildirim gönder (GitHub hesabı gerekir, yeni sekmede açılır)"
           title="GitHub Issues üzerinden geri bildirim gönder (GitHub hesabı gerekir, yeni sekmede açılır)"
         >
@@ -5818,7 +5837,7 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
           href="https://github.com/egemengiga/rosesunweather"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/55 px-3 py-2 text-xs font-semibold text-slate-400 transition-colors hover:border-sky-800 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+          class="gh-footer-action"
           aria-label="RoseSun Weather GitHub deposu (yeni sekmede açılır)"
           title="RoseSun Weather GitHub deposu (yeni sekmede açılır)"
         >
@@ -5826,6 +5845,7 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
           <span>GitHub</span>
         </a>
       </div>
+      <div id="cardOrderResetStatus" class="gh-reset-status" aria-live="polite"></div>
       <div id="ghContactMeta" class="gh-contact-meta">
         <p data-gh-i18n>Geri bildirim için GitHub hesabı gerekir.</p>
         <p><a id="ghLicenseLink" href="https://github.com/egemengiga/rosesunweather/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a> · <span data-gh-i18n>Açık kaynak yazılım</span></p>
@@ -6253,12 +6273,12 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
     if (scene.dataset.scene !== next) scene.dataset.scene = next;
   };
 </script>
-<script src="./suncalc.js?v=10.9.74"></script>
-<script src="./reality-cloud.js?v=10.9.74"></script>
-<script src="./reality-precip.js?v=10.9.74"></script>
-<script src="./rainviewer.js?v=10.9.74"></script>
-<script src="./reality-lightning.js?v=10.9.74"></script>
-<script src="./reality-fog.js?v=10.9.74"></script>
+<script src="./suncalc.js?v=10.9.75"></script>
+<script src="./reality-cloud.js?v=10.9.75"></script>
+<script src="./reality-precip.js?v=10.9.75"></script>
+<script src="./rainviewer.js?v=10.9.75"></script>
+<script src="./reality-lightning.js?v=10.9.75"></script>
+<script src="./reality-fog.js?v=10.9.75"></script>
 <script id="rs-header-diag80">
 // Opt-in TEST diagnostics. No weather data, storage, network or automatic layout reads.
 (() => {
@@ -6472,7 +6492,8 @@ const UI_EXACT = {
     "Uydu yakın çevrede yağış alanı gösteriyor; konumda yağış doğrudan doğrulanmadı.": "Satellite estimates show precipitation nearby; precipitation at this location has not been directly confirmed.",
     "RoseSun Weather duyurusu": "RoseSun Weather announcement",
     "Duyuru görseli: RoseSun Weather dış kullanıma kapanıyor. Yeterli kullanıcı ilgisi görülmediği için yalnızca bireysel kullanım için sürdürüleceği ve destek verenlere teşekkür edildiği belirtiliyor.": "Announcement image: RoseSun Weather is closing to external use. It says the app will continue for personal use only because of insufficient user interest, and thanks everyone who supported it.",
-    "Sıralamayı sıfırlamak için basılı tutun": "Press and hold to reset order",
+    "Sıralamayı sıfırla": "Reset order",
+    "3 sn basılı tut": "Hold for 3 seconds",
     "Kart sıralaması sıfırlandı.": "Card order reset.",
     "Önümüzdeki günlerin ayrıntılı tahminleri hazır.": "Detailed forecasts for the coming days are ready.",
     "Kalın mont + kazak + termal içlik": "Thick coat + sweater + thermal base layer",
@@ -6990,7 +7011,8 @@ const UI_EXACT = {
     "Uydu yakın çevrede yağış alanı gösteriyor; konumda yağış doğrudan doğrulanmadı.": "Satellitenschätzungen zeigen Niederschlag in der Umgebung; am Standort ist er nicht direkt bestätigt.",
     "RoseSun Weather duyurusu": "RoseSun Weather: Mitteilung",
     "Duyuru görseli: RoseSun Weather dış kullanıma kapanıyor. Yeterli kullanıcı ilgisi görülmediği için yalnızca bireysel kullanım için sürdürüleceği ve destek verenlere teşekkür edildiği belirtiliyor.": "Mitteilungsbild: RoseSun Weather wird für die externe Nutzung geschlossen. Wegen unzureichenden Nutzerinteresses soll die App nur zur persönlichen Nutzung weitergeführt werden. Allen Unterstützern wird gedankt.",
-    "Sıralamayı sıfırlamak için basılı tutun": "Zum Zurücksetzen der Reihenfolge gedrückt halten",
+    "Sıralamayı sıfırla": "Reihenfolge zurücksetzen",
+    "3 sn basılı tut": "3 Sek. gedrückt halten",
     "Kart sıralaması sıfırlandı.": "Kartenreihenfolge zurückgesetzt.",
     "Önümüzdeki günlerin ayrıntılı tahminleri hazır.": "Die ausführlichen Vorhersagen für die kommenden Tage sind verfügbar.",
     "Kalın mont + kazak + termal içlik": "Dicker Mantel + Pullover + Thermounterwäsche",
@@ -10295,7 +10317,7 @@ function ghRuSozluguYukle() {
   if (ghRuSozlukSozu) return ghRuSozlukSozu;
   ghRuSozlukSozu = new Promise(resolve => {
     const betik = document.createElement("script");
-    betik.src = "./i18n-ru.js?v=10.9.74";
+    betik.src = "./i18n-ru.js?v=10.9.75";
     betik.async = true;
     betik.onload = () => resolve(ghRuSozluguBagla());
     betik.onerror = () => resolve(false);
@@ -10332,7 +10354,7 @@ function applyLanguage(language, { persist = true, rerender = true } = {}) {
     ghDilSeridiGizle();
   }
   document.documentElement.lang = activeLanguage;
-  const GH_APP_VERSION = "v10.9.74";
+  const GH_APP_VERSION = "v10.9.75";
   const isTestEnv = (document.querySelector('meta[name="gh-environment"]')?.content === "test") || location.hostname === "test.rosesunweather.com";
   const seoBasliklar = {
     tr: "RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu",
@@ -35091,7 +35113,7 @@ window.addEventListener("load", () => {
   const PK_TERCIH = "rsw_ses_tercihi_v1";
   const PK_KURULU = "rsw_piper_kurulu_v1";
   const PK_SURUM = "1";
-  const PK_WORKER = "./piper-tts-worker.js?v=10.9.74";
+  const PK_WORKER = "./piper-tts-worker.js?v=10.9.75";
   const PK_JSD = "https://cdn.jsdelivr.net/npm/";
   const PK_RH = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a/";
   const PK_EMA = "https://huggingface.co/ozcancelik/ema-lightning-onnx/resolve/13c431db0356b2f7fafb1247cd823ec0d777c820/";
@@ -36268,7 +36290,7 @@ window.addEventListener("load", () => {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.74", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.75", {
           scope: "./",
           updateViaCache: "none"
         });
@@ -36340,7 +36362,7 @@ window.addEventListener("load", () => {
       /* v10.7.92: yardım penceresi bu bayrağa bakar; sayfa birazdan yeniden
        * yüklenecekse pencere açılmaz (açılıp anında kaybolması engellenir). */
       window.__ghSurumYenilemesiBekliyor = true;
-      const reloadKey = "gh_sw_reloaded_v10_9_74";
+      const reloadKey = "gh_sw_reloaded_v10_9_75";
       if (sessionStorage.getItem(reloadKey)) { settleStartup(); return; }
       refreshing = true;
 

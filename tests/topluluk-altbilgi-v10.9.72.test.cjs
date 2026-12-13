@@ -18,7 +18,7 @@ const REPO = 'https://github.com/egemengiga/rosesunweather';
 const ISSUES = `${REPO}/issues`;
 const LICENSE = `${REPO}/blob/master/LICENSE`;
 const SLOGAN = 'Ücretsiz, Reklamsız, Takipsiz, Kar Amacı Olmayan, Deneysel, Açık Kaynak Hava Uygulaması';
-const BUTTON_CLASS = 'inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/55 px-3 py-2 text-xs font-semibold text-slate-400 transition-colors hover:border-sky-800 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-500/70';
+const BUTTON_CLASS = 'gh-footer-action';
 
 let checks = 0;
 const hatalar = [];
@@ -62,7 +62,8 @@ check(github.includes('<span>GitHub</span>') && !github.includes('data-gh-i18n')
 check(alan.indexOf('ghFeedbackLink') < alan.indexOf('ghGithubLink'), 'sira Geri bildirim | GitHub degil');
 check(alan.includes('<p data-gh-i18n>Geri bildirim için GitHub hesabı gerekir.</p>'), 'GitHub hesabi notu eksik');
 check(alan.includes('<span data-gh-i18n>Açık kaynak yazılım</span>'), 'acik kaynak notu eksik');
-check(/\.gh-contact-row\s*\{[^}]*flex-wrap:\s*wrap/.test(index), 'gh-contact-row sarmali degil (dar ekran tasmasi)');
+check(/\.gh-contact-row\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/.test(index), 'iki sutunlu alt bilgi yok');
+check(alan.match(/class="gh-footer-action\b/g)?.length === 4, 'dort alt bilgi dugmesi ayni stili kullanmiyor');
 
 // 3. Ceviriler
 const TR_ARIA_GERI = 'GitHub Issues üzerinden geri bildirim gönder (GitHub hesabı gerekir, yeni sekmede açılır)';

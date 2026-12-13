@@ -14,7 +14,7 @@ async function main() {
     const result = await browser.evalp(`(async () => {
       const shareButton = document.getElementById('shareSiteButton');
       const feedbackLink = document.getElementById('ghFeedbackLink');
-      const resetArea = document.getElementById('cardOrderResetArea');
+      const resetButton = document.getElementById('cardOrderResetButton');
       const feedbackArea = document.getElementById('feedbackArea');
 
       let nativePayload = null;
@@ -52,7 +52,8 @@ async function main() {
         feedbackHref: feedbackLink.getAttribute('href'),
         symbolOnly: shareButton.textContent.trim() === '',
         iconClass: shareButton.querySelector('i')?.className || '',
-        bottomOrder: resetArea.nextElementSibling === feedbackArea,
+        bottomOrder: feedbackArea.contains(resetButton) && feedbackArea.contains(feedbackLink)
+          && Boolean(resetButton.compareDocumentPosition(feedbackLink) & Node.DOCUMENT_POSITION_FOLLOWING),
         en,
         de
       };

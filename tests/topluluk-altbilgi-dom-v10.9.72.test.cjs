@@ -1,8 +1,8 @@
-// v10.9.72 topluluk alt bilgisi — gercek Chromium yerlesim ve davranis testi.
+// v10.9.75 topluluk alt bilgisi — gercek Chromium yerlesim ve davranis testi.
 // Yerel calisma dizini (varsayilan) veya GH_HEDEF ile yayimlanmis ortam olculur.
-// 360/390/768/1280 px x TR/EN/DE/RU x koyu/acik; 390 ve 1280 px'te tum temalar
+// Dort dil x acik/koyu x tum tema tercihleri, mobil ve masaustu
 // (klasik, cikolata, Yeni Yil, dort mevsim) koyu ve acik:
-//   - Geri bildirim | GitHub ayni satirda yan yana, ortali; lisans notu altta ortali
+//   - Dort eylem dar ekranda 2x2, genis ekranda tek satir. Lisans notu altta ortali.
 //   - ust uste binme yok, yatay kaydirma yok, etiketler dile gore dogru, GitHub cevrilmez
 //   - lisans baglantisi metni okunur (arka planla en az 4,5:1 kontrast)
 //   - sayfa en alttayken sabit En uste don dugmesi baglantilara binmez (320-1280 px)
@@ -18,6 +18,7 @@ const ISSUES = `${REPO}/issues`;
 const LICENSE = `${REPO}/blob/master/LICENSE`;
 const ETIKETLER = {
   tr: {
+    reset: 'Sıralamayı sıfırla', hold: '3 sn basılı tut', help: 'Nasıl kullanılır?',
     feedback: 'Geri bildirim gönder',
     feedbackAria: 'GitHub Issues üzerinden geri bildirim gönder (GitHub hesabı gerekir, yeni sekmede açılır)',
     githubAria: 'RoseSun Weather GitHub deposu (yeni sekmede açılır)',
@@ -25,6 +26,7 @@ const ETIKETLER = {
     acik: 'Açık kaynak yazılım'
   },
   en: {
+    reset: 'Reset order', hold: 'Hold for 3 seconds', help: 'How it works',
     feedback: 'Send feedback',
     feedbackAria: 'Send feedback via GitHub Issues (GitHub account required, opens in a new tab)',
     githubAria: 'RoseSun Weather on GitHub (opens in a new tab)',
@@ -32,6 +34,7 @@ const ETIKETLER = {
     acik: 'Open-source software'
   },
   de: {
+    reset: 'Reihenfolge zurücksetzen', hold: '3 Sek. gedrückt halten', help: 'So funktioniert es',
     feedback: 'Feedback senden',
     feedbackAria: 'Feedback über GitHub Issues senden (GitHub-Konto erforderlich, öffnet in neuem Tab)',
     githubAria: 'RoseSun Weather auf GitHub (öffnet in neuem Tab)',
@@ -39,6 +42,7 @@ const ETIKETLER = {
     acik: 'Open-Source-Software'
   },
   ru: {
+    reset: 'Сбросить порядок', hold: 'Удерживайте 3 с', help: 'Как пользоваться?',
     feedback: null, // i18n-ru.js degeri sayfadan okunur (index.html Kiril butcesi)
     feedbackAria: 'Отправить отзыв через GitHub Issues (нужна учётная запись GitHub, откроется в новой вкладке)',
     githubAria: 'RoseSun Weather на GitHub (откроется в новой вкладке)',
@@ -48,12 +52,13 @@ const ETIKETLER = {
 };
 const DILLER = ['tr', 'en', 'de', 'ru'];
 const GENISLIKLER = [
+  { w: 320, h: 700, mobile: true },
   { w: 360, h: 780, mobile: true },
   { w: 390, h: 844, mobile: true },
   { w: 768, h: 1024, mobile: true },
   { w: 1280, h: 800, mobile: false }
 ];
-const TEMALAR = ['default', 'chocolate', 'newyear', 'autumn', 'winter', 'spring', 'summer'];
+const TEMALAR = ['auto', 'default', 'chocolate', 'newyear', 'autumn', 'winter', 'spring', 'summer'];
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 let checks = 0;
@@ -98,7 +103,14 @@ const OLCUM = `(() => {
     scrollW: document.documentElement.scrollWidth,
     area: r('feedbackArea'),
     geri: r('ghFeedbackLink'), git: r('ghGithubLink'), lis: r(lisans), meta: r(meta), satirlar,
-    help: r('ghHelpButton'),
+    help: r('ghHelpButton'), reset: r('cardOrderResetButton'),
+    tercih: document.documentElement.dataset.themeMode,
+    resetLabel: document.querySelector('#cardOrderResetButton [data-gh-i18n]').textContent,
+    hold: document.querySelector('#cardOrderResetButton small').textContent,
+    helpLabel: document.querySelector('#ghHelpButton span').textContent,
+    eylemler: [...document.querySelectorAll('#ghContactRow > *')].map(el => ({
+      id: el.id, tasma: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight
+    })),
     svgGeri: r(document.querySelector('#ghFeedbackLink svg')), svgGit: r(document.querySelector('#ghGithubLink svg')),
     links: { geri: link('ghFeedbackLink'), git: link('ghGithubLink'), lis: link('ghLicenseLink') },
     metaMetin: [...meta.querySelectorAll('p')].map(p => p.textContent.replace(/\\s+/g, ' ').trim()),
@@ -124,15 +136,31 @@ function yerlesimDenetle(o, etiket) {
   check(o.geri.right <= o.git.left, `${etiket}: sira Geri bildirim | GitHub degil`);
   check(Math.abs(o.geri.height - o.git.height) <= 1, `${etiket}: dugme yukseklikleri farkli`);
   const merkez = (o.area.left + o.area.right) / 2;
-  const satirMerkez = (o.geri.left + o.git.right) / 2;
-  check(Math.abs(merkez - satirMerkez) <= 1, `${etiket}: dugme satiri ortali degil (${satirMerkez.toFixed(1)} vs ${merkez.toFixed(1)})`);
-  check(o.help.bottom <= Math.min(o.geri.top, o.git.top) + 0.5, `${etiket}: Nasil kullanilir? dugmesi baglantilarin ustunde degil`);
+  const e = ETIKETLER[o.lang];
+  check(o.resetLabel === e.reset && o.hold === e.hold && o.helpLabel === e.help,
+    `${etiket}: alt bilgi dili hatali: ${o.resetLabel} / ${o.hold} / ${o.helpLabel}`);
+  const genis = o.vw >= 832;
+  const dugmeler = [o.reset, o.help, o.geri, o.git];
+  check(o.eylemler.length === 4, `${etiket}: dort eylem olmali`);
+  for (const [i, d] of dugmeler.entries()) {
+    check(d.height >= 44 && Math.abs(d.width - o.reset.width) <= 1, `${etiket}: dugme boyutu hatali ${i}`);
+    check(!o.eylemler[i]?.tasma, `${etiket}: dugme icerigi tasiyor ${i}`);
+    check(d.left >= o.area.left && d.right <= o.area.right, `${etiket}: dugme panel disinda ${i}`);
+    check(!dugmeler.slice(i + 1).some(diger => ortusur(d, diger)), `${etiket}: dugmeler cakisiyor ${i}`);
+  }
+  check(o.reset.right <= o.help.left && Math.abs(o.reset.top - o.help.top) <= 1, `${etiket}: sifirla ve yardim sirasi`);
+  if (genis) {
+    check(o.help.right <= o.geri.left && Math.abs(o.help.top - o.geri.top) <= 1, `${etiket}: dort dugme tek satirda olmali`);
+  } else {
+    check(o.help.bottom <= o.geri.top && Math.abs(o.reset.left - o.geri.left) <= 1, `${etiket}: iki satir hizali olmali`);
+  }
+  check(Math.abs((o.reset.left + o.git.right) / 2 - merkez) <= 1, `${etiket}: dugme grubu ortali degil`);
   check(o.meta.top >= Math.max(o.geri.bottom, o.git.bottom) - 0.5, `${etiket}: lisans notu dugmelerin altinda degil`);
   for (const s of o.satirlar) check(Math.abs((s.left + s.right) / 2 - merkez) <= 1.5, `${etiket}: lisans notu ortali degil`);
   check(o.lis.height >= 12, `${etiket}: lisans baglantisi cok kucuk (${o.lis.height})`);
   check(o.lisKontrast >= 4.5, `${etiket}: lisans baglantisi kontrasti dusuk (${o.lisKontrast.toFixed(2)})`);
   check(o.notKontrast >= 4.5, `${etiket}: GitHub hesabi notu kontrasti dusuk (${o.notKontrast.toFixed(2)})`);
-  for (const k of ['svgGeri', 'svgGit']) check(Math.abs(o[k].width - 12) <= 1 && Math.abs(o[k].height - 12) <= 1, `${etiket}: ${k} boyutu ${o[k].width}x${o[k].height}`);
+  for (const k of ['svgGeri', 'svgGit']) check(Math.abs(o[k].width - 18) <= 1 && Math.abs(o[k].height - 18) <= 1, `${etiket}: ${k} boyutu ${o[k].width}x${o[k].height}`);
   for (const s of ['color', 'bg', 'border', 'radius']) check(o.links.geri[s] === o.links.git[s], `${etiket}: GitHub ${s} geri bildirimden farkli`);
 }
 
@@ -151,7 +179,7 @@ async function main() {
     const durum = await evalp(`({ yardim: document.getElementById('ghHelpOverlay')?.classList.contains('gh-acik'), yy: document.getElementById('ghYeniYilDuyuru')?.getAttribute('aria-hidden'), odak: document.activeElement?.id || '' })`);
     check(!durum.yardim && durum.yy !== 'false', `${ad}: ekran aninda acik pencere var ${JSON.stringify(durum)}`);
     if (!ekranDizini) return;
-    const b = await evalp(`(() => { const a = document.getElementById('ghHelpArea').getBoundingClientRect(); const z = document.getElementById('feedbackArea').getBoundingClientRect(); return { x: 0, y: a.top + scrollY - 16, width: document.documentElement.clientWidth, height: z.bottom - a.top + 32 }; })()`);
+    const b = await evalp(`(() => { const a = document.getElementById('feedbackArea').getBoundingClientRect(); return { x: 0, y: a.top + scrollY - 16, width: document.documentElement.clientWidth, height: a.height + 32 }; })()`);
     const shot = await send('Page.captureScreenshot', { format: 'png', clip: { ...b, scale: 1 }, captureBeyondViewport: true });
     fs.writeFileSync(path.join(ekranDizini, `${ad}.png`), Buffer.from(shot.data, 'base64'));
     ozet.ekranlar.push(`${ad}.png`);
@@ -238,7 +266,7 @@ async function main() {
           }
         }
         await dil('tr');
-        await evalp(`document.getElementById('ghHelpArea').scrollIntoView({ block: 'center' })`);
+        await evalp(`document.getElementById('feedbackArea').scrollIntoView({ block: 'center' })`);
         await wait(200);
         await ekran(`altbilgi-${g.w}px-${scheme === 'dark' ? 'koyu' : 'acik'}-tr`);
       }
@@ -246,32 +274,43 @@ async function main() {
       await evalp(`selectColorScheme('dark')`);
       for (const lang of ['en', 'de', 'ru']) {
         await dil(lang);
-        await evalp(`document.getElementById('ghHelpArea').scrollIntoView({ block: 'center' })`);
+        await evalp(`document.getElementById('feedbackArea').scrollIntoView({ block: 'center' })`);
         await wait(150);
         await ekran(`altbilgi-${g.w}px-koyu-${lang}`);
       }
       await dil('tr');
     }
 
-    // B. Tum temalar, koyu ve acik, 390 ve 1280 px
-    for (const g of [GENISLIKLER[1], GENISLIKLER[3]]) {
+    // B. Tum dil ve tema tercihleri. Otomatik secim bir mevsime cozulur.
+    for (const g of GENISLIKLER.filter(g => [320, 390, 1280].includes(g.w))) {
       await send('Emulation.setDeviceMetricsOverride', { width: g.w, height: g.h, deviceScaleFactor: 1, mobile: g.mobile });
-      for (const tema of TEMALAR) {
+      for (const lang of DILLER) {
+        await dil(lang);
         for (const scheme of ['dark', 'light']) {
-          await evalp(`selectColorScheme(${JSON.stringify(scheme)}); applyTheme(${JSON.stringify(tema)}); true`);
-          await dil('tr');
-          await wait(80);
-          const o = await evalp(OLCUM);
-          const etiket = `${g.w}px/tema-${tema}/${scheme}`;
-          ozet.olcumler += 1;
-          check(o.theme === tema, `${etiket}: tema uygulanmadi (${o.theme})`);
-          check(o.scheme === scheme, `${etiket}: sema uygulanmadi (${o.scheme})`);
-          yerlesimDenetle(o, etiket);
-          await evalp(`document.getElementById('ghHelpArea').scrollIntoView({ block: 'center' })`);
-          await wait(150);
-          await ekran(`tema-${tema}-${scheme === 'dark' ? 'koyu' : 'acik'}-${g.w}px`);
+          await evalp(`selectColorScheme('${scheme}')`);
+          for (const tema of TEMALAR) {
+            await evalp(`applyTheme('${tema}'); true`);
+            const o = await evalp(OLCUM);
+            const etiket = `${g.w}px/${tema}/${scheme}/${lang}`;
+            ozet.olcumler += 1;
+            const aktif = tema === 'auto' ? ['autumn', 'winter', 'spring', 'summer'].includes(o.theme) : o.theme === tema;
+            check(o.tercih === tema && aktif, `${etiket}: tema uygulanmadi (${o.theme})`);
+            check(o.scheme === scheme && o.lang === lang, `${etiket}: sema veya dil uygulanmadi`);
+            yerlesimDenetle(o, etiket);
+            if (ekranDizini && lang === 'tr') {
+              await evalp(`document.getElementById('feedbackArea').scrollIntoView({ block: 'center' })`);
+              await ekran(`tema-${tema}-${scheme === 'dark' ? 'koyu' : 'acik'}-${g.w}px`);
+            }
+          }
         }
       }
+    }
+    for (const scheme of ['light', 'dark']) {
+      await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+      await evalp("selectColorScheme('system')");
+      const o = await evalp(OLCUM);
+      check(o.scheme === scheme, `sistem gorunumu ${scheme} uygulanmadi`);
+      yerlesimDenetle(o, `sistem/${scheme}`);
     }
     await evalp(`selectColorScheme('dark'); applyTheme('default'); true`);
 
@@ -290,7 +329,7 @@ async function main() {
           const top = r(st);
           const kes = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
           const scrollW = document.documentElement.scrollWidth, vw = document.documentElement.clientWidth;
-          return { gorunur, scrollW, vw, cakisan: ['ghHelpButton', 'ghFeedbackLink', 'ghGithubLink', 'ghLicenseLink'].filter(id => kes(top, r(document.getElementById(id)))) };
+          return { gorunur, scrollW, vw, cakisan: ['cardOrderResetButton', 'ghHelpButton', 'ghFeedbackLink', 'ghGithubLink', 'ghLicenseLink'].filter(id => kes(top, r(document.getElementById(id)))) };
         })()`);
         check(c.gorunur, `${w}px/${lang}: en altta En uste don dugmesi gorunmuyor (olcum gecersiz)`);
         check(c.cakisan.length === 0, `${w}px/${lang}: En uste don dugmesi ${c.cakisan.join(', ')} ustune biniyor`);
@@ -298,6 +337,28 @@ async function main() {
       }
     }
     await dil('tr');
+
+    // Kisa dokunma siralamayi korur. Uzun basista kayit silinir ve durum duyurulur.
+    await evalp(`localStorage.setItem('gh_card_order_v1', '["daily","current"]')`);
+    const bas = async ms => {
+      const nokta = await evalp(`(() => {
+        const el = document.getElementById('cardOrderResetButton');
+        el.scrollIntoView({ block: 'center' });
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      })()`);
+      const mouse = { ...nokta, button: 'left', clickCount: 1 };
+      await send('Input.dispatchMouseEvent', { ...mouse, type: 'mousePressed' });
+      await wait(ms);
+      await send('Input.dispatchMouseEvent', { ...mouse, type: 'mouseReleased' });
+    };
+    await bas(100);
+    check(await evalp(`localStorage.getItem('gh_card_order_v1') === '["daily","current"]'`), 'kisa basista sira silindi');
+    await bas(3200);
+    check(await evalp(`localStorage.getItem('gh_card_order_v1') === null && !!document.getElementById('cardOrderResetStatus').textContent`), 'uzun basista sira sifirlanmadi');
+    await evalp(`document.getElementById('ghHelpButton').click()`);
+    check(await evalp(`document.getElementById('ghHelpOverlay').classList.contains('gh-acik')`), 'yardim acilmadi');
+    await evalp(`document.getElementById('ghHelpClose').click()`);
 
     // D. Klavye: Tab sirasi ve odak halkasi
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
@@ -358,10 +419,10 @@ async function main() {
   for (const s of ozet.yeniSekmeler || []) console.log(`yeni sekme ${s.id}: ${s.url}`);
   if (hatalar.length) {
     for (const h of hatalar) console.log(`  BULGU: ${h}`);
-    console.log(`v10.9.72 topluluk alt bilgisi DOM: FAIL (${hatalar.length}/${checks} bulgu)`);
+    console.log(`v10.9.75 topluluk alt bilgisi DOM: FAIL (${hatalar.length}/${checks} bulgu)`);
     process.exit(1);
   }
-  console.log(`v10.9.72 topluluk alt bilgisi DOM: PASS (${checks} kontrol; 4 genislik x 4 dil x 2 sema + 7 tema x 2 sema x 2 genislik)`);
+  console.log(`v10.9.75 topluluk alt bilgisi DOM: PASS (${checks} kontrol; 5 genislik x 4 dil x 2 sema + 8 tercih x 4 dil x 2 sema x 3 genislik + sistem)`);
 }
 
 main().catch(error => {

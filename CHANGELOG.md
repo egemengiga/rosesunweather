@@ -2,6 +2,10 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
+## v10.9.75 — Theme-Aware Footer Controls
+
+- Grouped card order reset, help, feedback and GitHub in a responsive panel that follows the selected theme. The reset button now shows the three-second hold time in all four languages.
+
 ## v10.9.74 — Optional GPS area labels
 
 - Deployments can use an operator-supplied area label file from outside the repository. The tracked release directory contains no configured areas. GPS coordinates continue to determine the weather query.
