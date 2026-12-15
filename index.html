@@ -6,7 +6,7 @@
   <title>RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu</title>
   <meta name="description" content="Saatlik ve 15 günlük hava durumu, yağış tahminleri, şemsiye ve giyim tavsiyeleri, sesli tahminler ve geçmiş hava durumu. Ücretsiz, reklamsız ve takipsiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="gh-version" content="v10.9.75">
+  <meta name="gh-version" content="v10.9.76">
   <link rel="canonical" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="tr" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="en" href="https://rosesunweather.com/en/">
@@ -257,7 +257,7 @@ try {
 (function () {
   var dil = null;
   try { dil = ghDilKarariOku().dil; } catch (e) {}
-  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.75"><\/script>');
+  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.76"><\/script>');
 })();
   </script>
   <script id="gh-free-orientation">
@@ -5058,10 +5058,10 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
                yazildigi gunden beri hicbir glif cizmiyordu (bos bir kutu).
                Yazarin niyeti belli oldugu icin en yakin gercek ikonla
                degistirildi. -->
-          <img src="rosesun-logo-header-transparent.svg?v=10.9.75" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
+          <img src="rosesun-logo-header-transparent.svg?v=10.9.76" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
         </h1>
           <div class="gh-header-caption">
-            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.75</div>
+            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.76</div>
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
@@ -6273,12 +6273,12 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
     if (scene.dataset.scene !== next) scene.dataset.scene = next;
   };
 </script>
-<script src="./suncalc.js?v=10.9.75"></script>
-<script src="./reality-cloud.js?v=10.9.75"></script>
-<script src="./reality-precip.js?v=10.9.75"></script>
-<script src="./rainviewer.js?v=10.9.75"></script>
-<script src="./reality-lightning.js?v=10.9.75"></script>
-<script src="./reality-fog.js?v=10.9.75"></script>
+<script src="./suncalc.js?v=10.9.76"></script>
+<script src="./reality-cloud.js?v=10.9.76"></script>
+<script src="./reality-precip.js?v=10.9.76"></script>
+<script src="./rainviewer.js?v=10.9.76"></script>
+<script src="./reality-lightning.js?v=10.9.76"></script>
+<script src="./reality-fog.js?v=10.9.76"></script>
 <script id="rs-header-diag80">
 // Opt-in TEST diagnostics. No weather data, storage, network or automatic layout reads.
 (() => {
@@ -10317,7 +10317,7 @@ function ghRuSozluguYukle() {
   if (ghRuSozlukSozu) return ghRuSozlukSozu;
   ghRuSozlukSozu = new Promise(resolve => {
     const betik = document.createElement("script");
-    betik.src = "./i18n-ru.js?v=10.9.75";
+    betik.src = "./i18n-ru.js?v=10.9.76";
     betik.async = true;
     betik.onload = () => resolve(ghRuSozluguBagla());
     betik.onerror = () => resolve(false);
@@ -10354,7 +10354,7 @@ function applyLanguage(language, { persist = true, rerender = true } = {}) {
     ghDilSeridiGizle();
   }
   document.documentElement.lang = activeLanguage;
-  const GH_APP_VERSION = "v10.9.75";
+  const GH_APP_VERSION = "v10.9.76";
   const isTestEnv = (document.querySelector('meta[name="gh-environment"]')?.content === "test") || location.hostname === "test.rosesunweather.com";
   const seoBasliklar = {
     tr: "RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu",
@@ -10881,6 +10881,77 @@ const PRECIP_OBSERVATION_RETRY_MS = 25 * 1000;
 
 let airQualityCache = { key: null, timestamp: 0, data: null };
 
+// A zero index can be legitimate after rounding. Keep it if a pollutant
+// has a positive concentration. UV, dust and pollen are independent inputs.
+const AQI_COMPONENTS = ["pm2_5", "pm10", "ozone", "nitrogen_dioxide", "sulphur_dioxide", "carbon_monoxide"];
+
+function hasAqiSignal(row, index) {
+  return AQI_COMPONENTS.some(key => {
+    const value = index == null ? row[key] : row[key]?.[index];
+    return isValidNumber(value) && Number(value) > 0;
+  });
+}
+
+// Mark suspicious samples unavailable *before* any I/O. This also protects
+// the first offline render of a weather cache written by an older version.
+function maskEmptyAqi(data) {
+  const { current, hourly } = data;
+  const empty = value => isValidNumber(value) && Number(value) === 0;
+  const now = empty(current?.european_aqi) && !hasAqiSignal(current);
+  const hours = [];
+  if (now) {
+    current.european_aqi = null;
+    for (const key of AQI_COMPONENTS) current[key] = null;
+  }
+  if (Array.isArray(hourly?.european_aqi)) {
+    hourly.european_aqi.forEach((value, i) => {
+      if (!empty(value) || hasAqiSignal(hourly, i)) return;
+      hourly.european_aqi[i] = null;
+      for (const key of AQI_COMPONENTS) {
+        if (Array.isArray(hourly[key])) hourly[key][i] = null;
+      }
+      hours.push(i);
+    });
+  }
+  return { now, hours };
+}
+
+function fillGlobalAqi(data, missing, backup) {
+  const source = backup?.hourly;
+  if (!Array.isArray(source?.time) || !Array.isArray(source.european_aqi)
+      || backup.timezone !== data.timezone || backup.utc_offset_seconds !== data.utc_offset_seconds) return;
+  // Match local timestamps, not array offsets (different horizons / midnight).
+  const byTime = new Map();
+  source.time.forEach((time, i) => {
+    if (typeof time !== "string" || !time) return;
+    if (byTime.has(time)) byTime.set(time, null); // ambiguous clock change
+    else byTime.set(time, i);
+  });
+  function sample(time) {
+    const i = byTime.get(time);
+    if (i == null || !hasAqiSignal(source, i)) return null;
+    const value = source.european_aqi[i];
+    if (!isValidNumber(value) || Number(value) <= 0) return null;
+    const row = { european_aqi: Number(value) };
+    for (const key of AQI_COMPONENTS) {
+      const v = source[key]?.[i];
+      row[key] = isValidNumber(v) && Number(v) >= 0 ? Number(v) : null;
+    }
+    return row;
+  }
+  if (missing.now) {
+    const row = sample(data.current.time);
+    if (row) Object.assign(data.current, row, { aqiSource: "cams_global" });
+  }
+  for (const i of missing.hours) {
+    const row = sample(data.hourly.time?.[i]);
+    if (!row) continue;
+    for (const [key, value] of Object.entries(row)) {
+      if (Array.isArray(data.hourly[key])) data.hourly[key][i] = value;
+    }
+  }
+}
+
 async function fetchAirQualityLayer(lat, lon) {
   const cacheKey = `${Number(lat).toFixed(2)},${Number(lon).toFixed(2)}`;
   const now = Date.now();
@@ -10896,6 +10967,26 @@ async function fetchAirQualityLayer(lat, lon) {
     const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
     if (!res.ok) return { error: true };
     const data = await res.json();
+    if (!data || data.error) return { error: true };
+    const missing = maskEmptyAqi(data);
+    if (missing.now || missing.hours.length) {
+      const fallback = new URL(url);
+      fallback.searchParams.set("domains", "cams_global");
+      fallback.searchParams.delete("current");
+      fallback.searchParams.set("hourly", ["european_aqi", ...AQI_COMPONENTS].join(","));
+      // At most one extra request within the existing ten-second budget.
+      const backupTimeout = setTimeout(() => controller.abort(), 3000);
+      try {
+        const response = await fetch(fallback.href, { signal: controller.signal, cache: "no-store" });
+        if (response.ok) fillGlobalAqi(data, missing, await response.json());
+      } catch {
+        // Keep UV, pollen and valid hours even if the global model is offline.
+      } finally {
+        clearTimeout(backupTimeout);
+      }
+      if ((missing.now && data.current.european_aqi == null)
+          || missing.hours.some(i => data.hourly.european_aqi[i] == null)) return data;
+    }
     airQualityCache = { data, timestamp: now, key: cacheKey };
     return data;
   } catch (e) {
@@ -12136,6 +12227,7 @@ function renderAirQualityPanel(aqData) {
 
   if (!aqData || aqData.error) {
     if (mainCard) mainCard.classList.add("hidden");
+    if (container) container.classList.add("hidden");
     return;
   }
 
@@ -12196,7 +12288,7 @@ function renderAirQualityPanel(aqData) {
     content.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-2">Hava Kalitesi Bileşenleri</div>
+          <div class="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-2"><span>Hava Kalitesi Bileşenleri</span>${cur.aqiSource === "cams_global" ? " · CAMS Global (~45 km)" : ""}</div>
           <div class="space-y-1">
             <div class="flex justify-between border-b border-slate-800 py-1"><span>PM2.5 (İnce Partikül)</span><span class="font-bold text-sky-300">${safeVal(cur.pm2_5)}</span></div>
             <div class="flex justify-between border-b border-slate-800 py-1"><span>PM10 (Kaba Partikül)</span><span class="font-bold text-sky-300">${safeVal(cur.pm10)}</span></div>
@@ -19348,6 +19440,7 @@ async function getWeather(lat, lon, name, locationMeta = {}) {
     try {
       // v10.8.48: v10.8.47 bicimli kayit ayni gunes/gunluk sozlesmesinden gecer; cozulemezse cizilmez.
       const hamOnbellek = JSON.parse(cachedRaw);
+      if (hamOnbellek?.aqData) maskEmptyAqi(hamOnbellek.aqData);
       const cacheAge = Date.now() - hamOnbellek.timestamp;
       // Cache geçerli: WEATHER_DATA_MAX_AGE_MS'ten yeni VE aynı takvim gününden
       const sameDayCache = localDateKey(new Date(hamOnbellek.timestamp)) === localDateKey(new Date());
@@ -35113,7 +35206,7 @@ window.addEventListener("load", () => {
   const PK_TERCIH = "rsw_ses_tercihi_v1";
   const PK_KURULU = "rsw_piper_kurulu_v1";
   const PK_SURUM = "1";
-  const PK_WORKER = "./piper-tts-worker.js?v=10.9.75";
+  const PK_WORKER = "./piper-tts-worker.js?v=10.9.76";
   const PK_JSD = "https://cdn.jsdelivr.net/npm/";
   const PK_RH = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a/";
   const PK_EMA = "https://huggingface.co/ozcancelik/ema-lightning-onnx/resolve/13c431db0356b2f7fafb1247cd823ec0d777c820/";
@@ -36290,7 +36383,7 @@ window.addEventListener("load", () => {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.75", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.76", {
           scope: "./",
           updateViaCache: "none"
         });
@@ -36362,7 +36455,7 @@ window.addEventListener("load", () => {
       /* v10.7.92: yardım penceresi bu bayrağa bakar; sayfa birazdan yeniden
        * yüklenecekse pencere açılmaz (açılıp anında kaybolması engellenir). */
       window.__ghSurumYenilemesiBekliyor = true;
-      const reloadKey = "gh_sw_reloaded_v10_9_75";
+      const reloadKey = "gh_sw_reloaded_v10_9_76";
       if (sessionStorage.getItem(reloadKey)) { settleStartup(); return; }
       refreshing = true;
 
