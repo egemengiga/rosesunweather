@@ -2,6 +2,10 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
+## v10.9.77 — Local Precipitation in Daily Summaries
+
+- Daily summaries in all four languages now distinguish the forecast at your location from possible precipitation nearby. Forecasts, risk scores and alerts are unchanged.
+
 ## v10.9.76 — Air Quality Data Fallback
 
 - When the air quality index and all reported pollutant concentrations are zero, RoseSun checks the CAMS global model for the same hour. If the backup cannot confirm a usable value, current, hourly and daily views show no data. UV and pollen forecasts retain their original source.
