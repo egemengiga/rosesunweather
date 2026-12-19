@@ -22221,12 +22221,15 @@ function renderCurrent(best, name, locationMeta = {}, externalRealityArg = null,
 
 
   const traceRainCaution = !currentRainSolidEvidence && !condition.rainy && currentTraceRainCaution(modelResults, condition?.currentCloudObservation, gozlemRadarKuruTeyidi);
-  const nearbySatelliteCaution = !currentRainSolidEvidence && !condition.rainy
-    && (!!nearbySatelliteTransition(lastWeatherPos?.precipObservation) || window.RainViewer?.caution(lastWeatherPos?.precipObservation) === true);
+  const allowCaution = !currentRainSolidEvidence && !condition.rainy;
+  const nearbySatellite = allowCaution && !!nearbySatelliteTransition(radarObservation);
+  // A recent echo at the selected point can also trigger caution after it disappears.
+  const nearbySatelliteCaution = nearbySatellite || (allowCaution && window.RainViewer?.caution(radarObservation) === true);
   // Shared context to pass forward
   const crossVerifiedPrecip = caprazTeyit.confirmed === true;
   const currentContext = {
     nearbySatelliteCaution,
+    hasNearbyPrecipSignal: nearbySatellite || nearbyRadarWarning,
     traceRainCaution,
     thunderstormDirect,
     thunderstormLikely,
@@ -26369,6 +26372,7 @@ function renderFinalDecision(model, nowcast, data, rainStartResult = null, _unus
   const sharedContext = {
     umbrellaRecommended: umbrellaTake,
     nearbySatelliteCaution: nearbyCaution,
+    hasNearbyPrecipSignal: currentContext?.hasNearbyPrecipSignal === true,
     currentRainConfirmed: currentContext?.currentRainConfirmed === true,
     rainIn0to6h,
     rainIn6to12h,
@@ -27864,7 +27868,13 @@ function renderAiSummary(data, model, nowcast, sharedContext = {}) {
   const nearbyCaution = sharedContext.nearbySatelliteCaution === true;
   // A nearby signal does not confirm precipitation at the selected point.
   const baseSentence = baseThermalText(dryCalm && !nearbyCaution, effLang);
-  const nearbyDryText = dryCalm && nearbyCaution ? {
+  const showNearbyOutlook = dryCalm && nearbyCaution && sharedContext.hasNearbyPrecipSignal === true
+    && hourlyArray(data, "precipitation").some((amount, i) => {
+      if (!isValidNumber(amount)) return false;
+      const ms = safeTimeMs(summaryHourlyTimes[i]);
+      return ms !== null && ms >= horizonStart && ms <= horizonEnd;
+    });
+  const nearbyDryText = showNearbyOutlook ? {
     tr: "Konumunuzda belirgin yağış beklenmiyor. Ancak yakın çevrede yerel yağış geçişleri olabilir.",
     en: "No significant precipitation is expected at your location, but brief showers are possible nearby.",
     de: "An Ihrem Standort wird kein nennenswerter Niederschlag erwartet. In der Umgebung sind jedoch einzelne Schauer möglich.",

@@ -30,8 +30,8 @@ for (const [lang, [cold, local, nearby, dry]] of Object.entries(phrases)) {
     api.activeLanguage = lang;
     api.window.RainViewer = {};
     const shared = L.makeSharedContext(api, fx.data);
-    const render = nearbySatelliteCaution => {
-      api.renderAiSummary(fx.data, {}, {}, {...shared, nearbySatelliteCaution});
+    const render = (nearbySatelliteCaution, hasNearbyPrecipSignal = nearbySatelliteCaution) => {
+      api.renderAiSummary(fx.data, {}, {}, {...shared, nearbySatelliteCaution, hasNearbyPrecipSignal});
       return L.summaryTextOf(api);
     };
     const normal = render(false);
@@ -42,6 +42,10 @@ for (const [lang, [cold, local, nearby, dry]] of Object.entries(phrases)) {
       assert.ok(normal.endsWith(dry));
       assert.ok(warning.includes(cold + ' ' + local) && warning.includes(nearby));
       assert.ok(!warning.includes(dry) && !warning.includes(api.localizedNearbySatelliteCaution()));
+      const recentOnly = render(true, false);
+      assert.ok(recentOnly.endsWith(api.localizedNearbySatelliteCaution() + ' ' + cold));
+      fx.data.hourly.precipitation.fill(null);
+      assert.equal(render(true), recentOnly, 'missing precipitation must not imply a dry forecast');
     } else {
       assert.match(normal, /\d\d:\d\d/);
       assert.ok(!warning.includes(local));
