@@ -7,6 +7,12 @@ const lat = 40.3517, lon = 27.9743;
 const {yanitlar} = L.senaryoKur({lat,lon,tz:'Europe/Istanbul',istekMs:Date.now()});
 
 function setup() {
+  const observer = new MutationObserver(() => {
+    if (!document.getElementById('currentWeather')) return;
+    observer.disconnect();
+    window.earlyHeader = document.querySelectorAll('#ghHeaderShortcuts button').length;
+  });
+  observer.observe(document,{subtree:true,childList:true});
   const localFetch = window.fetch.bind(window);
   window.fetch = (input, options) => new URL(input?.url || input, location.href).origin === location.origin
     ? localFetch(input,options) : Promise.reject(new Error('offline fixture'));
@@ -38,10 +44,10 @@ async function matrix(width) {
       applyColorScheme(scheme);
       for (const theme of ['default','chocolate','newyear','auto','autumn','winter','spring','summer']) {
         applyTheme(theme,40);
-        const area = rect(top).width;
-        const n = area >= 170 ? 3 : area >= 126 ? 2 : 0;
+        const area = rect(ghHeaderShortcuts).width;
+        const n = area >= 126 ? 3 : area >= 82 ? 2 : 0;
         counts.add(n);
-        const visible = [...top.children].filter(b=>rect(b).width);
+        const visible = [...top.querySelectorAll('button')].filter(b=>rect(b).width);
         check(visible.map(b=>b.id).join()===ids.slice(3-n).join(),'order '+area);
         check(rect(visible[0]).left>=rect(brand).right+7.9,'brand overlap');
         check(Math.abs(rect(toggle).right-rect(row).right)<1,'right edge');
@@ -51,14 +57,17 @@ async function matrix(width) {
         for (const [i,b] of visible.entries()) {
           const r = rect(b);
           check(!b.closest('[inert]') && b.getAttribute('aria-label') && r.width>=36,'accessibility '+b.id);
-          check(Math.abs(r.y-rect(toggle).y)<1,'misaligned');
+          check(Math.abs(r.y+r.height/2-rect(toggle).y-rect(toggle).height/2)<1,'misaligned');
           if (i) check(r.x-rect(visible[i-1]).x>=44,'touch overlap');
         }
         if (n) check(rect(q('#shareSiteButton svg')).width===16,'filtered icon');
       }
     }
   }
+  const geometry = () => [getComputedStyle(q('h1.gh-brand-title')).fontSize, getComputedStyle(ghVersionLine).fontSize,rect(toggle).width,rect(toggle).height].join();
+  const closed = geometry();
   toggle.click();
+  check(closed===geometry(),'brand font or toggle changed');
   check(!ghHeaderCollapsible.inert && buttons.slice(0,3).every((b,i)=>toolbar.children[i]===b),'restore');
   check(rect(q('#shareSiteButton svg')).width===16 && rect(top).width===rect(toggle).width,'open');
   toggle.click();
@@ -77,6 +86,7 @@ async function main() {
   };
   const resize = width => s.cdp('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<768});
   try {
+    assert.equal(await run('window.earlyHeader'),3);
     assert.equal(await run('ghHeaderCollapsible.inert'),true);
     await run(`(async()=>{
       await ghRuSozluguYukle();

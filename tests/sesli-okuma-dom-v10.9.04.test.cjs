@@ -204,8 +204,15 @@ async function main() {
     await bekle(600);
     await s.ev(`document.getElementById('ghHeaderToggleBtn').click()`);
     await bekle(400);
-    const dar = await s.ev(`(() => { const d = document.getElementById('ghSesliOkuDugmesi'); return { gorunur: d.getBoundingClientRect().height > 0 }; })()`);
-    ok(dar.gorunur === true, '390 px dar ust alanda ses dugmesi kalir');
+    const dar = await s.ev(`({
+      alan: ghHeaderShortcuts.getBoundingClientRect().width,
+      ses: !!ghSesliOkuDugmesi.offsetWidth, paylas: !!shareSiteButton.offsetWidth
+    })`);
+    ok(dar.ses === dar.paylas && dar.ses === (dar.alan >= 82), '390 px: ses ve paylas kalan alana gore birlikte gosterilir');
+    await s.cdp('Emulation.setDeviceMetricsOverride', { width: 480, height: 844, deviceScaleFactor: 2, mobile: true });
+    await bekle(400);
+    ok(await s.ev('ghHeaderCollapsible.inert && ghSesliOkuDugmesi.offsetWidth >= 38 && !ghSesliOkuDugmesi.closest("[inert]")'),
+      '480 px: kapali cekmecede ses dugmesi kullanilabilir');
     await s.ev(`document.getElementById('ghHeaderToggleBtn').click()`);
 
     const sesliHata = s.sayfaHatalari.filter(h => /ghSesli|sesli/i.test(h));

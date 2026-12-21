@@ -5012,30 +5012,27 @@ html[data-scheme="light"] .rs79-surface{--rs79-ink:#1e293b;--rs79-muted:#475569;
 /* The brand (including the TEST suffix) takes its natural width first.
    Only the remaining space participates in the shortcut layout. */
 #appHeader.gh-header-collapsed .gh-brand-block{flex:0 1 max-content}
-#appHeader.gh-header-collapsed .gh-header-actions{
-  flex:1 0 44px;justify-content:flex-end;gap:6px;container:shortcuts / inline-size
+#appHeader.gh-header-collapsed .gh-header-actions{flex:1 0 auto;gap:6px}
+#ghHeaderShortcuts{display:none}
+#appHeader.gh-header-collapsed #ghHeaderShortcuts{
+  display:flex;flex:1 0 0;justify-content:flex-end;align-items:center;gap:6px;
+  container:shortcuts / inline-size
 }
-#appHeader .gh-header-actions button:not(:where(#ghHeaderToggleBtn)){display:none}
-/* Leave room for both actions on narrow phones without squeezing the touch targets. */
-@container header-tools (width < 360px){
-  #appHeader.gh-header-collapsed h1.gh-brand-title{font-size:clamp(1rem,5cqi,1.125rem);gap:4px;letter-spacing:-.015em}
-  #appHeader.gh-header-collapsed #ghVersionLine[data-test-ek]{font-size:10px}
+/* The toggle keeps its original size. Two or three 38px buttons, 6px gaps,
+   and centred 44px touch targets. Enlarge to 44px when space permits. */
+#appHeader #ghHeaderShortcuts button{
+  display:none;width:38px;height:38px;min-width:38px;min-height:38px;flex:none
 }
-/* Three 38px buttons + two 6px gaps, or four buttons + three gaps.
-   Centres are at least 44px apart, including the invisible touch targets. */
+#ghHeaderShortcuts #ghSesliOkuDugmesi::after{inset:50% auto auto 50%}
+@container shortcuts (min-width:82px){
+  #appHeader #ghHeaderShortcuts :is(#shareSiteButton,#ghSesliOkuDugmesi){display:inline-flex}
+}
 @container shortcuts (min-width:126px){
-  #appHeader .gh-header-actions :is(#shareSiteButton,#ghSesliOkuDugmesi){display:inline-flex}
-  #appHeader .gh-header-actions :is(#ghRefreshButton,#shareSiteButton,#ghSesliOkuDugmesi,#ghHeaderToggleBtn){
-    width:38px;height:38px;min-width:38px;min-height:38px;flex:none
-  }
-  #appHeader .gh-header-actions #ghSesliOkuDugmesi::after{inset:50% auto auto 50%}
-}
-@container shortcuts (min-width:170px){
-  #appHeader .gh-header-actions #ghRefreshButton{display:inline-flex}
+  #ghHeaderShortcuts button#ghRefreshButton{display:inline-flex}
 }
 @media(min-width:390px){
-  @container shortcuts (144px <= width < 170px) or (min-width:194px){
-    #appHeader .gh-header-actions :is(#ghRefreshButton,#shareSiteButton,#ghSesliOkuDugmesi,#ghHeaderToggleBtn){width:44px;height:44px}
+  @container shortcuts (94px <= width < 126px) or (min-width:144px){
+    #appHeader #ghHeaderShortcuts button{width:44px;height:44px}
   }
 }
 </style>
@@ -5096,6 +5093,7 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
+          <div id="ghHeaderShortcuts"></div>
           <button
             id="ghHeaderToggleBtn"
             type="button"
@@ -5348,6 +5346,56 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
         </div>
         <ul id="searchResults" class="mt-3 bg-slate-800 rounded-xl overflow-hidden hidden border border-slate-700"></ul>
       </div>
+    <script id="gh-header-initial-layout">
+// v10.7.68: TEST ortamı kimliği. YALNIZ `test.rosesunweather.com` origin'inde
+// uygulanır; canlı rosesunweather.com ve diğer production aynaları hiç etkilenmez.
+// Test ve canlı ayrı origin olduğu için localStorage/Cache Storage/service worker
+// kaydı da birbirinden tamamen izoledir.
+//
+// v10.8.94 (maintainer, 27.10.2026): CANLI ve TEST yan yana açıldığında başlık, arama
+// alanı ve kartlar AYNI dikey hizada başlamalı. Eski ayrı bant ("🧪 RoseSun TEST ·
+// <sha> · CANLI DEĞİL ↗") sürüm satırının altına ek bir satır koyup her şeyi aşağı
+// itiyordu; başlıktaki TEST rozeti de kaldırıldı (test-paketi-damgala.py). Yeni ve
+// yüksekliksiz kimlik: ana başlık mor/eflatun parlar (html.gh-test-ortami) ve sürüm
+// satırının SONUNA CSS ile " - TEST - <SHA>" eklenir (data-test-ek + ::after).
+// #ghVersionLine.textContent DEĞİŞMEZ: sürüm okuyan testler yalnız "vX.Y.Z" görür. Canlı sürüme git bağlantısı yok.
+// v10.8.97: TEST'te ?kaydirma=eski ile seçilen v10.8.96 kaydırma yolu (öznitelik <head>
+// başındaki ilk çizim betiğinde yazılır; CANLI'da hiç yazılmaz -> her zaman yeni yol).
+function ghKaydirmaEskiYol() {
+  return document.documentElement.getAttribute("data-gh-kaydirma") === "eski";
+}
+
+function setupTestEnvironmentBanner() {
+  if (String(location.origin || "").toLowerCase() !== "https://test.rosesunweather.com") return;
+  // Build damgası yalnız TEST paketine yazılır (deploy_all.sh); gerçek kısa commit.
+  const buildSha = (document.querySelector('meta[name="gh-build"]') || {}).content || "";
+  const yuva = document.getElementById("ghVersionLine");
+  if (!yuva || !yuva.parentNode) return;   // sürüm satırı yoksa sessizce vazgeç
+  document.documentElement.classList.add("gh-test-ortami");
+  yuva.dataset.testEk = (buildSha ? `TEST - ${buildSha.toUpperCase()}` : "TEST")
+    + (ghKaydirmaEskiYol() ? " - ESKİ KAYDIRMA" : "");
+}
+
+function ghPlaceHeaderActions(isCollapsed) {
+  const header = document.getElementById("appHeader");
+  // Move the original controls together, preserving listeners, playback and tab order.
+  const target = header?.querySelector(isCollapsed ? "#ghHeaderShortcuts" : ".gh-baslik-dugmeler");
+  const controls = ["ghRefreshButton", "shareSiteButton", "ghSesliOkuDugmesi"]
+    .map(id => document.getElementById(id));
+  if (target && controls.every(Boolean) && controls[0].parentNode !== target) {
+    target.prepend(...controls);
+  }
+}
+
+// Establish the actual available width before the external scripts load.
+setupTestEnvironmentBanner();
+if (document.documentElement.classList.contains("gh-header-collapsed-preload")) {
+  document.getElementById("appHeader").classList.add("gh-header-collapsed");
+  document.getElementById("ghHeaderToggleBtn").setAttribute("aria-expanded", "false");
+  document.getElementById("ghHeaderToggleIcon").className = "bi bi-chevron-down text-base";
+  ghPlaceHeaderActions(true);
+}
+    </script>
     </header>
 
 <section id="currentWeather" class="hidden gh-detay-kapali bg-gradient-to-br from-sky-950 via-slate-900 to-slate-900 p-5 md:p-6 rounded-2xl shadow-xl border border-slate-700">
@@ -14766,35 +14814,6 @@ function renderFogNotice(fogContext) {
   if (s.dayanak === "turetilmis" || s.dayanak === "model") parcalar.push(translateUiText("model tahmini"));
   el.textContent = parcalar.join(" · ");
   el.classList.remove("hidden");
-}
-
-// v10.7.68: TEST ortamı kimliği. YALNIZ `test.rosesunweather.com` origin'inde
-// uygulanır; canlı rosesunweather.com ve diğer production aynaları hiç etkilenmez.
-// Test ve canlı ayrı origin olduğu için localStorage/Cache Storage/service worker
-// kaydı da birbirinden tamamen izoledir.
-//
-// v10.8.94 (maintainer, 27.10.2026): CANLI ve TEST yan yana açıldığında başlık, arama
-// alanı ve kartlar AYNI dikey hizada başlamalı. Eski ayrı bant ("🧪 RoseSun TEST ·
-// <sha> · CANLI DEĞİL ↗") sürüm satırının altına ek bir satır koyup her şeyi aşağı
-// itiyordu; başlıktaki TEST rozeti de kaldırıldı (test-paketi-damgala.py). Yeni ve
-// yüksekliksiz kimlik: ana başlık mor/eflatun parlar (html.gh-test-ortami) ve sürüm
-// satırının SONUNA CSS ile " - TEST - <SHA>" eklenir (data-test-ek + ::after).
-// #ghVersionLine.textContent DEĞİŞMEZ: sürüm okuyan testler yalnız "vX.Y.Z" görür. Canlı sürüme git bağlantısı yok.
-// v10.8.97: TEST'te ?kaydirma=eski ile seçilen v10.8.96 kaydırma yolu (öznitelik <head>
-// başındaki ilk çizim betiğinde yazılır; CANLI'da hiç yazılmaz -> her zaman yeni yol).
-function ghKaydirmaEskiYol() {
-  return document.documentElement.getAttribute("data-gh-kaydirma") === "eski";
-}
-
-function setupTestEnvironmentBanner() {
-  if (String(location.origin || "").toLowerCase() !== "https://test.rosesunweather.com") return;
-  // Build damgası yalnız TEST paketine yazılır (deploy_all.sh); gerçek kısa commit.
-  const buildSha = (document.querySelector('meta[name="gh-build"]') || {}).content || "";
-  const yuva = document.getElementById("ghVersionLine");
-  if (!yuva || !yuva.parentNode) return;   // sürüm satırı yoksa sessizce vazgeç
-  document.documentElement.classList.add("gh-test-ortami");
-  yuva.dataset.testEk = (buildSha ? `TEST - ${buildSha.toUpperCase()}` : "TEST")
-    + (ghKaydirmaEskiYol() ? " - ESKİ KAYDIRMA" : "");
 }
 
 function setupPrecipObservationFreshnessController() {
@@ -34150,13 +34169,7 @@ function setHeaderMode(mode, { persist = true } = {}) {
     }
   }
 
-  // Move the original controls together, preserving listeners, playback and tab order.
-  const target = header?.querySelector(isCollapsed ? ".gh-header-actions" : ".gh-baslik-dugmeler");
-  const controls = ["ghRefreshButton", "shareSiteButton", "ghSesliOkuDugmesi"]
-    .map(id => document.getElementById(id));
-  if (target && controls.every(Boolean) && controls[0].parentNode !== target) {
-    target.prepend(...controls);
-  }
+  ghPlaceHeaderActions(isCollapsed);
   updateHeaderToggleUI(isCollapsed);
 
   if (persist) {
@@ -34222,7 +34235,6 @@ window.addEventListener("load", () => {
   enableMouseDragScroll(document.getElementById("hourlyForecast"));
   setupHourlyNavigation();
   setupChart79Navigation();
-  setupTestEnvironmentBanner();
   setupPrecipObservationFreshnessController();
   setupSatelliteFreshnessController();
   setupWeatherFreshnessController();
