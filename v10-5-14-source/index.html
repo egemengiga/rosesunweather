@@ -6,7 +6,7 @@
   <title>RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu</title>
   <meta name="description" content="Saatlik ve 15 günlük hava durumu, yağış tahminleri, şemsiye ve giyim tavsiyeleri, sesli tahminler ve geçmiş hava durumu. Ücretsiz, reklamsız ve takipsiz.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="gh-version" content="v10.9.77">
+  <meta name="gh-version" content="v10.9.78">
   <link rel="canonical" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="tr" href="https://rosesunweather.com/">
   <link rel="alternate" hreflang="en" href="https://rosesunweather.com/en/">
@@ -257,7 +257,7 @@ try {
 (function () {
   var dil = null;
   try { dil = ghDilKarariOku().dil; } catch (e) {}
-  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.77"><\/script>');
+  if (dil === "ru") document.write('<script src="./i18n-ru.js?v=10.9.78"><\/script>');
 })();
   </script>
   <script id="gh-free-orientation">
@@ -5008,6 +5008,34 @@ html[data-scheme="light"] .rs79-surface{--rs79-ink:#1e293b;--rs79-muted:#475569;
 }
 @media(forced-colors:active){#appHeader :is(button,a,select,input):focus-visible{outline-color:Highlight}}
 </style>
+<style id="gh-header-shortcuts">
+/* The brand (including the TEST suffix) takes its natural width first.
+   Only the remaining space participates in the shortcut layout. */
+#appHeader.gh-header-collapsed .gh-brand-block{flex:0 1 max-content}
+#appHeader.gh-header-collapsed .gh-header-actions{flex:1 0 auto;gap:6px}
+#ghHeaderShortcuts{display:none}
+#appHeader.gh-header-collapsed #ghHeaderShortcuts{
+  display:flex;flex:1 0 0;justify-content:flex-end;align-items:center;gap:6px;
+  container:shortcuts / inline-size
+}
+/* The toggle keeps its original size. Two or three 38px buttons, 6px gaps,
+   and centred 44px touch targets. Enlarge to 44px when space permits. */
+#appHeader #ghHeaderShortcuts button{
+  display:none;width:38px;height:38px;min-width:38px;min-height:38px;flex:none
+}
+#ghHeaderShortcuts #ghSesliOkuDugmesi::after{inset:50% auto auto 50%}
+@container shortcuts (min-width:82px){
+  #appHeader #ghHeaderShortcuts :is(#shareSiteButton,#ghSesliOkuDugmesi){display:inline-flex}
+}
+@container shortcuts (min-width:126px){
+  #ghHeaderShortcuts button#ghRefreshButton{display:inline-flex}
+}
+@media(min-width:390px){
+  @container shortcuts (94px <= width < 126px) or (min-width:144px){
+    #appHeader #ghHeaderShortcuts button{width:44px;height:44px}
+  }
+}
+</style>
 <style id="gh-long-range-narrow-minmax">
 @media(max-width:389px){
   #longRangeForecast [data-lr-minmax]{grid-column:1/-1;grid-row:2}
@@ -5058,13 +5086,14 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
                yazildigi gunden beri hicbir glif cizmiyordu (bos bir kutu).
                Yazarin niyeti belli oldugu icin en yakin gercek ikonla
                degistirildi. -->
-          <img src="rosesun-logo-header-transparent.svg?v=10.9.77" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
+          <img src="rosesun-logo-header-transparent.svg?v=10.9.78" width="32" height="32" alt="" aria-hidden="true" class="brand-logo-icon shrink-0"> RoseSun Weather
         </h1>
           <div class="gh-header-caption">
-            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.77</div>
+            <div id="ghVersionLine" class="rgb-gradient-text neon-soft-text text-xs md:text-sm mt-0.5">v10.9.78</div>
           </div>
         </div>
         <div class="gh-header-actions shrink-0 flex items-center gap-1.5 sm:gap-2">
+          <div id="ghHeaderShortcuts"></div>
           <button
             id="ghHeaderToggleBtn"
             type="button"
@@ -5123,7 +5152,10 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
             aria-label="Site bağlantısını paylaş"
             title="Site bağlantısını paylaş"
           >
-            <i class="bi bi-share text-base" aria-hidden="true"></i>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+              <circle cx="3" cy="8" r="2.5"/><circle cx="13" cy="3" r="2.5"/><circle cx="13" cy="13" r="2.5"/>
+              <path d="M5.24 6.88 10.76 4.12M5.24 9.12l5.52 2.76"/>
+            </svg>
           </button>
 <button
               id="ghSesliOkuDugmesi"
@@ -5314,6 +5346,56 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
         </div>
         <ul id="searchResults" class="mt-3 bg-slate-800 rounded-xl overflow-hidden hidden border border-slate-700"></ul>
       </div>
+    <script id="gh-header-initial-layout">
+// v10.7.68: TEST ortamı kimliği. YALNIZ `test.rosesunweather.com` origin'inde
+// uygulanır; canlı rosesunweather.com ve diğer production aynaları hiç etkilenmez.
+// Test ve canlı ayrı origin olduğu için localStorage/Cache Storage/service worker
+// kaydı da birbirinden tamamen izoledir.
+//
+// v10.8.94 (maintainer, 27.10.2026): CANLI ve TEST yan yana açıldığında başlık, arama
+// alanı ve kartlar AYNI dikey hizada başlamalı. Eski ayrı bant ("🧪 RoseSun TEST ·
+// <sha> · CANLI DEĞİL ↗") sürüm satırının altına ek bir satır koyup her şeyi aşağı
+// itiyordu; başlıktaki TEST rozeti de kaldırıldı (test-paketi-damgala.py). Yeni ve
+// yüksekliksiz kimlik: ana başlık mor/eflatun parlar (html.gh-test-ortami) ve sürüm
+// satırının SONUNA CSS ile " - TEST - <SHA>" eklenir (data-test-ek + ::after).
+// #ghVersionLine.textContent DEĞİŞMEZ: sürüm okuyan testler yalnız "vX.Y.Z" görür. Canlı sürüme git bağlantısı yok.
+// v10.8.97: TEST'te ?kaydirma=eski ile seçilen v10.8.96 kaydırma yolu (öznitelik <head>
+// başındaki ilk çizim betiğinde yazılır; CANLI'da hiç yazılmaz -> her zaman yeni yol).
+function ghKaydirmaEskiYol() {
+  return document.documentElement.getAttribute("data-gh-kaydirma") === "eski";
+}
+
+function setupTestEnvironmentBanner() {
+  if (String(location.origin || "").toLowerCase() !== "https://test.rosesunweather.com") return;
+  // Build damgası yalnız TEST paketine yazılır (deploy_all.sh); gerçek kısa commit.
+  const buildSha = (document.querySelector('meta[name="gh-build"]') || {}).content || "";
+  const yuva = document.getElementById("ghVersionLine");
+  if (!yuva || !yuva.parentNode) return;   // sürüm satırı yoksa sessizce vazgeç
+  document.documentElement.classList.add("gh-test-ortami");
+  yuva.dataset.testEk = (buildSha ? `TEST - ${buildSha.toUpperCase()}` : "TEST")
+    + (ghKaydirmaEskiYol() ? " - ESKİ KAYDIRMA" : "");
+}
+
+function ghPlaceHeaderActions(isCollapsed) {
+  const header = document.getElementById("appHeader");
+  // Move the original controls together, preserving listeners, playback and tab order.
+  const target = header?.querySelector(isCollapsed ? "#ghHeaderShortcuts" : ".gh-baslik-dugmeler");
+  const controls = ["ghRefreshButton", "shareSiteButton", "ghSesliOkuDugmesi"]
+    .map(id => document.getElementById(id));
+  if (target && controls.every(Boolean) && controls[0].parentNode !== target) {
+    target.prepend(...controls);
+  }
+}
+
+// Establish the actual available width before the external scripts load.
+setupTestEnvironmentBanner();
+if (document.documentElement.classList.contains("gh-header-collapsed-preload")) {
+  document.getElementById("appHeader").classList.add("gh-header-collapsed");
+  document.getElementById("ghHeaderToggleBtn").setAttribute("aria-expanded", "false");
+  document.getElementById("ghHeaderToggleIcon").className = "bi bi-chevron-down text-base";
+  ghPlaceHeaderActions(true);
+}
+    </script>
     </header>
 
 <section id="currentWeather" class="hidden gh-detay-kapali bg-gradient-to-br from-sky-950 via-slate-900 to-slate-900 p-5 md:p-6 rounded-2xl shadow-xl border border-slate-700">
@@ -6273,12 +6355,12 @@ html[data-scheme="light"] .gh-seo-nav-links a:hover{color:#075985}
     if (scene.dataset.scene !== next) scene.dataset.scene = next;
   };
 </script>
-<script src="./suncalc.js?v=10.9.77"></script>
-<script src="./reality-cloud.js?v=10.9.77"></script>
-<script src="./reality-precip.js?v=10.9.77"></script>
-<script src="./rainviewer.js?v=10.9.77"></script>
-<script src="./reality-lightning.js?v=10.9.77"></script>
-<script src="./reality-fog.js?v=10.9.77"></script>
+<script src="./suncalc.js?v=10.9.78"></script>
+<script src="./reality-cloud.js?v=10.9.78"></script>
+<script src="./reality-precip.js?v=10.9.78"></script>
+<script src="./rainviewer.js?v=10.9.78"></script>
+<script src="./reality-lightning.js?v=10.9.78"></script>
+<script src="./reality-fog.js?v=10.9.78"></script>
 <script id="rs-header-diag80">
 // Opt-in TEST diagnostics. No weather data, storage, network or automatic layout reads.
 (() => {
@@ -10317,7 +10399,7 @@ function ghRuSozluguYukle() {
   if (ghRuSozlukSozu) return ghRuSozlukSozu;
   ghRuSozlukSozu = new Promise(resolve => {
     const betik = document.createElement("script");
-    betik.src = "./i18n-ru.js?v=10.9.77";
+    betik.src = "./i18n-ru.js?v=10.9.78";
     betik.async = true;
     betik.onload = () => resolve(ghRuSozluguBagla());
     betik.onerror = () => resolve(false);
@@ -10354,7 +10436,7 @@ function applyLanguage(language, { persist = true, rerender = true } = {}) {
     ghDilSeridiGizle();
   }
   document.documentElement.lang = activeLanguage;
-  const GH_APP_VERSION = "v10.9.77";
+  const GH_APP_VERSION = "v10.9.78";
   const isTestEnv = (document.querySelector('meta[name="gh-environment"]')?.content === "test") || location.hostname === "test.rosesunweather.com";
   const seoBasliklar = {
     tr: "RoseSun Weather – Ücretsiz ve Reklamsız Hava Durumu",
@@ -14732,35 +14814,6 @@ function renderFogNotice(fogContext) {
   if (s.dayanak === "turetilmis" || s.dayanak === "model") parcalar.push(translateUiText("model tahmini"));
   el.textContent = parcalar.join(" · ");
   el.classList.remove("hidden");
-}
-
-// v10.7.68: TEST ortamı kimliği. YALNIZ `test.rosesunweather.com` origin'inde
-// uygulanır; canlı rosesunweather.com ve diğer production aynaları hiç etkilenmez.
-// Test ve canlı ayrı origin olduğu için localStorage/Cache Storage/service worker
-// kaydı da birbirinden tamamen izoledir.
-//
-// v10.8.94 (maintainer, 27.10.2026): CANLI ve TEST yan yana açıldığında başlık, arama
-// alanı ve kartlar AYNI dikey hizada başlamalı. Eski ayrı bant ("🧪 RoseSun TEST ·
-// <sha> · CANLI DEĞİL ↗") sürüm satırının altına ek bir satır koyup her şeyi aşağı
-// itiyordu; başlıktaki TEST rozeti de kaldırıldı (test-paketi-damgala.py). Yeni ve
-// yüksekliksiz kimlik: ana başlık mor/eflatun parlar (html.gh-test-ortami) ve sürüm
-// satırının SONUNA CSS ile " - TEST - <SHA>" eklenir (data-test-ek + ::after).
-// #ghVersionLine.textContent DEĞİŞMEZ: sürüm okuyan testler yalnız "vX.Y.Z" görür. Canlı sürüme git bağlantısı yok.
-// v10.8.97: TEST'te ?kaydirma=eski ile seçilen v10.8.96 kaydırma yolu (öznitelik <head>
-// başındaki ilk çizim betiğinde yazılır; CANLI'da hiç yazılmaz -> her zaman yeni yol).
-function ghKaydirmaEskiYol() {
-  return document.documentElement.getAttribute("data-gh-kaydirma") === "eski";
-}
-
-function setupTestEnvironmentBanner() {
-  if (String(location.origin || "").toLowerCase() !== "https://test.rosesunweather.com") return;
-  // Build damgası yalnız TEST paketine yazılır (deploy_all.sh); gerçek kısa commit.
-  const buildSha = (document.querySelector('meta[name="gh-build"]') || {}).content || "";
-  const yuva = document.getElementById("ghVersionLine");
-  if (!yuva || !yuva.parentNode) return;   // sürüm satırı yoksa sessizce vazgeç
-  document.documentElement.classList.add("gh-test-ortami");
-  yuva.dataset.testEk = (buildSha ? `TEST - ${buildSha.toUpperCase()}` : "TEST")
-    + (ghKaydirmaEskiYol() ? " - ESKİ KAYDIRMA" : "");
 }
 
 function setupPrecipObservationFreshnessController() {
@@ -34064,9 +34117,8 @@ function ghYenilemeTusuKur() {
 }
 
 /* --- Slim Header (Daraltılabilir Üst Alan) Kontrolü (v10.8.81) ---
- * Kullanıcı üst alanı daralttığında (collapsed) yalnızca marka, yenile, paylaş
- * ve genişlet düğmeleri görünür; konum arama, birimler, dil, sürüm, geçmiş, gelecek
- * ve tema seçimi gizlenir ve klavye odağından çıkarılır (inert/aria-hidden).
+ * Marka, sürüm ve açma düğmesi hep görünür. Daraltınca sığan kısayollar
+ * açma düğmesinin soluna geçer. Diğer kontroller odak sırasından çıkar.
  * Varsayılan: EXPANDED. Tercih `rosesun.header.mode` altında saklanır. */
 const GH_HEADER_MODE_KEY = "rosesun.header.mode";
 
@@ -34117,6 +34169,7 @@ function setHeaderMode(mode, { persist = true } = {}) {
     }
   }
 
+  ghPlaceHeaderActions(isCollapsed);
   updateHeaderToggleUI(isCollapsed);
 
   if (persist) {
@@ -34182,7 +34235,6 @@ window.addEventListener("load", () => {
   enableMouseDragScroll(document.getElementById("hourlyForecast"));
   setupHourlyNavigation();
   setupChart79Navigation();
-  setupTestEnvironmentBanner();
   setupPrecipObservationFreshnessController();
   setupSatelliteFreshnessController();
   setupWeatherFreshnessController();
@@ -35225,7 +35277,7 @@ window.addEventListener("load", () => {
   const PK_TERCIH = "rsw_ses_tercihi_v1";
   const PK_KURULU = "rsw_piper_kurulu_v1";
   const PK_SURUM = "1";
-  const PK_WORKER = "./piper-tts-worker.js?v=10.9.77";
+  const PK_WORKER = "./piper-tts-worker.js?v=10.9.78";
   const PK_JSD = "https://cdn.jsdelivr.net/npm/";
   const PK_RH = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a/";
   const PK_EMA = "https://huggingface.co/ozcancelik/ema-lightning-onnx/resolve/13c431db0356b2f7fafb1247cd823ec0d777c820/";
@@ -36402,7 +36454,7 @@ window.addEventListener("load", () => {
 
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.77", {
+        const registration = await navigator.serviceWorker.register("./service-worker.js?v=10.9.78", {
           scope: "./",
           updateViaCache: "none"
         });
@@ -36474,7 +36526,7 @@ window.addEventListener("load", () => {
       /* v10.7.92: yardım penceresi bu bayrağa bakar; sayfa birazdan yeniden
        * yüklenecekse pencere açılmaz (açılıp anında kaybolması engellenir). */
       window.__ghSurumYenilemesiBekliyor = true;
-      const reloadKey = "gh_sw_reloaded_v10_9_77";
+      const reloadKey = "gh_sw_reloaded_v10_9_78";
       if (sessionStorage.getItem(reloadKey)) { settleStartup(); return; }
       refreshing = true;
 
