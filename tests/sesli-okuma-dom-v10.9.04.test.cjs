@@ -2,11 +2,9 @@
 // v10.9.04 sesli okuma — gercek Chromium, KISA (tek tarayici oturumu, ~1,5 dk).
 // Saglayici yanitlari fixture (Open-Meteo kotasi harcanmaz). Ses motoru sayfa ici SAHTE
 // (headless Chromium'da ses yok); amac yerlesim + DOM entegrasyonu + gercek ozet metinleri.
-//   A) 11 genislik x koyu/acik: dugme dil menusunun hemen solunda (6 px), 36x36, ayni dikey
-//      merkez; °C/km grubuyla cakismaz; satir/baslik yuksekligi ve diger dugmeler DEGISMEZ
-//      (ayni sayfada dugme gizlenip olculur); yatay tasma yok; dokunma alani sol/ust/alt.
-//   B) Dil menusu telefonda daralabilir ama tarayicinin kendi icerik genisliginin altina inmez
-//      (secili dil kesilmez); 440 px ve ustunde eski genislik (160 px) aynen.
+//   A) 11 genislik x koyu/acik: acik cekmecede Paylas ve Gelecek arasinda.
+//      Kapatip tekrar acinca yerlesim aynen geri gelir. Dokunma alanlari ayridir.
+//   B) Dil ve birim secicileri kesilmez, dugmeler ile ust uste binmez.
 //   C) 5 tema x 2 sema: dugme rengi temanin vurgusu.
 //   D) Dinle -> okuyor (durdur simgesi, etiket) -> sahte motor bitirir -> bos; durdur aninda;
 //      parcalar gercek ekrandan: Su An + gunluk + haftalik; birim/emoji kalintisi yok.
@@ -56,7 +54,7 @@ sayfaSaglayici(${JSON.stringify(fixture)});
 ${SAHTE_MOTOR}
 try { if (!localStorage.getItem('gh_test_tohum')) {
   const t = ${JSON.stringify({ last_selected_location: JSON.stringify(KONUM), gh_yardim_gorulen: DAMGA,
-    gh_duyuru_rusca_v1: '1', gh_duyuru_acik_tema_v2: '1', gh_duyuru_sosyal_takip_v1: '1', gercek_hava_language: 'tr' })};
+    gh_duyuru_rusca_v1: '1', gh_pwa_kurulu: '1', rsw_yeniyil_2027_duyuru:'devam:1', gh_duyuru_acik_tema_v2: '1', gh_duyuru_sosyal_takip_v1: '1', gercek_hava_language: 'tr' })};
   for (const k of Object.keys(t)) localStorage.setItem(k, t[k]);
   localStorage.setItem('gh_test_tohum', '1');
 } } catch (e) {}`;
@@ -70,12 +68,12 @@ const OLCUM = `(() => {
   klon.style.cssText = 'position:absolute;visibility:hidden;width:auto;min-width:0;max-width:none;left:0;top:0;padding-left:' + cs.paddingLeft + ';padding-right:' + cs.paddingRight;
   document.body.appendChild(klon); const dogal = klon.getBoundingClientRect().width; klon.remove();
   const kim = (x, y) => { const e = document.elementFromPoint(x, y); return !e ? null : (e === dugme || dugme.contains(e)) ? 'dugme' : e === dil ? 'dil' : e.className && String(e.className).includes('gh-dil-ses-grup') ? 'grup' : e.tagName; };
-  const d = r(dugme), s = r(dil), u = r(birim);
+  const d = r(dugme), s = r(dil), u = r(birim), once = r(q('shareSiteButton')), sonra = r(q('ghFutureButton'));
   const digerleri = ['ghRefreshButton', 'shareSiteButton', 'ghHeaderToggleBtn', 'ghFutureButton', 'ghHistoryButton', 'ghThemeButton', 'locationBtn', 'searchInput']
     .map(id => q(id)).filter(Boolean).map(e => { const b = e.getBoundingClientRect(); return [e.id, Math.round(b.left * 10) / 10, Math.round(b.top * 10) / 10, Math.round(b.width * 10) / 10]; });
   return { vw: innerWidth, sw: document.documentElement.scrollWidth, hsw: header.scrollWidth, hcw: header.clientWidth,
     hh: header.getBoundingClientRect().height, satirH: birim.parentElement.getBoundingClientRect().height,
-    d, s, u, dogal, gap: s.l - d.r, araBosluk: d.l - u.r, digerleri: JSON.stringify(digerleri),
+    d, s, u, once, sonra, dogal, gap: d.l - once.r, araBosluk: sonra.l - d.r, digerleri: JSON.stringify(digerleri),
     hitSol: kim(d.l - 3, d.cy), hitUst: kim(d.l + d.w / 2, d.t - 3), hitAlt: kim(d.l + d.w / 2, d.b + 3), hitSag: kim(d.r + 4, d.cy), hitDil: kim(s.l + 3, s.cy) };
 })()`;
 
@@ -108,7 +106,7 @@ async function main() {
   try {
     await s.cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
     const surum = await s.ev(`document.getElementById('ghVersionLine').textContent.trim()`);
-    ok(/^v10\.9\.04/.test(surum), `hedef surum v10.9.04 olmali (DOM: ${surum})`);
+    ok(surum === s.surum && /^v10\./.test(surum), `rozet ve meta surumu ayni (${surum}, ${s.surum})`);
     const hazir = await bekleKosul(s, `(() => { const a = document.getElementById('aiWeatherSummary'); const w = document.getElementById('weeklyForecastSummary');
       return !!a && !a.classList.contains('hidden') && !!w && w.textContent.trim().length > 10 && !!window.ghSesliOkuma && window.ghSesliOkuma.parcalar().length > 4; })()`, 60000, 300);
     ok(hazir, 'fixture verisiyle Su An + gunluk + haftalik ozet cizildi');
@@ -121,30 +119,29 @@ async function main() {
         await s.cdp('Emulation.setDeviceMetricsOverride', { width: w, height: mobil ? 820 : 900, deviceScaleFactor: mobil ? 2 : 1, mobile: mobil });
         await bekle(450);   // 440 px Konum dugmesinin kirilim noktasi: genislik gecisi bitsin
         const m = await s.ev(OLCUM);
-        await s.ev(`document.getElementById('ghSesliOkuDugmesi').style.display = 'none'`);
+        await s.ev(`ghHeaderToggleBtn.click(); ghHeaderToggleBtn.click()`);
         await bekle(450);
         const t = await s.ev(OLCUM);
-        await s.ev(`document.getElementById('ghSesliOkuDugmesi').style.display = ''`);
         const e = `[${sema} ${w}px]`;
         ok(m.sw <= m.vw + 0.5, `${e} yatay tasma yok (scrollWidth ${m.sw} > ${m.vw})`);
         ok(m.hsw <= m.hcw + 0.5, `${e} baslik icinde tasma yok (${m.hsw} > ${m.hcw})`);
-        const boy = w < 360 ? 32 : 36, aralik = w < 360 ? 4 : 6;
+        const boy = w < 360 ? 32 : 36;
         ok(Math.abs(m.d.w - boy) < 0.6 && Math.abs(m.d.h - boy) < 0.6, `${e} dugme ${boy}x${boy} (${m.d.w}x${m.d.h})`);
-        ok(Math.abs(m.gap - aralik) <= 0.5, `${e} dil menusune ${aralik} px bitisik (aralik ${m.gap.toFixed(1)})`);
-        ok(Math.abs(m.d.cy - m.s.cy) <= 1, `${e} dil menusuyle ayni dikey merkez (${m.d.cy} / ${m.s.cy})`);
-        ok(Math.abs(m.d.cy - m.u.cy) <= 1, `${e} °C/km grubuyla ayni dikey merkez`);
-        ok(m.araBosluk >= 5.5, `${e} °C/km grubuyla cakismaz, en az 6 px (bosluk ${m.araBosluk.toFixed(1)})`);
+        ok(m.gap >= 4.9 && m.araBosluk >= 4.9, `${e} Paylas ve Gelecek ile en az 5 px aralik`);
+        ok(Math.abs(m.d.cy - m.once.cy) <= 1 && Math.abs(m.d.cy - m.sonra.cy) <= 1, `${e} dugmeler ayni satirda`);
+        ok(Math.abs(m.s.cy - m.u.cy) <= 1, `${e} dil ve birimler ayni satirda`);
+        ok([m.s,m.u].every(r => r.b <= m.d.t || r.r <= m.d.l), `${e} secicilerle cakisma yok`);
         ok(m.s.w >= m.dogal - 0.5, `${e} dil menusu icerik genisliginin altina inmez (secili dil kesilmez: ${m.s.w.toFixed(1)} < ${m.dogal.toFixed(1)})`);
         if (w >= 440) ok(Math.abs(m.s.w - t.s.w) < 0.6, `${e} genis ekranda dil menusu genisligi degismez (${t.s.w} -> ${m.s.w})`);
         ok(Math.abs(m.hh - t.hh) < 0.6 && Math.abs(m.satirH - t.satirH) < 0.6, `${e} baslik/satir yuksekligi degismez (${t.hh}->${m.hh}, ${t.satirH}->${m.satirH})`);
         if (m.digerleri !== t.digerleri) {
           const a1 = JSON.parse(m.digerleri), a0 = JSON.parse(t.digerleri);
-          ok(false, `${e} diger dugmelerin yeri degismez: ${a1.filter((x, i) => JSON.stringify(x) !== JSON.stringify(a0[i])).map(x => JSON.stringify(x) + ' (gizliyken ' + JSON.stringify(a0.find(y => y[0] === x[0])) + ')').join(', ')}`);
+          ok(false, `${e} diger dugmelerin yeri degismez: ${a1.filter((x, i) => JSON.stringify(x) !== JSON.stringify(a0[i])).map(x => JSON.stringify(x) + ' (tekrar acilinca ' + JSON.stringify(a0.find(y => y[0] === x[0])) + ')').join(', ')}`);
         } else ok(true, '');
         ok(Math.abs(m.u.l - t.u.l) < 0.6 && Math.abs(m.u.t - t.u.t) < 0.6, `${e} °C/km grubu yerinde`);
         ok(m.hitSol === 'dugme' && m.hitUst === 'dugme' && m.hitAlt === 'dugme', `${e} dokunma alani sol/ust/alt (${m.hitSol}/${m.hitUst}/${m.hitAlt})`);
         ok(m.hitSag !== 'dugme' && m.hitDil === 'dil', `${e} dokunma alani dil menusunu yutmaz (${m.hitSag}/${m.hitDil})`);
-        if (sema === 'dark') tablo.push(`${String(w).padStart(4)} px  dugme ${m.d.w}x${m.d.h}  aralik ${m.gap.toFixed(1)}  °C/km bosluk ${m.araBosluk.toFixed(1)}  dil ${t.s.w.toFixed(0)}->${m.s.w.toFixed(0)} (icerik ${m.dogal.toFixed(0)})  satir ${m.satirH}  tasma ${m.sw > m.vw ? 'VAR' : 'yok'}`);
+        if (sema === 'dark') tablo.push(`${String(w).padStart(4)} px  dugme ${m.d.w}x${m.d.h}  Paylas bosluk ${m.gap.toFixed(1)}  Gelecek bosluk ${m.araBosluk.toFixed(1)}  dil ${t.s.w.toFixed(0)}->${m.s.w.toFixed(0)} (icerik ${m.dogal.toFixed(0)})  satir ${m.satirH}  tasma ${m.sw > m.vw ? 'VAR' : 'yok'}`);
         if ([320, 390, 1280].includes(w)) await ekranAl(s, `baslik-${sema}-${w}`);
       }
     }
@@ -208,7 +205,7 @@ async function main() {
     await s.ev(`document.getElementById('ghHeaderToggleBtn').click()`);
     await bekle(400);
     const dar = await s.ev(`(() => { const d = document.getElementById('ghSesliOkuDugmesi'); return { gorunur: d.getBoundingClientRect().height > 0 }; })()`);
-    ok(dar.gorunur === false, 'ust alan daraltilinca dugme gizlenir (hata yok)');
+    ok(dar.gorunur === true, '390 px dar ust alanda ses dugmesi kalir');
     await s.ev(`document.getElementById('ghHeaderToggleBtn').click()`);
 
     const sesliHata = s.sayfaHatalari.filter(h => /ghSesli|sesli/i.test(h));

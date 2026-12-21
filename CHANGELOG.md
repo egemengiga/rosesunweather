@@ -2,6 +2,11 @@
 
 All notable changes to **RoseSun Weather** are documented in this file.
 
+## v10.9.78 — Quick Actions in the Collapsed Header
+
+- The collapsed header keeps Share and Read Aloud next to the expand button when both fit. Wider layouts also show Refresh.
+- The Share button uses an inline SVG so filters that hide the Bootstrap share icon leave the button visible.
+
 ## v10.9.77 — Local Precipitation in Daily Summaries
 
 - Daily summaries in all four languages now distinguish the forecast at your location from possible precipitation nearby. Forecasts, risk scores and alerts are unchanged.

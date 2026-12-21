@@ -7,7 +7,7 @@ const must = (condition, message) => { if (!condition) throw new Error(message);
 
 const shareButton = index.match(/<button\s+id="shareSiteButton"[\s\S]*?<\/button>/)?.[0] || '';
 must(shareButton, 'share button is missing');
-must(shareButton.includes('bi bi-share'), 'share button icon is missing');
+must(shareButton.includes('<svg ') && shareButton.includes('stroke="currentColor"') && !shareButton.includes('bi-share'), 'share button icon is missing');
 must(shareButton.includes('h-10 w-10'), 'share button touch target contract changed');
 must(shareButton.includes('aria-label="Site bağlantısını paylaş"'), 'share button accessible label is missing');
 must(shareButton.replace(/<[^>]+>/g, '').trim() === '', 'share button must remain symbol-only');

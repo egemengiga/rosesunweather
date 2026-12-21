@@ -51,7 +51,7 @@ async function main() {
         canonical: document.querySelector('link[rel="canonical"]').href,
         feedbackHref: feedbackLink.getAttribute('href'),
         symbolOnly: shareButton.textContent.trim() === '',
-        iconClass: shareButton.querySelector('i')?.className || '',
+        iconVisible: shareButton.querySelector('svg')?.getBoundingClientRect().width > 0,
         bottomOrder: feedbackArea.contains(resetButton) && feedbackArea.contains(feedbackLink)
           && Boolean(resetButton.compareDocumentPosition(feedbackLink) & Node.DOCUMENT_POSITION_FOLLOWING),
         en,
@@ -63,7 +63,7 @@ async function main() {
     must(result.copiedUrl === result.canonical, 'clipboard fallback did not copy the canonical URL');
     // v10.9.72: feedback goes to GitHub Issues; the unverified mailto link was removed.
     must(result.feedbackHref === 'https://github.com/egemengiga/rosesunweather/issues', 'feedback link target is wrong');
-    must(result.symbolOnly && result.iconClass.includes('bi-share'), 'share control is not symbol-only');
+    must(result.symbolOnly && result.iconVisible, 'share control is not symbol-only');
     must(result.bottomOrder, 'feedback area is not after the reset area');
     must(result.en.shareLabel === 'Share site link', 'EN share label is wrong');
     must(result.en.feedbackText === 'Send feedback', 'EN feedback text is wrong');
